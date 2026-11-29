@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-11-27",
+  "generated": "2026-11-29",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -91,6 +91,14 @@
         "pointcloud_rgb": true,
         "clouds_extra": [
           {
+            "file": "data/s01/s01_pointcloud_muzej2_v1_2026-11-28.bin",
+            "count": 220000,
+            "rgb": true,
+            "caption_sl": "Mestni muzej, nov surovi zajem Scaniverse (28. 11.)",
+            "caption_en": "City Museum, new raw Scaniverse capture (28 Nov)",
+            "model_json": null
+          },
+          {
             "file": "data/s01/s01_pointcloud_moderna1_v1_2026-11-18.bin",
             "count": 62649,
             "rgb": true,
@@ -156,6 +164,11 @@
           "date": "24. 11. 2026",
           "text_sl": "Mestni muzej: pot telefona iz videa na tlorisu, dnevnik vaje 5",
           "text_en": "City Museum: phone path from the video on the plan, log of exercise 5"
+        },
+        {
+          "date": "28. 11. 2026",
+          "text_sl": "Mestni muzej: nov surovi zajem s Scaniverse",
+          "text_en": "City Museum: new raw capture with Scaniverse"
         }
       ],
       "exhibition": {
@@ -480,13 +493,15 @@
             "Zajem 17. 11. 2026 skupaj z Lizo, približno 20 minut: preddverje s stekleno ograjo, stopnišče, spodnji hodnik z lokom in niša pod stopnicami; iPhone 17 brez LiDAR-ja (Kamera, Scaniverse, Merjenje), 3 videi in 2 skena.",
             "Mere s trakom in aplikacijo Merjenje, vsaka fotografirana: ograja 3,30 m, lok 2,30 m, niša 1,35 × 1,40 m, stopnica 16 cm, prag 10,1 cm.",
             "Obdelava s Claude po profesorjevem promptu: čiščenje, poravnava skenov (ICP 10 do 2 cm), zaprt posplošen model (18 stopnic 16,4/27,4 cm, rama 4,65 m), tlorisa in prereza 1:50, pot telefona iz videa 1 (COLMAP, merilo iz višine stopnice).",
-            "Kaj ni delovalo: brez LiDAR-ja ima oblak le 56 do 93 tisoč točk (točka na približno 6 cm), drift med etažama do 40 cm; odstopanje oblak : model mediana 13,6 cm, pri LiDAR skenu kleti FA 4,9 cm. Splat v Scaniversu ni deloval, posamezne stopnice in mere pod 10 cm v oblaku niso vidne."
+            "Kaj ni delovalo: brez LiDAR-ja ima oblak le 56 do 93 tisoč točk (točka na približno 6 cm), drift med etažama do 40 cm; odstopanje oblak : model mediana 13,6 cm, pri LiDAR skenu kleti FA 4,9 cm. Splat v Scaniversu ni deloval, posamezne stopnice in mere pod 10 cm v oblaku niso vidne.",
+            "Nov surovi zajem Mestnega muzeja s Scaniverse (28. 11., oddan 29. 11.), 571.186 točk v barvah; na izbiro nad oblakom točk. Dnevnik za ta zajem še ni oddan, nov video sprehoda ni objavljen, ker je v njem mimoidoči."
           ],
           "summary_en": [
             "Captured on 17 Nov 2026 together with Liza in about 20 minutes: the foyer with a glass railing, the stair, the lower corridor with an arch and the niche under the stair; iPhone 17 without LiDAR (Camera, Scaniverse, Measure), 3 videos and 2 scans.",
             "Tape and Measure app dimensions, each photographed: railing 3.30 m, arch 2.30 m, niche 1.35 × 1.40 m, step 16 cm, threshold 10.1 cm.",
             "Processing with Claude following the course prompt: cleaning, scan alignment (ICP 10 to 2 cm), a closed generalised model (18 steps 16.4/27.4 cm, flight 4.65 m), plans and sections 1:50, the phone path from video 1 (COLMAP, scale from the step height).",
-            "What did not work: without LiDAR the cloud has only 56 to 93 thousand points (one point per about 6 cm) and up to 40 cm drift between floors; cloud to model deviation median 13.6 cm, against 4.9 cm for the LiDAR scan of the FA basement. The splat in Scaniverse did not work, single steps and dimensions under 10 cm are not visible in the cloud."
+            "What did not work: without LiDAR the cloud has only 56 to 93 thousand points (one point per about 6 cm) and up to 40 cm drift between floors; cloud to model deviation median 13.6 cm, against 4.9 cm for the LiDAR scan of the FA basement. The splat in Scaniverse did not work, single steps and dimensions under 10 cm are not visible in the cloud.",
+            "New raw Scaniverse capture of the City Museum (28 Nov, handed in on 29 Nov), 571,186 points in colour; available in the selector above the point cloud. The log for this capture has not been handed in yet, and the new walk video is not published because a passer-by appears in it."
           ]
         }
       ],
@@ -747,12 +762,12 @@
           "title_en": "Capture of the UL FA ground floor and basement",
           "summary_sl": [
             "Štirje zajemi s SiteScape (gostota Ultra, največji doseg), shranjeni v en projekt in izvoženi kot ena datoteka (5,5 GB).",
-            "Mere preverjene s trakom: model je v merilu 1 : 1, razlike so majhne (številke niso navedene).",
+            "Mere preverjene s trakom (tabela oddana 29. 11.): višina vrat 198 cm, višina od tal do police 109 cm, stopnica 14,2 cm. Razdalje na skenu SiteScape se ujemajo z razdaljami v prostoru.",
             "Zajem sta ovirala razstava v kleti in fotografiranje."
           ],
           "summary_en": [
             "Four SiteScape captures (Ultra density, full range), saved in one project and exported as one file (5.5 GB).",
-            "Dimensions checked with a tape: the model is at 1:1, differences are small (no numbers given).",
+            "Dimensions checked with a tape (table handed in on 29 Nov): door height 198 cm, floor to shelf 109 cm, step 14.2 cm. The distances in the SiteScape scan match the distances in the space.",
             "The capture was hindered by an exhibition in the basement and a photo shoot."
           ],
           "images": [
@@ -775,6 +790,11 @@
               "file": "data/s02/s02_v03_04_v1_2026-11-14.jpg",
               "caption_sl": "Meritev s trakom",
               "caption_en": "Tape measurement"
+            },
+            {
+              "file": "data/s02/s02_v03_05_v1_2026-11-14.jpg",
+              "caption_sl": "Tabela meritev: vrata 198 cm, polica 109 cm, stopnica 14,2 cm",
+              "caption_en": "Table of measurements: door 198 cm, shelf 109 cm, step 14.2 cm"
             }
           ],
           "video": null,
@@ -1415,53 +1435,65 @@
         "COLMAP",
         "Autodesk ReCap",
         "Rhino",
-        "Blender"
+        "Blender",
+        "ffmpeg"
       ],
-      "ai_models": [],
+      "ai_models": [
+        {
+          "name": "Claude Opus 5.5 (plačljiva različica)",
+          "reached_step": 8
+        }
+      ],
       "metrics": {
-        "points": null,
-        "median_dev_cm": null,
-        "within_5cm_pct": null,
+        "points": 841884,
+        "median_dev_cm": 2.45,
+        "within_5cm_pct": 68,
         "scale_err_cm": null
       },
       "measurements": [
         {
           "element": "stair_riser",
           "tape_cm": 14,
-          "cloud_cm": null,
-          "model_cm": null
+          "cloud_cm": 14.6,
+          "model_cm": 13.6
         },
         {
-          "element": "stair_width",
+          "element": "passage_width",
+          "tape_cm": 142,
+          "cloud_cm": 142,
+          "model_cm": 142
+        },
+        {
+          "element": "machine_height",
           "tape_cm": 170,
-          "cloud_cm": null,
+          "cloud_cm": 170.5,
           "model_cm": null
         },
         {
-          "element": "clear_height",
-          "tape_cm": 220,
+          "element": "railing_height",
+          "tape_cm": 95,
           "cloud_cm": null,
           "model_cm": null
         }
       ],
       "files": {
-        "pointcloud": "data/s04/s04_pointcloud_v1_2026-11-14.bin",
+        "pointcloud": "data/s04/s04_pointcloud_v2_2026-11-29.bin",
         "pointcloud_count": 220000,
         "splat": null,
         "mesh": null,
         "model_glb": null,
-        "model_json": null,
+        "model_json": "data/s04/s04_model_v2_2026-11-29.json",
         "plan_svg": null,
         "sheets": [],
         "downloads": [],
         "pointcloud_rgb": true,
         "clouds_extra": [
           {
-            "file": "data/s04/s04_pointcloud_podhod2_v1_2026-11-17.bin",
+            "file": "data/s04/s04_pointcloud_garaza2_v1_2026-11-17.bin",
             "count": 220000,
             "rgb": true,
-            "caption_sl": "Plečnikov podhod pod Slovensko cesto, zajem 1.2",
-            "caption_en": "Plečnik underpass below Slovenska cesta, capture 1.2",
+            "caption_sl": "Podhod pri bukvarni, zajem 2.2",
+            "caption_en": "Underpass by the second-hand bookshop, capture 2.2",
             "model_json": null
           },
           {
@@ -1473,16 +1505,24 @@
             "model_json": null
           },
           {
-            "file": "data/s04/s04_pointcloud_garaza2_v1_2026-11-17.bin",
+            "file": "data/s04/s04_pointcloud_podhod1_v1_2026-11-17.bin",
             "count": 220000,
             "rgb": true,
-            "caption_sl": "Podhod pri bukvarni, zajem 2.2",
-            "caption_en": "Underpass by the second-hand bookshop, capture 2.2",
+            "caption_sl": "Plečnikov podhod pod Slovensko cesto, zajem 1.1",
+            "caption_en": "Plečnik underpass below Slovenska cesta, capture 1.1",
+            "model_json": null
+          },
+          {
+            "file": "data/s04/s04_pointcloud_podhod2_v1_2026-11-17.bin",
+            "count": 220000,
+            "rgb": true,
+            "caption_sl": "Plečnikov podhod pod Slovensko cesto, zajem 1.2",
+            "caption_en": "Plečnik underpass below Slovenska cesta, capture 1.2",
             "model_json": null
           }
         ],
-        "pointcloud_caption_sl": "Plečnikov podhod pod Slovensko cesto, zajem 1.1",
-        "pointcloud_caption_en": "Plečnik underpass below Slovenska cesta, capture 1.1"
+        "pointcloud_caption_sl": "Podhod pri bukvarni (mali podhod), združen oblak dveh zajemov z modelom (vaja 5)",
+        "pointcloud_caption_en": "Underpass by the second-hand bookshop (small underpass), merged cloud of two captures with model (exercise 5)"
       },
       "worklog": [
         {
@@ -1509,14 +1549,19 @@
           "date": "23. 11. 2026",
           "text_sl": "Dnevnika vaj 4 in 5, mere in skici podhodov",
           "text_en": "Logs of exercises 4 and 5, measurements and sketches of the underpasses"
+        },
+        {
+          "date": "29. 11. 2026",
+          "text_sl": "Mali podhod: združen oblak dveh zajemov, posplošen model, tloris in prereza 1:50, osnutka za 3D tisk",
+          "text_en": "Small underpass: merged cloud of two captures, generalised model, plan and sections 1:50, 3D print drafts"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Zajem na telefonu brez LiDAR-ja: Scaniverse, metode s fotografijami in videom ter več poskusov rekonstrukcije (VGGT-Omega, COLMAP, ReCap). Na koncu modela in tlorisi v Rhinu.",
-      "text_en": "Capture on a phone without LiDAR: Scaniverse, photo and video methods and several reconstruction attempts (VGGT-Omega, COLMAP, ReCap). Finally models and plans in Rhino.",
+      "text_sl": "Zajem na telefonu brez LiDAR-ja: Scaniverse, metode s fotografijami in videom ter več poskusov rekonstrukcije (VGGT-Omega, COLMAP, ReCap). Lastna lokacija sta podhoda pri Kongresnem trgu: za mali podhod posplošen model s tlorisom in prerezoma 1:50, narejen s Claude iz dveh LiDAR zajemov.",
+      "text_en": "Capture on a phone without LiDAR: Scaniverse, photo and video methods and several reconstruction attempts (VGGT-Omega, COLMAP, ReCap). The own location is the two underpasses by Kongresni trg: for the small underpass a generalised model with a plan and sections 1:50, made with Claude from two LiDAR captures.",
       "exercises": [
         {
           "n": 1,
@@ -1726,19 +1771,35 @@
           "n": 5,
           "date": "2026-11-17",
           "steps": [
-            1
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8
           ],
           "title_sl": "Lastna lokacija: podhoda pod Slovensko cesto pri Kongresnem trgu",
           "title_en": "Own location: two underpasses below Slovenska cesta by Kongresni trg",
           "summary_sl": [
             "Dva sosednja prostora pod Slovensko cesto na severni strani Kongresnega trga. Veliki podhod: smer sever–jug, širok približno 5 m in dolg 30 do 40 m, vhoda s stopnicami in rampo, ob obeh straneh valovite steklene vitrine namesto sten. Mali podhod: približno 4 × 5 m, stopnice s trga, parkirni avtomati in steklena vrata v podzemno garažo.",
             "LiDAR zajeme je z iPhone 18 Pro posnel nosilec predmeta, Robert je posnel po dva videa za vsak prostor (ob stenah in naravnost, 60 do 110 s) in izmeril mere: veliki podhod stopnica 14 cm, širina stopnišča 170 cm, višina 220 cm; mali podhod stopnica 14 cm, ograja 95 cm, širina hodnika k WC 142 cm.",
-            "Skice tlorisov obeh prostorov. Videi niso objavljeni, ker so v njih mimoidoči."
+            "Skice tlorisov obeh prostorov. Videi niso objavljeni, ker so v njih mimoidoči.",
+            "Obdelava malega podhoda (dnevnik 29. 11.) s Claude Opus 5.5 (plačljiva različica) po promptu predmeta. Video (97 s, z ffmpeg zmanjšan s 500 MB na 22 MB pri 5 sličicah na sekundo) je bil pretemen in ni bil uporabljen.",
+            "Dva LiDAR zajema (657.896 in 801.382 točk) sta očiščena na mreži 2 cm in poravnana po petih delih, ker je ena toga poravnava dala mediano 42 mm; po delih mediana 19 mm, 76 % točk znotraj 5 cm.",
+            "Posplošen zaprt model: 324 ploskev, prostornina 460 m³, 11 stopnic 13,6/32,4 cm, klančina hodnika 1,9 %, stropi 3,47 m, 3,65 m, 2,99 m in 2,61 m. Odstopanje oblak : model: mediana 24,5 mm, 68 % točk znotraj 5 cm (tla 11 mm, stropi 23 mm, stene 35 mm, stopnice 50 mm).",
+            "Kontrola mer: stopnica 14 cm s trakom, 14,6 cm v oblaku; širina hodnika k WC 142 cm v obeh; parkirni avtomat 170 cm s trakom, 170,5 cm v oblaku. Ograje (95 cm) ni v zajemu, zato mere ni bilo mogoče preveriti.",
+            "Izdelki: tloris in prereza 1:50 (PDF, DXF), model (3DM, OBJ) in osnutka za 3D tisk v merilih 1:25 in 1:50 (STL, 3MF). Ugotovitev iz dnevnika: prostor, odprtine in pohištvo je treba opisati pred promptom, sicer AI sprašuje, kje naj model zapre."
           ],
           "summary_en": [
             "Two adjacent spaces below Slovenska cesta on the north side of Kongresni trg. Large underpass: north to south, about 5 m wide and 30 to 40 m long, entrances with stairs and a ramp, wavy glass display cases on both sides instead of walls. Small underpass: about 4 × 5 m, stairs from the square, parking machines and a glass door to the underground garage.",
             "The LiDAR captures were taken by the course holder with an iPhone 18 Pro; Robert recorded two videos per space (along the walls and straight through, 60 to 110 s) and measured: large underpass step 14 cm, stair width 170 cm, height 220 cm; small underpass step 14 cm, handrail 95 cm, corridor to the WC 142 cm.",
-            "Plan sketches of both spaces. The videos are not published because passers-by appear in them."
+            "Plan sketches of both spaces. The videos are not published because passers-by appear in them.",
+            "Processing of the small underpass (log of 29 Nov) with Claude Opus 5.5 (paid version) following the course prompt. The video (97 s, reduced with ffmpeg from 500 MB to 22 MB at 5 frames per second) was too dark and was not used.",
+            "Two LiDAR captures (657,896 and 801,382 points) were cleaned on a 2 cm grid and aligned in five parts, because one rigid alignment gave a median of 42 mm; by parts the median is 19 mm, with 76 % of points within 5 cm.",
+            "Generalised closed model: 324 faces, volume 460 m³, 11 risers of 13.6/32.4 cm, corridor ramp 1.9 %, ceilings at 3.47 m, 3.65 m, 2.99 m and 2.61 m. Cloud to model deviation: median 24.5 mm, 68 % of points within 5 cm (floors 11 mm, ceilings 23 mm, walls 35 mm, stairs 50 mm).",
+            "Dimension check: step 14 cm by tape, 14.6 cm in the cloud; corridor to the WC 142 cm in both; payment machine 170 cm by tape, 170.5 cm in the cloud. The handrail (95 cm) is not in the capture, so it could not be checked.",
+            "Outputs: plan and sections 1:50 (PDF, DXF), model (3DM, OBJ) and 3D print drafts at 1:25 and 1:50 (STL, 3MF). Finding from the log: the space, openings and furniture should be described before the prompt, otherwise the AI asks where to close the model."
           ],
           "images": [
             {
@@ -1765,6 +1826,31 @@
               "file": "data/s04/s04_v05_05_v1_2026-11-14.jpg",
               "caption_sl": "Mali podhod: višina ograje 95 cm",
               "caption_en": "Small underpass: handrail height 95 cm"
+            },
+            {
+              "file": "data/s04/s04_v05_06_v1_2026-11-14.jpg",
+              "caption_sl": "Mali podhod: tloris 1:50 posplošenega modela",
+              "caption_en": "Small underpass: plan 1:50 of the generalised model"
+            },
+            {
+              "file": "data/s04/s04_v05_07_v1_2026-11-14.jpg",
+              "caption_sl": "Mali podhod: prereza A-A in B-B 1:50",
+              "caption_en": "Small underpass: sections A-A and B-B 1:50"
+            },
+            {
+              "file": "data/s04/s04_v05_08_v1_2026-11-14.jpg",
+              "caption_sl": "Odstopanje oblaka od posplošenega modela, mediana 24,5 mm",
+              "caption_en": "Cloud to model deviation, median 24.5 mm"
+            },
+            {
+              "file": "data/s04/s04_v05_09_v1_2026-11-14.jpg",
+              "caption_sl": "Zaznane cone, višine in odprtine (rez sten 1 m nad tlemi)",
+              "caption_en": "Detected zones, levels and openings (wall slice 1 m above each floor)"
+            },
+            {
+              "file": "data/s04/s04_v05_10_v1_2026-11-14.jpg",
+              "caption_sl": "Združen oblak dveh zajemov: rez na 1,0 m in višine tal",
+              "caption_en": "Merged cloud of two captures: slice at 1.0 m and floor heights"
             }
           ],
           "videos": [],
@@ -1773,7 +1859,7 @@
           "sheet": null
         }
       ],
-      "cover": "data/s04/s04_v01_01_v1_2026-11-14.jpg",
+      "cover": "data/s04/s04_v05_06_v1_2026-11-14.jpg",
       "sites": [
         {
           "name": "Plečnikov podhod pod Slovensko cesto",
@@ -2058,6 +2144,7 @@
       "lidar": true,
       "apps": [
         "Scaniverse",
+        "3D Scanner App",
         "COLMAP",
         "Meshroom",
         "CloudCompare",
@@ -2122,6 +2209,11 @@
           "date": "23. 11. 2026",
           "text_sl": "Vaja 4: model v Rhinu, tloris 1:100 in kontrola mer",
           "text_en": "Exercise 4: Rhino model, plan 1:100 and dimension check"
+        },
+        {
+          "date": "27. 11. 2026",
+          "text_sl": "Vaja 2: Dva zajema sobe s 3D Scanner App",
+          "text_en": "Exercise 2: Two room captures with 3D Scanner App"
         }
       ],
       "exhibition": {
@@ -2172,6 +2264,32 @@
               "caption_en": "Scaniverse: room"
             }
           ]
+        },
+        {
+          "n": 2,
+          "date": "2026-11-27",
+          "steps": [
+            1
+          ],
+          "title_sl": "Dva zajema sobe s 3D Scanner App",
+          "title_en": "Two room captures with 3D Scanner App",
+          "summary_sl": [
+            "Dva teksturirana zajema iste sobe s 3D Scanner App, 27. 11. 2026: 257.000 oglišč iz 27 slik (približno 55 MB) in 199.000 oglišč iz 32 slik (približno 50 MB); številke so povzetki aplikacije.",
+            "Primerjava je vizualna: oba zajema pokažeta dele sten, vogale in opremo, površine pa so prekinjene, z luknjami, nepravilnimi robovi in nepopolnimi tlemi.",
+            "Oddano: poročilo, dva pogleda od zgoraj, dva videa modela in dva modela USDZ. Slike sobe niso objavljene, ker gre za zasebni prostor.",
+            "Kaj manjka po poročilu: oba zajema sta iz iste aplikacije, kontrolnih mer ni, prikazani razdalji 4,780 m in 4,139 m nista primerljivi meri."
+          ],
+          "summary_en": [
+            "Two textured captures of the same room with 3D Scanner App on 27 Nov 2026: 257,000 vertices from 27 images (about 55 MB) and 199,000 vertices from 32 images (about 50 MB); the figures are the app summaries.",
+            "The comparison is visual: both captures show parts of the walls, corners and furniture, but the surfaces are discontinuous, with holes, irregular edges and incomplete floors.",
+            "Handed in: a report, two top-down views, two model videos and two USDZ models. Images of the room are not published because it is a private space.",
+            "What is missing according to the report: both captures come from one app, there are no control measurements, and the displayed distances 4.780 m and 4.139 m are not matched dimensions."
+          ],
+          "images": [],
+          "videos": [],
+          "video": null,
+          "mesh": null,
+          "sheet": null
         },
         {
           "n": 3,
