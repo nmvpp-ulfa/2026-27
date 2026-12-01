@@ -1,5 +1,5 @@
 // Viewer for student pages and comparison: point cloud, generalised model, deviation,
-// horizontal section plane and a two-point measuring tool.
+// section planes along x, y and z (one slider drives the selected axes) and a two-point measuring tool.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -20,6 +20,11 @@ export class Viewer {
   model: THREE.Group | null = null;
   mesh: THREE.Object3D | null = null;
   clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e4);
+  clipX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 1e4);
+  clipY = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4);
+  // every plane removes what lies beyond it, so several axes together keep one corner box (like a section box)
+  clips = [this.clipX, this.clipY, this.clip];
+  axes = { x: false, y: false, z: true };
   bounds = new THREE.Box3();
   onCamera: (() => void) | null = null;
   onStart: (() => void) | null = null;
@@ -76,7 +81,7 @@ export class Viewer {
     const g = await loadStudentCloud(path, count);
     const bb = g.boundingBox!;
     const mat = viewerMaterial(bb.min.z, bb.max.z);
-    mat.clippingPlanes = [this.clip];
+    mat.clippingPlanes = this.clips;
     this.points = new THREE.Points(g, mat);
     this.scene.add(this.points);
     this.bounds.union(bb);
@@ -101,7 +106,7 @@ export class Viewer {
 
   async loadModel(path: string) {
     const json = await fetchJson<ModelJson>(path);
-    this.model = buildModel(json, [this.clip]);
+    this.model = buildModel(json, this.clips);
     this.scene.add(this.model);
     const bb = new THREE.Box3().setFromObject(this.model);
     this.bounds.union(bb);
@@ -113,11 +118,12 @@ export class Viewer {
 
   // the section plane rises from the floor to t (0..1 of the height range) on load
   sweepSection(t: number | null, ms = 1600) {
-    if (this.bounds.isEmpty()) { this.setSection(t); return; }
+    if (this.bounds.isEmpty() || this.axes.x || this.axes.y || !this.axes.z) { this.setSection(t); return; }
     this.sweepZ(t === null ? null : this.bounds.min.z + t * (this.bounds.max.z - this.bounds.min.z), ms);
   }
   sweepZ(z: number | null, ms = 1600) {
     if (this.bounds.isEmpty()) { this.setSectionZ(z); return; }
+    this.clipX.constant = 1e4; this.clipY.constant = 1e4;
     this.sweep = { from: this.bounds.min.z, to: z, t0: performance.now(), ms };
   }
 
@@ -136,7 +142,7 @@ export class Viewer {
       const src = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.MeshStandardMaterial;
       m.material = new THREE.MeshBasicMaterial({
         map: src?.map ?? null, color: src?.map ? 0xffffff : (src?.color ?? new THREE.Color('#8A8D8F')),
-        vertexColors: !!m.geometry.getAttribute('color'), side: THREE.DoubleSide, clippingPlanes: [this.clip],
+        vertexColors: !!m.geometry.getAttribute('color'), side: THREE.DoubleSide, clippingPlanes: this.clips,
       });
     });
     // put the lowest point on z = 0 like the clouds and models
@@ -167,14 +173,30 @@ export class Viewer {
     u.uColor.value = srgb(hex);
   }
 
-  // t in 0..1 of the height range; null switches the section off
+  // which axes the section slider moves; at least one stays selected
+  setSectionAxes(a: { x: boolean; y: boolean; z: boolean }) {
+    this.axes = a.x || a.y || a.z ? { ...a } : { x: false, y: false, z: true };
+  }
+  // t in 0..1 of each selected axis range; null switches the section off
   setSection(t: number | null) {
     this.sweep = null;
-    if (t === null || this.bounds.isEmpty()) { this.clip.constant = 1e4; return; }
-    this.clip.constant = this.bounds.min.z + t * (this.bounds.max.z - this.bounds.min.z);
+    const b = this.bounds, on = t !== null && !b.isEmpty();
+    const at = (k: 'x' | 'y' | 'z') => (on && this.axes[k] ? b.min[k] + t! * (b.max[k] - b.min[k]) : 1e4);
+    this.clipX.constant = at('x');
+    this.clipY.constant = at('y');
+    this.clip.constant = at('z');
   }
-  setSectionZ(z: number | null) { this.sweep = null; this.clip.constant = z === null ? 1e4 : z; }
+  setSectionZ(z: number | null) {
+    this.sweep = null;
+    this.clipX.constant = 1e4; this.clipY.constant = 1e4;
+    this.clip.constant = z === null ? 1e4 : z;
+  }
   sectionHeight() { return this.clip.constant > 1e3 ? null : this.clip.constant; }
+  // current cut position per axis in model metres, null where that axis does not cut
+  sectionInfo() {
+    const v = (p: THREE.Plane) => (p.constant > 1e3 ? null : p.constant);
+    return { x: v(this.clipX), y: v(this.clipY), z: v(this.clip) };
+  }
 
   fit() {
     if (this.bounds.isEmpty()) return;
@@ -225,7 +247,7 @@ export class Viewer {
     if (this.points?.visible) targets.push(this.points);
     if (this.model?.visible) this.model.traverse((c) => { if ((c as THREE.Mesh).isMesh) targets.push(c); });
     if (this.mesh?.visible) this.mesh.traverse((c) => { if ((c as THREE.Mesh).isMesh) targets.push(c); });
-    const hits = ray.intersectObjects(targets, false).filter((h) => this.clip.distanceToPoint(h.point) >= 0);
+    const hits = ray.intersectObjects(targets, false).filter((h) => this.clips.every((p) => p.distanceToPoint(h.point) >= 0));
     if (!hits.length) return;
     const p = hits[0].point.clone();
     if (!this.pending) { this.pending = p; return; }

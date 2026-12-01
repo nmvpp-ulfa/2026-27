@@ -114,3 +114,61 @@
 .viewer-nav a { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 50%; padding: 7px 10px; background: var(--graphite-800); border: 1px solid var(--line-2); color: var(--fg-1); font: 400 11px/1.2 var(--font-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase; text-decoration: none; }
 .viewer-nav a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .viewer-nav a:hover, .viewer-nav a:focus-visible { border-color: var(--orange-500); color: var(--orange-500); }
+
+/* student page: latest result in the first row, the other attempts below it, then the viewer tools */
+.cloud-pick { display: grid; gap: 10px; padding: 4px 0 6px; }
+.cp-row { display: grid; grid-template-columns: 140px 1fr; gap: 12px; align-items: center; }
+.cp-final { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; width: 100%; text-align: left; padding: 12px 14px; background: var(--surface-1); border: 1px solid var(--line-2); border-left: 3px solid var(--orange-500); color: var(--fg-1); cursor: pointer; font: inherit; }
+.cp-final b { font: 700 16px/1.3 var(--font-display); }
+.cp-final:hover { border-color: var(--orange-500); }
+.cp-final[aria-pressed="true"] { background: rgba(255, 90, 31, .08); border-color: var(--orange-500); }
+.cp-final[disabled] { cursor: progress; }
+.cp-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 400 var(--fs-micro)/1.3 var(--font-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--fg-2); }
+.cp-tag { display: inline-flex; padding: 3px 6px; border: 1px solid var(--orange-500); color: var(--orange-500); font: 400 10px/1 var(--font-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase; }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cp-chips .chip { height: auto; min-height: var(--control-h-sm); padding: 6px 10px; text-align: left; line-height: 1.3; }
+.axis-chips { display: inline-flex; }
+.chip--axis { min-width: 30px; justify-content: center; padding: 0 8px; }
+.axis-chips .chip--axis + .chip--axis { margin-left: -1px; }
+
+/* selected-cloud description (01), per-cloud cards (03) and measurements per cloud (04) */
+.cl-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cl { border: 1px solid var(--line-1); background: var(--surface-1); padding: 14px 16px; display: grid; gap: 12px; align-content: start; }
+.cl--final { grid-column: 1 / -1; border-color: var(--orange-500); border-left-width: 3px; }
+.cl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.cl-head b { font: 700 16px/1.3 var(--font-display); flex: 1 1 260px; }
+.badge--final { border-color: var(--orange-500); background: var(--orange-500); color: var(--fg-on-signal); }
+.cl-body { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 16px 24px; }
+.cl:not(.cl--final) .cl-body { grid-template-columns: 1fr; }
+.cl-side { display: grid; gap: 12px; align-content: start; }
+.cl-metrics { grid-template-columns: 1fr 1fr; }
+.cl-metrics .metric { padding: 10px 12px; }
+.cl-metrics .metric .v { font-size: 22px; }
+.cl-note { margin-top: -6px; }
+.cl-text { display: grid; gap: 8px; align-content: start; }
+.cl-text .label { margin-top: 4px; }
+.cl-none { margin: 0; color: var(--fg-3); font-size: var(--fs-small); }
+.sel-desc { display: grid; gap: 14px; }
+.sel-desc > .cl-head b { font-size: 20px; }
+.sel-project { margin: 0; padding-top: 12px; border-top: 1px solid var(--line-1); color: var(--fg-2); font-size: var(--fs-small); }
+.meas-list { display: grid; gap: 18px; }
+.meas-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 6px; }
+.meas-head b { font: 700 14px/1.3 var(--font-display); }
+.tbl-wrap { overflow-x: auto; }
+.meas-block--final { padding-left: 12px; border-left: 3px solid var(--orange-500); }
+
+/* 3D print (09) */
+.p3 { display: grid; gap: 12px; }
+.p3-state { display: flex; gap: 12px; align-items: center; }
+.badge--p3-draft { border-color: var(--orange-500); color: var(--orange-500); }
+.badge--p3-printed { border-color: var(--orange-500); background: var(--orange-500); color: var(--fg-on-signal); }
+.badge--p3-none { border-style: dashed; color: var(--fg-3); }
+.p3-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.p3-img { margin: 0; display: grid; gap: 4px; }
+.p3-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--graphite-800); border: 1px solid var(--line-1); display: block; }
+.p3-plan { margin: 0; color: var(--fg-3); font-size: var(--fs-small); }
+
+@media (max-width: 900px) {
+  .cl-list, .cl-body { grid-template-columns: 1fr; }
+  .cp-row { grid-template-columns: 1fr; gap: 6px; }
+}

@@ -1,9 +1,10 @@
-// "/student/?id=.." one page per capture: hero viewer, data, measurements, attempts, sheets, final outputs.
+// "/student/?id=..&cloud=k" one page per student: latest result and other attempts in the viewer, per-cloud details,
+// measurements, exercises, outputs and the 3D print.
 import '../styles/base.css';
 import '../styles/pages.css';
 import { mountChrome } from '../lib/chrome';
 import { lang, num, int, onLang, t } from '../lib/i18n';
-import { byId, label, locName, rich, students, textOf, url, type Exercise, type Student } from '../lib/data';
+import { byId, cloudDetail, label, locName, print3dOf, rich, students, textOf, url, type CloudDetail, type Exercise, type Measurement, type Student } from '../lib/data';
 import { avatarSvg } from '../lib/avatar';
 import { appLabel, deviceLabel, stepsBar } from '../lib/cards';
 import { Viewer, type MeasureResult } from '../three/viewer';
@@ -18,25 +19,34 @@ const fmtM = (m: number) => `${num(m, 2)} m`;
 let viewer: Viewer | null = null;
 const layers = { cloud: true, rgb: true, model: false, deviation: false, mesh: false };
 let measuring = false;
-let section = 100; // default: whole cloud, no cutaway (100 = off); the slider cuts from the top
-let activeCloud = 0; // index into cloudList(): 0 = main cloud (the one the model belongs to)
+let section = 100; // default: whole cloud, no cutaway (100 = off); the slider cuts from the far end of each axis
+// index into cloudList(): 0 = latest result (main cloud with its generalised model); ?cloud=k opens another one
+let activeCloud = Math.max(0, Number(new URLSearchParams(location.search).get('cloud')) || 0);
+const axes = { x: false, y: false, z: true }; // axes the one section slider moves (any combination)
 const myMeasures: number[] = [];
 
 // Textured meshes, photos and videos show the place itself: only with consent for the location.
 const media = (s: Student) => s.consent_location_publication;
 const meshOf = (s: Student) => (media(s) ? s.files.mesh || [...(s.exercises ?? [])].reverse().find((e) => e.mesh)?.mesh || null : null);
-const L = (o: any, k: string) => (lang() === 'sl' ? o[k + '_sl'] : o[k + '_en']) ?? o[k + '_sl'];
+const L = (o: any, k: string) => (lang() === 'sl' ? o?.[k + '_sl'] : o?.[k + '_en']) ?? o?.[k + '_sl'];
+const fmtDate = (iso?: string | null) => {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return lang() === 'sl' ? `${d}. ${m}. ${y}` : new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+const cmv = (v: number | null | undefined) => (v === null || v === undefined ? '—' : `${num(v)} cm`);
+const pad2 = (n: number) => String(n).padStart(2, '0');
 
 function exerciseCard(s: Student, e: Exercise) {
-  const steps = Array.from({ length: 9 }, (_, k) => `<i class="${e.steps.includes(k + 1) ? 'on' : ''}" title="${String(k + 1).padStart(2, '0')}"></i>`).join('');
+  const steps = Array.from({ length: 9 }, (_, k) => `<i class="${e.steps.includes(k + 1) ? 'on' : ''}" title="${pad2(k + 1)}"></i>`).join('');
   const sum = (L(e, 'summary') as string[] | undefined) ?? [];
   const imgs = media(s) ? e.images : [];
   const vids = media(s) ? [...(e.videos ?? []), ...(e.video ? [{ file: e.video }] : [])] : [];
   return `<article class="ex" id="ex${e.n}">
     <header class="ex-head">
-      <span class="ex-n">${String(e.n).padStart(2, '0')}</span>
+      <span class="ex-n">${pad2(e.n)}</span>
       <div class="ex-meta">
-        <span class="label">${t('st.ex')} ${String(e.n).padStart(2, '0')}${e.date ? ' // ' + e.date : ''}</span>
+        <span class="label">${t('st.ex')} ${pad2(e.n)}${e.date ? ' // ' + e.date : ''}</span>
         ${L(e, 'title') ? `<b>${rich(L(e, 'title'))}</b>` : ''}
       </div>
       <div class="ex-steps"><span class="label">${t('st.steps')}</span><div class="steps-bar">${steps}</div></div>
@@ -64,20 +74,127 @@ function cloudList(s: Student): CloudRef[] {
   return [main, ...(s.files.clouds_extra || []).map((c) => ({ file: c.file, count: c.count, rgb: c.rgb !== false, caption: L(c, 'caption'), model: c.model_json ?? null }))];
 }
 
+function measTable(ms: Measurement[]) {
+  const rows = ms.map((m) => {
+    const ref = m.tape_cm ?? m.model_cm ?? null;
+    const d = ref === null || m.cloud_cm === null || m.cloud_cm === undefined ? null : Math.round((m.cloud_cm - ref) * 10) / 10;
+    return `<tr><td>${t('el.' + m.element)}</td><td class="num">${cmv(m.tape_cm)}</td><td class="num">${cmv(m.cloud_cm)}</td><td class="num">${cmv(m.model_cm)}</td><td class="num${d !== null && Math.abs(d) > 3 ? ' warn' : ''}">${d === null ? '—' : (d >= 0 ? '+' : '') + num(d) + ' cm'}</td></tr>`;
+  }).join('');
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>${t('el.element')}</th><th class="num">${t('el.tape')}</th><th class="num">${t('el.cloud')}</th><th class="num">${t('el.model')}</th><th class="num">${t('el.diff')}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+const attemptBadge = (k: number) => (k === 0 ? `<span class="badge badge--final">${t('st.final')}</span>` : `<span class="badge">${t('st.attempt')} ${pad2(k)}</span>`);
+
+// first row: the latest result (main cloud with its generalised model); the other attempts below it
+function cloudPicker(s: Student, clouds: CloudRef[]) {
+  if (!clouds.length) return '';
+  const fin = clouds[0];
+  const d = cloudDetail(s, fin.file);
+  const meta = [fmtDate(d?.date), L(d, 'device') || ''].filter(Boolean).join(' // ');
+  return `<div class="cloud-pick">
+    <div class="cp-row">
+      <span class="label label--signal">${t('st.final')}</span>
+      <button type="button" class="cp-final" data-cloud="0" aria-pressed="${activeCloud === 0}">
+        <b>${rich(fin.caption)}</b>
+        <span class="cp-meta">${fin.model ? `<span class="cp-tag">+ ${t('layer.model')}</span>` : ''}${meta ? `<span>${rich(meta)}</span>` : ''}</span>
+      </button>
+    </div>
+    ${clouds.length > 1 ? `<div class="cp-row">
+      <span class="label">${t('st.others')}</span>
+      <div class="cp-chips">${clouds.slice(1).map((c, i) => `<button type="button" class="chip" data-cloud="${i + 1}" aria-pressed="${activeCloud === i + 1}">${rich(c.caption)}${c.model ? ` <span class="chip-note">+ ${t('st.modelShort')}</span>` : ''}</button>`).join('')}</div>
+    </div>` : ''}
+  </div>`;
+}
+
+// section 03: what the logs and the submitted files say about one cloud and its generalised model
+function cloudCard(s: Student, c: CloudRef, k: number) {
+  const shown = k === activeCloud;
+  return `<article class="cl${k === 0 ? ' cl--final' : ''}" id="cloud${k}">
+    <header class="cl-head">
+      ${attemptBadge(k)}
+      <b>${rich(c.caption)}</b>
+      <button type="button" class="btn btn--sm${shown ? '' : ' btn--ghost'}" data-show-cloud="${k}"${shown ? ' aria-current="true"' : ''}>${shown ? t('st.shown') : t('st.showInViewer')}</button>
+    </header>
+    ${cloudBody(s, c, k)}
+  </article>`;
+}
+
+// section 01: always describes what is shown in the main viewer; the other sections are the process
+function selectedDesc(s: Student, c: CloudRef, k: number) {
+  return `<div class="sel-desc${k === 0 ? ' sel-desc--final' : ''}">
+    <header class="cl-head">${attemptBadge(k)}<b>${rich(c.caption)}</b><span class="label label--signal">${t('st.inViewerNow')}</span></header>
+    ${cloudBody(s, c, k)}
+    <p class="sel-project"><span class="label">${t('st.project')}</span> ${rich(textOf(s))}</p>
+  </div>`;
+}
+
+function cloudBody(s: Student, c: CloudRef, k: number) {
+  const d: CloudDetail = cloudDetail(s, c.file) || {};
+  const isMain = k === 0;
+  const met = isMain ? { median_dev_cm: s.metrics.median_dev_cm, within_5cm_pct: s.metrics.within_5cm_pct } : d.metrics;
+  const pts = d.points ?? (isMain ? s.metrics.points : null);
+  const rows = ([
+    [t('ci.date'), fmtDate(d.date)],
+    [t('ci.processed'), fmtDate(d.processed)],
+    [t('m.device'), L(d, 'device') || ''],
+    [t('m.app'), d.app || ''],
+    [t('ci.points'), pts ? int(pts) : ''],
+    [t('ci.web'), int(c.count)],
+    [t('ci.spacing'), d.spacing_cm ? `≈ ${num(d.spacing_cm)} cm` : ''],
+  ] as [string, string][]).filter((r) => r[1]);
+  const list = (a: string[]) => `<ul class="ex-sum">${a.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>`;
+  const desc = (L(d, 'desc') as string[] | undefined) ?? [];
+  const model = (L(d, 'model') as string[] | undefined) ?? [];
+  const issues = (L(d, 'issues') as string[] | undefined) ?? [];
+  const hasMet = !!met && (met.median_dev_cm !== null || met.within_5cm_pct !== null);
+  const note = L(met, 'note');
+  return `<div class="cl-body">
+      <div class="cl-side">
+        ${rows.length ? `<dl class="kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${rich(b)}</dd>`).join('')}</dl>` : ''}
+        ${hasMet ? `<div class="metrics cl-metrics">
+          <div class="metric"><span class="label">${t('m.median')}</span><span class="v">${met!.median_dev_cm === null ? '—' : num(met!.median_dev_cm, 2) + '<small>cm</small>'}</span></div>
+          <div class="metric"><span class="label">${t('m.within')}</span><span class="v">${met!.within_5cm_pct === null ? '—' : num(met!.within_5cm_pct) + '<small>%</small>'}</span></div>
+        </div><p class="label cl-note">${t('ci.fromLog')}${note ? ', ' + rich(note) : ''}</p>` : ''}
+      </div>
+      <div class="cl-text">
+        ${desc.length ? `<div class="label">${t('ci.process')}</div>${list(desc)}` : ''}
+        <div class="label">${t('ci.model')}${c.model ? ` <span class="cp-tag">${t('ci.inViewer')}</span>` : ''}</div>
+        ${model.length ? list(model) : `<p class="cl-none">${c.model ? t('ci.modelNoText') : t('ci.noModel')}</p>`}
+        ${issues.length ? `<div class="label">${t('ci.issues')}</div>${list(issues)}` : ''}
+      </div>
+    </div>`;
+}
+
+// section 09: the model for the 3D print (state, scale and size from the student's files; photos of the print later)
+function print3dSection(s: Student) {
+  const p = print3dOf(s);
+  const status = p?.status ?? 'none';
+  const text = (L(p, 'text') as string[] | undefined) ?? [];
+  const imgs = p?.images ?? [];
+  return `<section class="sec wide">
+    <div class="sec-head"><span class="label"><b>09</b> // ${t('st.print3d')}</span></div>
+    <div class="p3">
+      <div class="p3-state"><span class="badge badge--p3-${status}">${t('p3.' + status)}</span>${p?.date ? `<span class="label">${fmtDate(p.date)}</span>` : ''}</div>
+      ${text.length ? `<ul class="ex-sum">${text.map((x) => `<li>${rich(x)}</li>`).join('')}</ul>` : `<p class="cl-none">${t('p3.noneText')}</p>`}
+      ${imgs.length ? `<div class="p3-gallery">${imgs.map((im) => `<figure class="p3-img"><img src="${url(im.file)}" alt="${rich(L(im, 'caption') || t('st.print3d'))}" loading="lazy">${L(im, 'caption') ? `<figcaption class="label">${rich(L(im, 'caption'))}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+      <p class="p3-plan">${t('p3.plan')}</p>
+    </div>
+  </section>`;
+}
+
 function renderPage(s: Student) {
   const hasCloud = !!s.files.pointcloud && s.consent_location_publication;
-  const clouds = cloudList(s);
+  const clouds = hasCloud ? cloudList(s) : [];
+  if (activeCloud >= clouds.length) activeCloud = 0;
   const noModel = clouds.length ? !clouds[activeCloud]?.model : !s.files.model_json; // model and deviation belong to the shown cloud
   const i = students.indexOf(s);
   const prev = students[(i - 1 + students.length) % students.length];
   const next = students[(i + 1) % students.length];
   const other = students.find((o) => o.id !== s.id && o.phase === s.phase && o.lidar !== s.lidar) || next;
-  const cm = (v: number | null | undefined) => (v === null || v === undefined ? '—' : `${num(v)} cm`);
-  const measRows = s.measurements.map((m) => {
-    const ref = m.tape_cm ?? m.model_cm ?? null;
-    const d = ref === null ? null : Math.round((m.cloud_cm - ref) * 10) / 10;
-    return `<tr><td>${t('el.' + m.element)}</td><td class="num">${cm(m.tape_cm)}</td><td class="num">${cm(m.cloud_cm)}</td><td class="num">${cm(m.model_cm)}</td><td class="num${d !== null && Math.abs(d) > 3 ? ' warn' : ''}">${d === null ? '—' : (d >= 0 ? '+' : '') + num(d) + ' cm'}</td></tr>`;
-  }).join('');
+  // measurements per cloud: the latest result first, then every attempt whose log gives a table
+  const measBlocks = clouds.map((c, k) => ({ c, k, ms: k === 0 ? s.measurements : (cloudDetail(s, c.file)?.measurements ?? []) }));
+  const measShown = measBlocks.filter((b) => b.k === 0 || b.ms.length);
+  const measSkipped = measBlocks.length - measShown.length;
 
   main.innerHTML = `<div class="wrap">
     <div class="st-head">
@@ -93,14 +210,12 @@ function renderPage(s: Student) {
         <dt>${t('m.device')}</dt><dd>${deviceLabel(s)}</dd>
         <dt>${t('m.app')}</dt><dd>${appLabel(s)}</dd>
         <dt>${t('m.status')}</dt><dd class="live">${t('status.' + s.status)}</dd>
-        <dt>${t('m.step')}</dt><dd>${String(s.reached_step).padStart(2, '0')} / 09</dd>
+        <dt>${t('m.step')}</dt><dd>${pad2(s.reached_step)} / 09</dd>
       </dl>
     </div>
 
+    ${cloudPicker(s, clouds)}
     <div class="viewer-tools">
-      ${hasCloud && clouds.length > 1 ? `<div class="group"><span class="label">${t('st.cloud')}</span>
-        ${clouds.map((c, k) => `<button type="button" class="chip" data-cloud="${k}" aria-pressed="${k === activeCloud}">${rich(c.caption)}</button>`).join('')}
-      </div>` : ''}
       <div class="group"><span class="label">${t('st.layers')}</span>
         ${chip('cloud', hasCloud && layers.cloud, !hasCloud)}
         ${chip('rgb', hasCloud && layers.rgb, !hasCloud || !clouds[activeCloud]?.rgb)}
@@ -110,6 +225,7 @@ function renderPage(s: Student) {
         ${chip('deviation', hasCloud && layers.deviation, !hasCloud || noModel)}
       </div>
       <div class="group range"><span class="label">${t('st.section')}</span>
+        <span class="axis-chips" role="group" aria-label="${t('st.axes')}">${(['x', 'y', 'z'] as const).map((a) => `<button type="button" class="chip chip--axis" data-axis="${a}" aria-pressed="${axes[a]}" title="${t('st.axis')} ${a.toUpperCase()}">${a.toUpperCase()}</button>`).join('')}</span>
         <input type="range" min="0" max="100" value="${section}" id="section" aria-label="${t('st.section')}">
         <span class="data" id="sectionVal"></span>
       </div>
@@ -132,15 +248,18 @@ function renderPage(s: Student) {
     ${hasCloud ? '' : `<p class="notice" style="margin-top:12px">${t('st.noConsentLoc')}</p>`}
 
     <div class="st-grid">
-      <section class="sec">
+      <section class="sec${clouds.length ? ' wide' : ''}">
         <div class="sec-head"><span class="label"><b>01</b> // ${t('st.desc')}</span></div>
-        <p>${rich(textOf(s))}</p>
+        ${clouds.length ? selectedDesc(s, clouds[activeCloud], activeCloud) : `<p>${rich(textOf(s))}</p>`}
       </section>
       <section class="sec wide">
         <div class="sec-head"><span class="label"><b>02</b> // ${t('st.exercises')}</span></div>
         ${s.exercises?.length ? `<div class="ex-list">${s.exercises.map((e) => exerciseCard(s, e)).join('')}</div>` : `<p class="notice">${t('st.noEx')}</p>`}
       </section>
-      <section class="sec">
+      ${clouds.length ? `<section class="sec wide">
+        <div class="sec-head"><span class="label"><b>03</b> // ${t('st.clouds')} ${demoBadge(s)}</span></div>
+        <div class="cl-list">${clouds.map((c, k) => cloudCard(s, c, k)).join('')}</div>
+      </section>` : `<section class="sec">
         <div class="sec-head"><span class="label"><b>03</b> // ${t('st.data')} ${demoBadge(s)}</span></div>
         <div class="metrics">
           <div class="metric"><span class="label">${t('m.points')}</span><span class="v">${s.metrics.points === null ? '—' : int(s.metrics.points)}</span></div>
@@ -148,22 +267,28 @@ function renderPage(s: Student) {
           <div class="metric"><span class="label">${t('m.within')}</span><span class="v">${s.metrics.within_5cm_pct === null ? '—' : num(s.metrics.within_5cm_pct) + '<small>%</small>'}</span></div>
           <div class="metric"><span class="label">${t('m.scale')}</span><span class="v">${s.metrics.scale_err_cm === null ? '—' : (s.metrics.scale_err_cm >= 0 ? '+' : '') + num(s.metrics.scale_err_cm) + '<small>cm</small>'}</span></div>
         </div>
-      </section>
-      <section class="sec">
+      </section>`}
+      <section class="sec${clouds.length ? ' wide' : ''}">
         <div class="sec-head"><span class="label"><b>04</b> // ${t('st.measurements')} ${demoBadge(s)}</span></div>
-        ${s.measurements.length ? `<table class="tbl"><thead><tr><th>${t('el.element')}</th><th class="num">${t('el.tape')}</th><th class="num">${t('el.cloud')}</th><th class="num">${t('el.model')}</th><th class="num">${t('el.diff')}</th></tr></thead><tbody>${measRows}</tbody></table><p class="label" style="margin-top:8px">${t('el.diffNote')}</p>` : `<p class="notice">${t('notStated')}</p>`}
+        ${clouds.length ? `<div class="meas-list">${measShown.map(({ c, k, ms }) => `<div class="meas-block${k === 0 ? ' meas-block--final' : ''}">
+          <div class="meas-head">${attemptBadge(k)}<b>${rich(c.caption)}</b></div>
+          ${ms.length ? measTable(ms) : `<p class="cl-none">${t('st.noMeas')}</p>`}
+        </div>`).join('')}</div>
+        ${measSkipped ? `<p class="label" style="margin-top:10px">${t('st.measSkipped')}</p>` : ''}`
+        : (s.measurements.length ? measTable(s.measurements) : `<p class="notice">${t('notStated')}</p>`)}
+        <p class="label" style="margin-top:8px">${t('el.diffNote')}</p>
         <div style="margin-top:16px"><span class="label">${t('st.yourMeas')}</span><ol class="data" id="myMeas" style="margin:6px 0 0;padding-left:20px"></ol></div>
       </section>
       <section class="sec">
         <div class="sec-head"><span class="label"><b>05</b> // ${t('st.attempts')}</span></div>
         <div class="label" style="margin-bottom:6px">${t('st.ai')}</div>
-        ${s.ai_models.length ? s.ai_models.map((m) => `<div class="ai-row"><span>${m.name}</span>${stepsBar(m.reached_step)}<span class="label">${t('st.upto')} ${String(m.reached_step).padStart(2, '0')}</span></div>`).join('') : `<p class="data" style="color:var(--fg-3)">${t('notStated')}</p>`}
+        ${s.ai_models.length ? s.ai_models.map((m) => `<div class="ai-row"><span>${m.name}</span>${stepsBar(m.reached_step)}<span class="label">${t('st.upto')} ${pad2(m.reached_step)}</span></div>`).join('') : `<p class="data" style="color:var(--fg-3)">${t('notStated')}</p>`}
         ${s.worklog.length ? `<div class="label" style="margin:18px 0 6px">${t('st.worklog')}</div>
         <dl class="kv">${s.worklog.map((w) => `<dt>${rich(w.date)}</dt><dd>${rich(lang() === 'sl' ? w.text_sl : w.text_en)}</dd>`).join('')}</dl>` : ''}
       </section>
       <section class="sec wide">
         <div class="sec-head"><span class="label"><b>06</b> // ${t('st.sheets')}</span></div>
-        ${s.files.sheets.length ? '' : `<p class="notice">${t('st.notPublished')}</p>`}<div class="sheets">${s.files.sheets.map((sh) => `<div class="sheet"><span class="label">${t('st.week')} ${String(sh.week).padStart(2, '0')}</span><div class="bar"></div><span class="badge badge--missing">${sh.file ? 'PDF' : t('st.missing')}</span></div>`).join('')}</div>
+        ${s.files.sheets.length ? '' : `<p class="notice">${t('st.notPublished')}</p>`}<div class="sheets">${s.files.sheets.map((sh) => `<div class="sheet"><span class="label">${t('st.week')} ${pad2(sh.week)}</span><div class="bar"></div><span class="badge badge--missing">${sh.file ? 'PDF' : t('st.missing')}</span></div>`).join('')}</div>
       </section>
       <section class="sec">
         <div class="sec-head"><span class="label"><b>07</b> // ${t('st.outputs')}</span></div>
@@ -178,6 +303,7 @@ function renderPage(s: Student) {
           <dt>${t('st.print')}</dt><dd>${rich(s.exhibition.print ?? '[vnesi]')}</dd>
         </dl>
       </section>
+      ${print3dSection(s)}
     </div>
 
     <nav class="st-nav">
@@ -192,9 +318,12 @@ function renderPage(s: Student) {
 }
 
 function sectionText() {
-  const z = viewer?.sectionHeight();
-  return z === null || z === undefined ? t('st.off') : `+${num(z, 2)} m`;
+  const i = viewer?.sectionInfo();
+  if (!i) return t('st.off');
+  const parts = (['x', 'y', 'z'] as const).filter((k) => i[k] !== null).map((k) => `${k} ${num(i[k]!, 2)}`);
+  return parts.length ? `${parts.join(' · ')} m` : t('st.off');
 }
+const sectionT = () => (section >= 100 ? null : section / 100);
 
 function applyLayers(hasCloud: boolean) {
   if (!viewer) return;
@@ -204,10 +333,37 @@ function applyLayers(hasCloud: boolean) {
   viewer.setMeshVisible(layers.mesh);
 }
 
+// load another cloud of the student (with its model) into the viewer; the page keeps its scroll position
+async function selectCloud(s: Student, k: number, toViewer = false) {
+  const c = cloudList(s)[k];
+  if (!viewer || !c) return;
+  if (toViewer) document.getElementById('viewer')!.scrollIntoView({ behavior: motionOn() ? 'smooth' : 'auto', block: 'center' });
+  if (k === activeCloud) return;
+  document.querySelectorAll<HTMLButtonElement>('[data-cloud], [data-show-cloud]').forEach((x) => { x.disabled = true; });
+  try {
+    await viewer.replaceCloud(url(c.file), c.count, c.model ? url(c.model) : null);
+    activeCloud = k;
+    layers.cloud = true;
+    if (!c.model) { layers.model = false; layers.deviation = false; }
+    layers.rgb = c.rgb && !layers.deviation; // captured colours whenever the cloud has them
+  } catch (e) { console.error(e); }
+  const q = new URLSearchParams(location.search);
+  if (activeCloud) q.set('cloud', String(activeCloud)); else q.delete('cloud');
+  history.replaceState(null, '', `${location.pathname}?${q}`);
+  myMeasures.length = 0;
+  const y = window.scrollY;
+  renderPage(s); // refresh chip and card states; the viewer itself is kept
+  window.scrollTo(0, y);
+  applyLayers(!!s.files.pointcloud && s.consent_location_publication);
+  viewer.setSection(sectionT());
+  const sv = document.getElementById('sectionVal');
+  if (sv) sv.textContent = sectionText();
+}
+
 function bindTools(s: Student, hasCloud: boolean) {
   const vEl = document.getElementById('viewer')!;
   if (viewer) {
-    // re-render after a language switch: keep the 3D viewer, move it into the new container
+    // re-render after a language switch or a cloud change: keep the 3D viewer, move it into the new container
     vEl.innerHTML = '';
     vEl.appendChild(viewer.renderer.domElement);
     viewer.el = vEl;
@@ -227,34 +383,27 @@ function bindTools(s: Student, hasCloud: boolean) {
     document.getElementById('devLegend')!.style.display = layers.deviation ? 'flex' : 'none';
     applyLayers(hasCloud);
   }));
-  document.querySelectorAll<HTMLButtonElement>('[data-cloud]').forEach((b) => b.addEventListener('click', async () => {
-    const k = Number(b.dataset.cloud);
-    const c = cloudList(s)[k];
-    if (!viewer || !c || k === activeCloud) return;
-    document.querySelectorAll<HTMLButtonElement>('[data-cloud]').forEach((x) => { x.disabled = true; x.setAttribute('aria-pressed', String(x === b)); });
-    try {
-      await viewer.replaceCloud(url(c.file), c.count, c.model ? url(c.model) : null);
-      activeCloud = k;
-      layers.cloud = true;
-      if (!c.model) { layers.model = false; layers.deviation = false; }
-      layers.rgb = c.rgb && !layers.deviation; // captured colours whenever the cloud has them
-    } catch (e) { console.error(e); }
-    myMeasures.length = 0;
-    const y = window.scrollY;
-    renderPage(s); // refresh chip states; the viewer itself is kept
-    window.scrollTo(0, y);
-    applyLayers(hasCloud);
-    viewer.setSection(section >= 100 ? null : section / 100);
-    const sv = document.getElementById('sectionVal');
-    if (sv) sv.textContent = sectionText();
-  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-cloud]').forEach((b) => b.addEventListener('click', () => selectCloud(s, Number(b.dataset.cloud))));
+  document.querySelectorAll<HTMLButtonElement>('[data-show-cloud]').forEach((b) => b.addEventListener('click', () => selectCloud(s, Number(b.dataset.showCloud), true)));
   const range = document.getElementById('section') as HTMLInputElement;
   const val = document.getElementById('sectionVal')!;
   range.addEventListener('input', () => {
     section = Number(range.value);
-    viewer?.setSection(section >= 100 ? null : section / 100);
+    viewer?.setSection(sectionT());
     val.textContent = sectionText();
   });
+  // section axes: X, Y and Z in any combination, all moved by the one slider
+  document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((b) => b.addEventListener('click', () => {
+    const a = b.dataset.axis as keyof typeof axes;
+    const nextAxes = { ...axes, [a]: !axes[a] };
+    if (!nextAxes.x && !nextAxes.y && !nextAxes.z) return; // one axis always stays selected
+    Object.assign(axes, nextAxes);
+    document.querySelectorAll<HTMLButtonElement>('[data-axis]').forEach((c) => c.setAttribute('aria-pressed', String(axes[c.dataset.axis as keyof typeof axes])));
+    if (nextAxes[a] && section >= 100) { section = 50; range.value = '50'; } // a newly chosen axis shows a cut right away
+    viewer?.setSectionAxes(axes);
+    viewer?.setSection(sectionT());
+    val.textContent = sectionText();
+  }));
   val.textContent = sectionText();
   const mBtn = document.getElementById('measure')!;
   mBtn.addEventListener('click', () => {
@@ -299,7 +448,7 @@ function openLightbox(s: Student, n: number, k: number) {
   box.setAttribute('aria-modal', 'true');
   const draw = () => {
     const im = e.images[i];
-    box.innerHTML = `<figure><img src="${url(im.file)}" alt=""><figcaption class="label">${t('st.ex')} ${String(n).padStart(2, '0')} // ${i + 1} / ${e.images.length}${L(im, 'caption') ? ' // ' + rich(L(im, 'caption')) : ''}</figcaption></figure>
+    box.innerHTML = `<figure><img src="${url(im.file)}" alt=""><figcaption class="label">${t('st.ex')} ${pad2(n)} // ${i + 1} / ${e.images.length}${L(im, 'caption') ? ' // ' + rich(L(im, 'caption')) : ''}</figcaption></figure>
       <button type="button" class="lb-prev" aria-label="prev">←</button><button type="button" class="lb-next" aria-label="next">→</button>
       <button type="button" class="lb-close">${t('st.close')} ✕</button>`;
     box.querySelector('.lb-prev')!.addEventListener('click', (ev) => { ev.stopPropagation(); i = (i - 1 + e.images.length) % e.images.length; draw(); });
@@ -328,9 +477,12 @@ async function initViewer(s: Student) {
   const hasCloud = !!s.files.pointcloud && s.consent_location_publication;
   const vEl = document.getElementById('viewer')!;
   viewer = new Viewer(vEl);
+  const clouds = hasCloud ? cloudList(s) : [];
+  const first = clouds[activeCloud] ?? clouds[0];
   try {
-    if (hasCloud) await viewer.loadCloud(url(s.files.pointcloud!), s.files.pointcloud_count);
-    if (s.files.model_json) await viewer.loadModel(url(s.files.model_json));
+    if (first) await viewer.loadCloud(url(first.file), first.count);
+    const model = first ? first.model : s.files.model_json;
+    if (model) await viewer.loadModel(url(model));
     // no cloud and no generalised model yet: start with the latest scan mesh
     const m = meshOf(s);
     if (!hasCloud && !s.files.model_json && m) { await viewer.loadMesh(url(m)); meshLoaded = m; layers.mesh = true; }
@@ -343,10 +495,12 @@ async function initViewer(s: Student) {
     return;
   }
   vEl.querySelector('.viewer-poster')?.remove();
+  if (first) layers.rgb = first.rgb && !layers.deviation;
   applyLayers(hasCloud);
   viewer.fit();
-  if (motionOn()) viewer.sweepSection(section >= 100 ? null : section / 100);
-  else viewer.setSection(section >= 100 ? null : section / 100);
+  viewer.setSectionAxes(axes);
+  if (motionOn()) viewer.sweepSection(sectionT());
+  else viewer.setSection(sectionT());
   viewer.setAutoRotate(motionOn());
   onMotion((on) => viewer?.setAutoRotate(on));
   const val = document.getElementById('sectionVal');

@@ -2486,7 +2486,9 @@
         "plan_svg": null,
         "sheets": [],
         "downloads": [],
-        "pointcloud_rgb": true
+        "pointcloud_rgb": true,
+        "pointcloud_caption_sl": "Klet UL FA, oblak, očiščen v CloudCompare (vaja 4, preizkus metode)",
+        "pointcloud_caption_en": "UL FA basement, cloud cleaned in CloudCompare (exercise 4, method test)"
       },
       "worklog": [
         {

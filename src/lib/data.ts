@@ -1,6 +1,7 @@
 import studentsData from '../../content/students.json';
 import stepsData from '../../content/steps.json';
 import courseData from '../../content/course.json';
+import resultsData from '../../content/results.json';
 import { lang, t } from './i18n';
 
 export interface Exercise {
@@ -81,3 +82,19 @@ export function rich(s: string | null | undefined): string {
   return esc(s).replace(/\[(vnesi|preveri)(?::\s*([^\]]*))?\]/g, (_m, kind: string, note?: string) =>
     `<span class="mark mark--${kind}" title="${note ? esc(note) : ''}">${t('mark.' + kind)}${note ? ': ' + note : ''}</span>`);
 }
+
+// Per-cloud details (capture, processing, model, issues, measurements) and the 3D print state, from content/results.json.
+// Only facts from the students' logs and submitted files; the main cloud uses the student's metrics and measurements.
+export interface CloudDetail {
+  date?: string; processed?: string; device_sl?: string; device_en?: string; app?: string; points?: number; spacing_cm?: number;
+  desc_sl?: string[]; desc_en?: string[]; model_sl?: string[]; model_en?: string[]; issues_sl?: string[]; issues_en?: string[];
+  metrics?: { median_dev_cm: number | null; within_5cm_pct: number | null; note_sl?: string; note_en?: string };
+  measurements?: Measurement[];
+}
+export interface Print3d {
+  status: 'none' | 'draft' | 'printed'; date?: string; text_sl: string[]; text_en: string[];
+  images?: { file: string; caption_sl?: string; caption_en?: string }[];
+}
+const results = resultsData as unknown as Record<string, { clouds?: Record<string, CloudDetail>; print3d?: Print3d }>;
+export const cloudDetail = (s: Student, file: string): CloudDetail | null => results[s.id]?.clouds?.[file] ?? null;
+export const print3dOf = (s: Student): Print3d | null => results[s.id]?.print3d ?? null;
