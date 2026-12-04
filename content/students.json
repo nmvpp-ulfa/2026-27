@@ -1983,7 +1983,7 @@
           "summary_sl": [
             "Dva sosednja prostora pod Slovensko cesto na severni strani Kongresnega trga. Veliki podhod: smer sever–jug, širok približno 5 m in dolg 30 do 40 m, vhoda s stopnicami in rampo, ob obeh straneh valovite steklene vitrine namesto sten. Mali podhod: približno 4 × 5 m, stopnice s trga, parkirni avtomati in steklena vrata v podzemno garažo.",
             "LiDAR zajeme je z iPhone 18 Pro posnel nosilec predmeta, Robert je posnel po dva videa za vsak prostor (ob stenah in naravnost, 60 do 110 s) in izmeril mere: veliki podhod stopnica 14 cm, širina stopnišča 170 cm, višina 220 cm; mali podhod stopnica 14 cm, ograja 95 cm, širina hodnika k WC 142 cm.",
-            "Skice tlorisov obeh prostorov. Videi niso objavljeni, ker so v njih mimoidoči.",
+            "Skice tlorisov obeh prostorov. Štirje videi sprehoda so objavljeni z zabrisanimi obrazi mimoidočih.",
             "Obdelava malega podhoda (dnevnik 29. 11.) s Claude Opus 5.5 (plačljiva različica) po promptu predmeta. Video (97 s, z ffmpeg zmanjšan s 500 MB na 22 MB pri 5 sličicah na sekundo) je bil pretemen in ni bil uporabljen.",
             "Dva LiDAR zajema (657.896 in 801.382 točk) sta očiščena na mreži 2 cm in poravnana po petih delih, ker je ena toga poravnava dala mediano 42 mm; po delih mediana 19 mm, 76 % točk znotraj 5 cm.",
             "Posplošen zaprt model: 324 ploskev, prostornina 460 m³, 11 stopnic 13,6/32,4 cm, klančina hodnika 1,9 %, stropi 3,47 m, 3,65 m, 2,99 m in 2,61 m. Odstopanje oblak : model: mediana 24,5 mm, 68 % točk znotraj 5 cm (tla 11 mm, stropi 23 mm, stene 35 mm, stopnice 50 mm).",
@@ -1993,7 +1993,7 @@
           "summary_en": [
             "Two adjacent spaces below Slovenska cesta on the north side of Kongresni trg. Large underpass: north to south, about 5 m wide and 30 to 40 m long, entrances with stairs and a ramp, wavy glass display cases on both sides instead of walls. Small underpass: about 4 × 5 m, stairs from the square, parking machines and a glass door to the underground garage.",
             "The LiDAR captures were taken by the course holder with an iPhone 18 Pro; Robert recorded two videos per space (along the walls and straight through, 60 to 110 s) and measured: large underpass step 14 cm, stair width 170 cm, height 220 cm; small underpass step 14 cm, handrail 95 cm, corridor to the WC 142 cm.",
-            "Plan sketches of both spaces. The videos are not published because passers-by appear in them.",
+            "Plan sketches of both spaces. The four walk-through videos are published with the faces of passers-by blurred.",
             "Processing of the small underpass (log of 29 Nov) with Claude Opus 5.5 (paid version) following the course prompt. The video (97 s, reduced with ffmpeg from 500 MB to 22 MB at 5 frames per second) was too dark and was not used.",
             "Two LiDAR captures (657,896 and 801,382 points) were cleaned on a 2 cm grid and aligned in five parts, because one rigid alignment gave a median of 42 mm; by parts the median is 19 mm, with 76 % of points within 5 cm.",
             "Generalised closed model: 324 faces, volume 460 m³, 11 risers of 13.6/32.4 cm, corridor ramp 1.9 %, ceilings at 3.47 m, 3.65 m, 2.99 m and 2.61 m. Cloud to model deviation: median 24.5 mm, 68 % of points within 5 cm (floors 11 mm, ceilings 23 mm, walls 35 mm, stairs 50 mm).",
@@ -2052,7 +2052,32 @@
               "caption_en": "Merged cloud of two captures: slice at 1.0 m and floor heights"
             }
           ],
-          "videos": [],
+          "videos": [
+            {
+              "file": "data/s04/s04_v05_11_v1_2026-11-14.mp4",
+              "poster": "data/s04/s04_v05_11_v1_2026-11-14_poster.jpg",
+              "caption_sl": "Mali podhod: video sprehoda 1, obrazi mimoidočih so zabrisani",
+              "caption_en": "Small underpass: walk-through video 1, faces of passers-by blurred"
+            },
+            {
+              "file": "data/s04/s04_v05_12_v1_2026-11-14.mp4",
+              "poster": "data/s04/s04_v05_12_v1_2026-11-14_poster.jpg",
+              "caption_sl": "Mali podhod: video sprehoda 2, obrazi mimoidočih so zabrisani",
+              "caption_en": "Small underpass: walk-through video 2, faces of passers-by blurred"
+            },
+            {
+              "file": "data/s04/s04_v05_13_v1_2026-11-14.mp4",
+              "poster": "data/s04/s04_v05_13_v1_2026-11-14_poster.jpg",
+              "caption_sl": "Veliki podhod: video sprehoda 1, obrazi mimoidočih so zabrisani",
+              "caption_en": "Large underpass: walk-through video 1, faces of passers-by blurred"
+            },
+            {
+              "file": "data/s04/s04_v05_14_v1_2026-11-14.mp4",
+              "poster": "data/s04/s04_v05_14_v1_2026-11-14_poster.jpg",
+              "caption_sl": "Veliki podhod: video sprehoda 2, obrazi mimoidočih so zabrisani",
+              "caption_en": "Large underpass: walk-through video 2, faces of passers-by blurred"
+            }
+          ],
           "video": null,
           "mesh": null,
           "sheet": null
@@ -2726,13 +2751,13 @@
           "summary_sl": [
             "Dva zajema knjižnice s Scaniverse, 30. 11. 2026 dopoldne: pritličje pri vhodu, stopnice in spodnja etaža z mediateko.",
             "Zajem 1: oblak s 726.736 točkami (PLY) in teksturirana mreža (OBJ). Zajem 2: oblak s 667.989 točkami (PLY in georeferenciran LAS) in teksturirana mreža (OBJ); obsega približno 25 × 22 m v dveh etažah.",
-            "Oddano: oba oblaka, obe mreži, dva vrtljiva videa modela iz Scaniverse in video poti skozi prostor. Video poti ni objavljen, ker so na njem obiskovalci knjižnice.",
+            "Oddano: oba oblaka, obe mreži, dva vrtljiva videa modela iz Scaniverse in video poti skozi prostor. Video poti je objavljen z zabrisanimi obrazi obiskovalcev.",
             "Dnevnik za to vajo še ni oddan; načrti, posplošen model in kontrolne mere še niso oddani."
           ],
           "summary_en": [
             "Two captures of the library with Scaniverse on the morning of 30 Nov 2026: the ground floor by the entrance, the stair and the lower level with the media library.",
             "Capture 1: a cloud of 726,736 points (PLY) and a textured mesh (OBJ). Capture 2: a cloud of 667,989 points (PLY and a georeferenced LAS) and a textured mesh (OBJ); it covers about 25 × 22 m on two levels.",
-            "Handed in: both clouds, both meshes, two rotating model videos from Scaniverse and a walk video of the space. The walk video is not published because library visitors appear in it.",
+            "Handed in: both clouds, both meshes, two rotating model videos from Scaniverse and a walk video of the space. The walk video is published with the faces of visitors blurred.",
             "The log for this exercise has not been handed in yet; drawings, a generalised model and control measurements have not been handed in yet."
           ],
           "images": [],
@@ -2748,6 +2773,12 @@
               "poster": "data/s06/s06_v05_02_v1_2026-11-14_poster.jpg",
               "caption_sl": "Scaniverse: zajem 1",
               "caption_en": "Scaniverse: capture 1"
+            },
+            {
+              "file": "data/s06/s06_v05_03_v1_2026-11-14.mp4",
+              "poster": "data/s06/s06_v05_03_v1_2026-11-14_poster.jpg",
+              "caption_sl": "Pot skozi knjižnico do mediateke, obrazi obiskovalcev so zabrisani",
+              "caption_en": "Walk through the library to the media library, faces of visitors blurred"
             }
           ],
           "video": null,
