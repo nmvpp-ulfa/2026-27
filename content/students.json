@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-12-01",
+  "generated": "2026-12-04",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -2451,33 +2451,14 @@
       ],
       "ai_models": [],
       "metrics": {
-        "points": null,
+        "points": 667989,
         "median_dev_cm": null,
         "within_5cm_pct": null,
         "scale_err_cm": null
       },
-      "measurements": [
-        {
-          "element": "corridor_length",
-          "tape_cm": null,
-          "cloud_cm": 2082.1,
-          "model_cm": 2310
-        },
-        {
-          "element": "corridor_width",
-          "tape_cm": null,
-          "cloud_cm": 207.3,
-          "model_cm": 281
-        },
-        {
-          "element": "wing_edge",
-          "tape_cm": null,
-          "cloud_cm": 724.8,
-          "model_cm": 662
-        }
-      ],
+      "measurements": [],
       "files": {
-        "pointcloud": "data/s06/s06_pointcloud_v1_2026-11-14.bin",
+        "pointcloud": "data/s06/s06_pointcloud_v2_2026-11-30.bin",
         "pointcloud_count": 220000,
         "splat": null,
         "mesh": null,
@@ -2487,8 +2468,26 @@
         "sheets": [],
         "downloads": [],
         "pointcloud_rgb": true,
-        "pointcloud_caption_sl": "Klet UL FA, oblak, očiščen v CloudCompare (vaja 4, preizkus metode)",
-        "pointcloud_caption_en": "UL FA basement, cloud cleaned in CloudCompare (exercise 4, method test)"
+        "pointcloud_caption_sl": "Knjižnica Otona Župančiča, zajem 2 Scaniverse: pritličje, stopnice in mediateka (vaja 5)",
+        "pointcloud_caption_en": "Oton Župančič Library, Scaniverse capture 2: ground floor, stair and media library (exercise 5)",
+        "clouds_extra": [
+          {
+            "file": "data/s06/s06_pointcloud_knjiznica1_v1_2026-11-30.bin",
+            "count": 220000,
+            "rgb": true,
+            "caption_sl": "Knjižnica Otona Župančiča, zajem 1 Scaniverse (30. 11.)",
+            "caption_en": "Oton Župančič Library, Scaniverse capture 1 (30 Nov)",
+            "model_json": null
+          },
+          {
+            "file": "data/s06/s06_pointcloud_klet_v1_2026-11-17.bin",
+            "count": 220000,
+            "rgb": true,
+            "caption_sl": "Klet UL FA, oblak, očiščen v CloudCompare (vaja 4, preizkus metode)",
+            "caption_en": "UL FA basement, cloud cleaned in CloudCompare (exercise 4, method test)",
+            "model_json": null
+          }
+        ]
       },
       "worklog": [
         {
@@ -2520,14 +2519,19 @@
           "date": "30. 11. 2026",
           "text_sl": "Vaja 2: popravljeno poročilo z dodatnim pogledom od zgoraj",
           "text_en": "Exercise 2: revised report with an additional top-down view"
+        },
+        {
+          "date": "30. 11. 2026",
+          "text_sl": "Vaja 5: Lastna lokacija: Knjižnica Otona Župančiča, dva zajema s Scaniverse",
+          "text_en": "Exercise 5: Own location: Oton Župančič Library, two Scaniverse captures"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Zajem s Scaniverse in rekonstrukcija iz videa z Meshroom na poti od vhoda UL FA do kleti ter očiščen oblak kleti v CloudCompare. Meritve s trakom še niso opravljene.",
-      "text_en": "Capture with Scaniverse and video reconstruction with Meshroom along the route from the UL FA entrance to the basement, and a cleaned basement cloud in CloudCompare. Tape measurements have not been taken yet.",
+      "text_sl": "Zajem s Scaniverse in rekonstrukcija iz videa z Meshroom na poti od vhoda UL FA do kleti ter očiščen oblak kleti v CloudCompare z modelom v Rhinu. Lastna lokacija je Knjižnica Otona Župančiča: dva zajema s Scaniverse (pritličje, stopnice in mediateka). Meritve s trakom še niso opravljene.",
+      "text_en": "Capture with Scaniverse and video reconstruction with Meshroom along the route from the UL FA entrance to the basement, and a cleaned basement cloud in CloudCompare with a Rhino model. The own location is the Oton Župančič Library: two Scaniverse captures (ground floor, stair and media library). Tape measurements have not been taken yet.",
       "exercises": [
         {
           "n": 1,
@@ -2710,9 +2714,57 @@
             "Cloud to model check: long edge of the main corridor 20.82 m : 23.10 m (+2.28 m), width at the left end 2.07 m : 2.81 m (+0.74 m), inner edge of the wing 7.25 m : 6.62 m (−0.63 m).",
             "What did not work: the end points in the cloud could not be matched reliably to the model, so the differences are only approximate; the model leaves out the stairs, vaults and adjoining rooms."
           ]
+        },
+        {
+          "n": 5,
+          "date": "2026-11-30",
+          "steps": [
+            1
+          ],
+          "title_sl": "Lastna lokacija: Knjižnica Otona Župančiča, dva zajema s Scaniverse",
+          "title_en": "Own location: Oton Župančič Library, two Scaniverse captures",
+          "summary_sl": [
+            "Dva zajema knjižnice s Scaniverse, 30. 11. 2026 dopoldne: pritličje pri vhodu, stopnice in spodnja etaža z mediateko.",
+            "Zajem 1: oblak s 726.736 točkami (PLY) in teksturirana mreža (OBJ). Zajem 2: oblak s 667.989 točkami (PLY in georeferenciran LAS) in teksturirana mreža (OBJ); obsega približno 25 × 22 m v dveh etažah.",
+            "Oddano: oba oblaka, obe mreži, dva vrtljiva videa modela iz Scaniverse in video poti skozi prostor. Video poti ni objavljen, ker so na njem obiskovalci knjižnice.",
+            "Dnevnik za to vajo še ni oddan; načrti, posplošen model in kontrolne mere še niso oddani."
+          ],
+          "summary_en": [
+            "Two captures of the library with Scaniverse on the morning of 30 Nov 2026: the ground floor by the entrance, the stair and the lower level with the media library.",
+            "Capture 1: a cloud of 726,736 points (PLY) and a textured mesh (OBJ). Capture 2: a cloud of 667,989 points (PLY and a georeferenced LAS) and a textured mesh (OBJ); it covers about 25 × 22 m on two levels.",
+            "Handed in: both clouds, both meshes, two rotating model videos from Scaniverse and a walk video of the space. The walk video is not published because library visitors appear in it.",
+            "The log for this exercise has not been handed in yet; drawings, a generalised model and control measurements have not been handed in yet."
+          ],
+          "images": [],
+          "videos": [
+            {
+              "file": "data/s06/s06_v05_01_v1_2026-11-14.mp4",
+              "poster": "data/s06/s06_v05_01_v1_2026-11-14_poster.jpg",
+              "caption_sl": "Scaniverse: zajem 2, pritličje, stopnice in mediateka",
+              "caption_en": "Scaniverse: capture 2, ground floor, stair and media library"
+            },
+            {
+              "file": "data/s06/s06_v05_02_v1_2026-11-14.mp4",
+              "poster": "data/s06/s06_v05_02_v1_2026-11-14_poster.jpg",
+              "caption_sl": "Scaniverse: zajem 1",
+              "caption_en": "Scaniverse: capture 1"
+            }
+          ],
+          "video": null,
+          "mesh": null,
+          "sheet": null
         }
       ],
-      "cover": "data/s06/s06_v03_05_v1_2026-11-14.jpg"
+      "cover": "data/s06/s06_v05_01_v1_2026-11-14_poster.jpg",
+      "sites": [
+        {
+          "name": "Knjižnica Otona Župančiča",
+          "name_en": "Oton Župančič Library",
+          "lat": 46.05511,
+          "lon": 14.50432,
+          "status": "captured"
+        }
+      ]
     }
   ]
 }

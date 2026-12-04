@@ -443,7 +443,21 @@
   },
   "s06": {
     "clouds": {
-      "data/s06/s06_pointcloud_v1_2026-11-14.bin": {
+      "data/s06/s06_pointcloud_v2_2026-11-30.bin": {
+        "date": "2026-11-30", "app": "Scaniverse",
+        "points": 667989,
+        "desc_sl": ["Knjižnica Otona Župančiča, zajem 2 s Scaniverse (30. 11. 2026): pritličje pri vhodu, stopnice in spodnja etaža z mediateko, približno 25 × 22 m v dveh etažah. Surovi oblak iz aplikacije (PLY in georeferenciran LAS), brez čiščenja; oddana je tudi teksturirana mreža (OBJ)."],
+        "desc_en": ["Oton Župančič Library, Scaniverse capture 2 (30 Nov 2026): the ground floor by the entrance, the stair and the lower level with the media library, about 25 × 22 m on two levels. Raw cloud from the app (PLY and a georeferenced LAS), not cleaned; a textured mesh (OBJ) was handed in too."],
+        "issues_sl": ["Dnevnik za ta zajem še ni oddan. V tleh in stropu so luknje, sredina zgornje etaže ni zajeta. Posplošen model in kontrolne mere še niso oddani."],
+        "issues_en": ["The log for this capture has not been handed in yet. The floor and ceiling have holes, and the middle of the upper level is not captured. A generalised model and control measurements have not been handed in yet."]
+      },
+      "data/s06/s06_pointcloud_knjiznica1_v1_2026-11-30.bin": {
+        "date": "2026-11-30", "app": "Scaniverse",
+        "points": 726736,
+        "desc_sl": ["Knjižnica Otona Župančiča, zajem 1 s Scaniverse (30. 11. 2026), nekaj minut pred zajemom 2: isti prostori, približno 23 × 19 m v dveh etažah. Surovi oblak iz aplikacije (PLY); oddana je tudi teksturirana mreža (OBJ)."],
+        "desc_en": ["Oton Župančič Library, Scaniverse capture 1 (30 Nov 2026), a few minutes before capture 2: the same spaces, about 23 × 19 m on two levels. Raw cloud from the app (PLY); a textured mesh (OBJ) was handed in too."]
+      },
+      "data/s06/s06_pointcloud_klet_v1_2026-11-17.bin": {
         "date": "2026-11-02", "processed": "2026-11-17",
         "device_sl": "iPhone 13 Pro (zajem Grete Kočar)", "device_en": "iPhone 13 Pro (capture by Greta Kočar)", "app": "Scaniverse, CloudCompare, Rhino",
         "points": 654148,
@@ -452,7 +466,8 @@
         "model_sl": ["V Rhinu je obris hodnika v obliki črke L izvlečen v zaprto telo, visoko 3,00 m (višina je predpostavka); tloris 1:100 (PDF, DXF). Model ni prikazan nad oblakom, ker ni v istih koordinatah."],
         "model_en": ["In Rhino the L-shaped corridor outline is extruded into a closed solid 3.00 m high (the height is an assumption); plan at 1:100 (PDF, DXF). The model is not shown over the cloud because it is not in the same coordinates."],
         "issues_sl": ["Končnih točk iz oblaka ni bilo mogoče zanesljivo povezati z modelom, zato so razlike le približne; model ne vsebuje stopnic, obokov in sosednjih prostorov. Meritve s trakom še niso opravljene."],
-        "issues_en": ["End points from the cloud could not be reliably linked to the model, so the differences are approximate; the model has no stairs, vaults or adjacent rooms. No tape measurements yet."]
+        "issues_en": ["End points from the cloud could not be reliably linked to the model, so the differences are approximate; the model has no stairs, vaults or adjacent rooms. No tape measurements yet."],
+        "measurements": [{"element": "corridor_length", "tape_cm": null, "cloud_cm": 2082.1, "model_cm": 2310}, {"element": "corridor_width", "tape_cm": null, "cloud_cm": 207.3, "model_cm": 281}, {"element": "wing_edge", "tape_cm": null, "cloud_cm": 724.8, "model_cm": 662}]
       }
     },
     "print3d": {
