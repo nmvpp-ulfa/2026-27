@@ -348,14 +348,16 @@
     },
     "print3d": {
       "status": "draft",
-      "date": "2026-11-29",
+      "date": "2026-12-05",
       "text_sl": [
         "Osnutka za 3D tisk malega podhoda (29. 11.): zaprto telo iz posplošenega modela, 314 ploskev, v merilih 1:25 in 1:50, datoteki STL in 3MF.",
-        "Velikost iz datotek: pri 1:50 514 × 355 × 75 mm, pri 1:25 1028 × 710 × 151 mm."
+        "Velikost iz datotek: pri 1:50 514 × 355 × 75 mm, pri 1:25 1028 × 710 × 151 mm.",
+        "5. 12. sta dodani manjši merili istega telesa (314 ploskev): 1:75 meri 343 × 237 × 50 mm, 1:100 pa 257 × 178 × 38 mm (STL, 3MF). Za vsako merilo je priložen še model po slojih v milimetrih (3DM, OBJ; tla, stene, strop, stopnice, odprtine)."
       ],
       "text_en": [
         "Two 3D print drafts of the small underpass (29 Nov): a closed solid from the generalised model, 314 faces, at 1:25 and 1:50, STL and 3MF files.",
-        "Size from the files: 514 × 355 × 75 mm at 1:50, 1028 × 710 × 151 mm at 1:25."
+        "Size from the files: 514 × 355 × 75 mm at 1:50, 1028 × 710 × 151 mm at 1:25.",
+        "On 5 Dec two smaller scales of the same solid (314 faces) were added: 1:75 measures 343 × 237 × 50 mm and 1:100 measures 257 × 178 × 38 mm (STL, 3MF). Each scale also comes with a layered model in millimetres (3DM, OBJ; floors, walls, ceiling, stairs, openings)."
       ],
       "images": [
         { "file": "data/s04/s04_print3d_v1_2026-11-29.jpg", "caption_sl": "Osnutek za 3D tisk 1:50 (STL), pogled, izrisan iz datoteke", "caption_en": "3D print draft at 1:50 (STL), view rendered from the file" }

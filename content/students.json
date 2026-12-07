@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-12-04",
+  "generated": "2026-12-07",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -1753,6 +1753,11 @@
           "date": "29. 11. 2026",
           "text_sl": "Mali podhod: združen oblak dveh zajemov, posplošen model, tloris in prereza 1:50, osnutka za 3D tisk",
           "text_en": "Small underpass: merged cloud of two captures, generalised model, plan and sections 1:50, 3D print drafts"
+        },
+        {
+          "date": "5. 12. 2026",
+          "text_sl": "Mali podhod: model po slojih in datoteki za 3D tisk v merilih 1:75 in 1:100",
+          "text_en": "Small underpass: layered model and 3D print files at 1:75 and 1:100"
         }
       ],
       "exhibition": {
@@ -1988,7 +1993,7 @@
             "Dva LiDAR zajema (657.896 in 801.382 točk) sta očiščena na mreži 2 cm in poravnana po petih delih, ker je ena toga poravnava dala mediano 42 mm; po delih mediana 19 mm, 76 % točk znotraj 5 cm.",
             "Posplošen zaprt model: 324 ploskev, prostornina 460 m³, 11 stopnic 13,6/32,4 cm, klančina hodnika 1,9 %, stropi 3,47 m, 3,65 m, 2,99 m in 2,61 m. Odstopanje oblak : model: mediana 24,5 mm, 68 % točk znotraj 5 cm (tla 11 mm, stropi 23 mm, stene 35 mm, stopnice 50 mm).",
             "Kontrola mer: stopnica 14 cm s trakom, 14,6 cm v oblaku; širina hodnika k WC 142 cm v obeh; parkirni avtomat 170 cm s trakom, 170,5 cm v oblaku. Ograje (95 cm) ni v zajemu, zato mere ni bilo mogoče preveriti.",
-            "Izdelki: tloris in prereza 1:50 (PDF, DXF), model (3DM, OBJ) in osnutka za 3D tisk v merilih 1:25 in 1:50 (STL, 3MF). Ugotovitev iz dnevnika: prostor, odprtine in pohištvo je treba opisati pred promptom, sicer AI sprašuje, kje naj model zapre."
+            "Izdelki: tloris in prereza 1:50 (PDF, DXF), model (3DM, OBJ) in osnutka za 3D tisk v merilih 1:25 in 1:50 (STL, 3MF). 5. 12. sta dodana še model po slojih (3DM, OBJ) in datoteki za tisk (STL, 3MF) v merilih 1:75 in 1:100. Ugotovitev iz dnevnika: prostor, odprtine in pohištvo je treba opisati pred promptom, sicer AI sprašuje, kje naj model zapre."
           ],
           "summary_en": [
             "Two adjacent spaces below Slovenska cesta on the north side of Kongresni trg. Large underpass: north to south, about 5 m wide and 30 to 40 m long, entrances with stairs and a ramp, wavy glass display cases on both sides instead of walls. Small underpass: about 4 × 5 m, stairs from the square, parking machines and a glass door to the underground garage.",
@@ -1998,7 +2003,7 @@
             "Two LiDAR captures (657,896 and 801,382 points) were cleaned on a 2 cm grid and aligned in five parts, because one rigid alignment gave a median of 42 mm; by parts the median is 19 mm, with 76 % of points within 5 cm.",
             "Generalised closed model: 324 faces, volume 460 m³, 11 risers of 13.6/32.4 cm, corridor ramp 1.9 %, ceilings at 3.47 m, 3.65 m, 2.99 m and 2.61 m. Cloud to model deviation: median 24.5 mm, 68 % of points within 5 cm (floors 11 mm, ceilings 23 mm, walls 35 mm, stairs 50 mm).",
             "Dimension check: step 14 cm by tape, 14.6 cm in the cloud; corridor to the WC 142 cm in both; payment machine 170 cm by tape, 170.5 cm in the cloud. The handrail (95 cm) is not in the capture, so it could not be checked.",
-            "Outputs: plan and sections 1:50 (PDF, DXF), model (3DM, OBJ) and 3D print drafts at 1:25 and 1:50 (STL, 3MF). Finding from the log: the space, openings and furniture should be described before the prompt, otherwise the AI asks where to close the model."
+            "Outputs: plan and sections 1:50 (PDF, DXF), model (3DM, OBJ) and 3D print drafts at 1:25 and 1:50 (STL, 3MF). On 5 Dec a layered model (3DM, OBJ) and print files (STL, 3MF) at 1:75 and 1:100 were added. Finding from the log: the space, openings and furniture should be described before the prompt, otherwise the AI asks where to close the model."
           ],
           "images": [
             {
