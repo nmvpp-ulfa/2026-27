@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -1644,49 +1644,51 @@
         }
       ],
       "metrics": {
-        "points": 841884,
-        "median_dev_cm": 2.45,
-        "within_5cm_pct": 68,
+        "points": 552452,
+        "median_dev_cm": 2.95,
+        "within_5cm_pct": 59.3,
         "scale_err_cm": null
       },
       "measurements": [
         {
+          "element": "stair_width",
+          "tape_cm": 170,
+          "cloud_cm": 171,
+          "model_cm": 171
+        },
+        {
           "element": "stair_riser",
           "tape_cm": 14,
-          "cloud_cm": 14.6,
-          "model_cm": 13.6
+          "cloud_cm": 14.2,
+          "model_cm": 14.1
         },
         {
-          "element": "passage_width",
-          "tape_cm": 142,
-          "cloud_cm": 142,
-          "model_cm": 142
-        },
-        {
-          "element": "machine_height",
-          "tape_cm": 170,
-          "cloud_cm": 170.5,
-          "model_cm": null
-        },
-        {
-          "element": "railing_height",
-          "tape_cm": 95,
-          "cloud_cm": null,
-          "model_cm": null
+          "element": "passage_height",
+          "tape_cm": 220,
+          "cloud_cm": 225,
+          "model_cm": 225
         }
       ],
       "files": {
-        "pointcloud": "data/s04/s04_pointcloud_v2_2026-11-29.bin",
+        "pointcloud": "data/s04/s04_pointcloud_v3_2026-12-08.bin",
         "pointcloud_count": 220000,
         "splat": null,
         "mesh": null,
         "model_glb": null,
-        "model_json": "data/s04/s04_model_v2_2026-11-29.json",
+        "model_json": "data/s04/s04_model_v3_2026-12-08.json",
         "plan_svg": null,
         "sheets": [],
         "downloads": [],
         "pointcloud_rgb": true,
         "clouds_extra": [
+          {
+            "file": "data/s04/s04_pointcloud_malipodhod_v1_2026-11-29.bin",
+            "count": 220000,
+            "rgb": true,
+            "caption_sl": "Podhod pri bukvarni (mali podhod), združen oblak dveh zajemov s posplošenim modelom (vaja 5)",
+            "caption_en": "Underpass by the second-hand bookshop (small underpass), merged cloud of two captures with the generalised model (exercise 5)",
+            "model_json": "data/s04/s04_model_malipodhod_v1_2026-11-29.json"
+          },
           {
             "file": "data/s04/s04_pointcloud_garaza2_v1_2026-11-17.bin",
             "count": 220000,
@@ -1720,8 +1722,8 @@
             "model_json": null
           }
         ],
-        "pointcloud_caption_sl": "Podhod pri bukvarni (mali podhod), združen oblak dveh zajemov z modelom (vaja 5)",
-        "pointcloud_caption_en": "Underpass by the second-hand bookshop (small underpass), merged cloud of two captures with model (exercise 5)"
+        "pointcloud_caption_sl": "Plečnikov podhod pod Slovensko cesto (veliki podhod), zajem 1.2 s posplošenim modelom (vaja 5)",
+        "pointcloud_caption_en": "Plečnik underpass below Slovenska cesta (large underpass), capture 1.2 with the generalised model (exercise 5)"
       },
       "worklog": [
         {
@@ -1758,14 +1760,19 @@
           "date": "5. 12. 2026",
           "text_sl": "Mali podhod: model po slojih in datoteki za 3D tisk v merilih 1:75 in 1:100",
           "text_en": "Small underpass: layered model and 3D print files at 1:75 and 1:100"
+        },
+        {
+          "date": "8. 12. 2026",
+          "text_sl": "Veliki podhod: posplošen model, tloris in prerezi 1:50, odstopanja; lupini debeline 30 cm za 3D tisk obeh podhodov",
+          "text_en": "Large underpass: generalised model, plan and sections 1:50, deviation; 30 cm shells for the 3D print of both underpasses"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Zajem na telefonu brez LiDAR-ja: Scaniverse, metode s fotografijami in videom ter več poskusov rekonstrukcije (VGGT-Omega, COLMAP, ReCap). Lastna lokacija sta podhoda pri Kongresnem trgu: za mali podhod posplošen model s tlorisom in prerezoma 1:50, narejen s Claude iz dveh LiDAR zajemov.",
-      "text_en": "Capture on a phone without LiDAR: Scaniverse, photo and video methods and several reconstruction attempts (VGGT-Omega, COLMAP, ReCap). The own location is the two underpasses by Kongresni trg: for the small underpass a generalised model with a plan and sections 1:50, made with Claude from two LiDAR captures.",
+      "text_sl": "Zajem na telefonu brez LiDAR-ja: Scaniverse, metode s fotografijami in videom ter več poskusov rekonstrukcije (VGGT-Omega, COLMAP, ReCap). Lastna lokacija sta podhoda pri Kongresnem trgu: za oba je s Claude iz LiDAR zajemov narejen posplošen model s tlorisom in prerezi 1:50, za 3D tisk pa lupina debeline 30 cm.",
+      "text_en": "Capture on a phone without LiDAR: Scaniverse, photo and video methods and several reconstruction attempts (VGGT-Omega, COLMAP, ReCap). The own location is the pair of underpasses at Kongresni trg: for both, a generalised model with a plan and sections at 1:50 was made with Claude from LiDAR captures, and a 30 cm shell for the 3D print.",
       "exercises": [
         {
           "n": 1,
@@ -1993,7 +2000,11 @@
             "Dva LiDAR zajema (657.896 in 801.382 točk) sta očiščena na mreži 2 cm in poravnana po petih delih, ker je ena toga poravnava dala mediano 42 mm; po delih mediana 19 mm, 76 % točk znotraj 5 cm.",
             "Posplošen zaprt model: 324 ploskev, prostornina 460 m³, 11 stopnic 13,6/32,4 cm, klančina hodnika 1,9 %, stropi 3,47 m, 3,65 m, 2,99 m in 2,61 m. Odstopanje oblak : model: mediana 24,5 mm, 68 % točk znotraj 5 cm (tla 11 mm, stropi 23 mm, stene 35 mm, stopnice 50 mm).",
             "Kontrola mer: stopnica 14 cm s trakom, 14,6 cm v oblaku; širina hodnika k WC 142 cm v obeh; parkirni avtomat 170 cm s trakom, 170,5 cm v oblaku. Ograje (95 cm) ni v zajemu, zato mere ni bilo mogoče preveriti.",
-            "Izdelki: tloris in prereza 1:50 (PDF, DXF), model (3DM, OBJ) in osnutka za 3D tisk v merilih 1:25 in 1:50 (STL, 3MF). 5. 12. sta dodana še model po slojih (3DM, OBJ) in datoteki za tisk (STL, 3MF) v merilih 1:75 in 1:100. Ugotovitev iz dnevnika: prostor, odprtine in pohištvo je treba opisati pred promptom, sicer AI sprašuje, kje naj model zapre."
+            "Izdelki: tloris in prereza 1:50 (PDF, DXF), model (3DM, OBJ) in osnutka za 3D tisk v merilih 1:25 in 1:50 (STL, 3MF). 5. 12. sta dodana še model po slojih (3DM, OBJ) in datoteki za tisk (STL, 3MF) v merilih 1:75 in 1:100. Ugotovitev iz dnevnika: prostor, odprtine in pohištvo je treba opisati pred promptom, sicer AI sprašuje, kje naj model zapre.",
+            "Veliki podhod (8. 12.): posplošen model s Claude iz zajema 1.2. Model je v svojem koordinatnem sistemu (tla podhoda na 0, os x vzdolž podhoda), v zajem ga postavi Robertova transformacija v UTM. Plasti tla, stene, strop, stopnice in odprtine; tloris in prerezi 1:50 (PDF, DXF), profila klančin.",
+            "Odstopanje oblak : model za veliki podhod: mediana 29,5 mm, 59,3 % točk znotraj 5 cm (vse točke do 1 m od modela); samo konstrukcija (do 30 cm) mediana 21,1 mm in 69,9 %. Po plasteh: tla 13,1 mm, strop 17,2 mm, stopnice 42,9 mm, stene 120,6 mm.",
+            "Kontrola mer v velikem podhodu: širina stopnišča 170 cm s trakom, 171 cm v oblaku in modelu; stopnica 14,0 cm s trakom, 14,2 cm v oblaku, 14,1 cm v modelu; svetla višina 220 cm s trakom in 225 cm v oblaku in modelu, po njegovi odločitvi je uporabljena vrednost iz skena.",
+            "Za 3D tisk (8. 12.): lupina debeline 30 cm za oba podhoda, eno zaprto telo. Veliki podhod v merilih 1:50 in 1:100, mali v merilih 1:50, 1:75 in 1:100."
           ],
           "summary_en": [
             "Two adjacent spaces below Slovenska cesta on the north side of Kongresni trg. Large underpass: north to south, about 5 m wide and 30 to 40 m long, entrances with stairs and a ramp, wavy glass display cases on both sides instead of walls. Small underpass: about 4 × 5 m, stairs from the square, parking machines and a glass door to the underground garage.",
@@ -2003,7 +2014,11 @@
             "Two LiDAR captures (657,896 and 801,382 points) were cleaned on a 2 cm grid and aligned in five parts, because one rigid alignment gave a median of 42 mm; by parts the median is 19 mm, with 76 % of points within 5 cm.",
             "Generalised closed model: 324 faces, volume 460 m³, 11 risers of 13.6/32.4 cm, corridor ramp 1.9 %, ceilings at 3.47 m, 3.65 m, 2.99 m and 2.61 m. Cloud to model deviation: median 24.5 mm, 68 % of points within 5 cm (floors 11 mm, ceilings 23 mm, walls 35 mm, stairs 50 mm).",
             "Dimension check: step 14 cm by tape, 14.6 cm in the cloud; corridor to the WC 142 cm in both; payment machine 170 cm by tape, 170.5 cm in the cloud. The handrail (95 cm) is not in the capture, so it could not be checked.",
-            "Outputs: plan and sections 1:50 (PDF, DXF), model (3DM, OBJ) and 3D print drafts at 1:25 and 1:50 (STL, 3MF). On 5 Dec a layered model (3DM, OBJ) and print files (STL, 3MF) at 1:75 and 1:100 were added. Finding from the log: the space, openings and furniture should be described before the prompt, otherwise the AI asks where to close the model."
+            "Outputs: plan and sections 1:50 (PDF, DXF), model (3DM, OBJ) and 3D print drafts at 1:25 and 1:50 (STL, 3MF). On 5 Dec a layered model (3DM, OBJ) and print files (STL, 3MF) at 1:75 and 1:100 were added. Finding from the log: the space, openings and furniture should be described before the prompt, otherwise the AI asks where to close the model.",
+            "Large underpass (8 Dec): generalised model with Claude from capture 1.2. The model is in its own frame (underpass floor at 0, x along the passage); Robert's transform to UTM places it in the capture. Layers floors, walls, ceiling, stairs and openings; plan and sections at 1:50 (PDF, DXF), two ramp profiles.",
+            "Cloud to model deviation for the large underpass: median 29.5 mm, 59.3% of the points within 5 cm (all points up to 1 m from the model); structure only (up to 30 cm) median 21.1 mm and 69.9%. By layer: floors 13.1 mm, ceiling 17.2 mm, stairs 42.9 mm, walls 120.6 mm.",
+            "Measurement check in the large underpass: stair width 170 cm with tape, 171 cm in the cloud and the model; riser 14.0 cm with tape, 14.2 cm in the cloud, 14.1 cm in the model; clear height 220 cm with tape and 225 cm in the cloud and the model, the scan value is used by his decision.",
+            "For the 3D print (8 Dec): a 30 cm shell for both underpasses, one closed solid. The large underpass at 1:50 and 1:100, the small one at 1:50, 1:75 and 1:100."
           ],
           "images": [
             {
@@ -2055,6 +2070,31 @@
               "file": "data/s04/s04_v05_10_v1_2026-11-14.jpg",
               "caption_sl": "Združen oblak dveh zajemov: rez na 1,0 m in višine tal",
               "caption_en": "Merged cloud of two captures: slice at 1.0 m and floor heights"
+            },
+            {
+              "file": "data/s04/s04_v05_15_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod: tloris 1:50 posplošenega modela",
+              "caption_en": "Large underpass: plan 1:50 of the generalised model"
+            },
+            {
+              "file": "data/s04/s04_v05_16_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod: prerezi 1:50",
+              "caption_en": "Large underpass: sections 1:50"
+            },
+            {
+              "file": "data/s04/s04_v05_17_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod: odstopanje oblaka od posplošenega modela",
+              "caption_en": "Large underpass: deviation of the cloud from the generalised model"
+            },
+            {
+              "file": "data/s04/s04_v05_18_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod: profila klančin",
+              "caption_en": "Large underpass: ramp profiles"
+            },
+            {
+              "file": "data/s04/s04_v05_19_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod: lupina debeline 30 cm za 3D tisk",
+              "caption_en": "Large underpass: 30 cm shell for the 3D print"
             }
           ],
           "videos": [
@@ -2113,7 +2153,7 @@
       "avatar_seed": "c2j6-ue85",
       "phase": 1,
       "status": "in_progress",
-      "reached_step": 8,
+      "reached_step": 9,
       "scene": "",
       "location": {
         "name": "UL FA, klet",
@@ -2143,33 +2183,45 @@
       "ai_models": [
         {
           "name": "Claude",
-          "reached_step": 6
+          "reached_step": 9
         }
       ],
       "metrics": {
         "points": 784768,
-        "median_dev_cm": null,
-        "within_5cm_pct": null,
+        "median_dev_cm": 1.2,
+        "within_5cm_pct": 82,
         "scale_err_cm": null
       },
       "measurements": [
         {
+          "element": "flight_width",
+          "tape_cm": 115,
+          "cloud_cm": 115.5,
+          "model_cm": 114
+        },
+        {
           "element": "stair_riser",
-          "tape_cm": null,
-          "cloud_cm": 15.6,
+          "tape_cm": 17,
+          "cloud_cm": 16,
           "model_cm": null
         },
         {
-          "element": "stair_tread",
-          "tape_cm": null,
-          "cloud_cm": 30,
-          "model_cm": null
+          "element": "basement_riser",
+          "tape_cm": 18,
+          "cloud_cm": 20.6,
+          "model_cm": 20.5
         },
         {
-          "element": "storey_height",
-          "tape_cm": null,
-          "cloud_cm": 312,
-          "model_cm": null
+          "element": "basement_wall",
+          "tape_cm": 166,
+          "cloud_cm": 169,
+          "model_cm": 170
+        },
+        {
+          "element": "basement_flight_width",
+          "tape_cm": 100,
+          "cloud_cm": 96.3,
+          "model_cm": 97
         }
       ],
       "files": {
@@ -2237,14 +2289,24 @@
           "date": "1. 12. 2026",
           "text_sl": "Stopnišče: poravnava skenov po etažah, tlorisi, prerezi, profil stopnic, dnevnik vaje 6",
           "text_en": "Stairwell: scan alignment by storey, plans, sections, stair profile, log of exercise 6"
+        },
+        {
+          "date": "7. 12. 2026",
+          "text_sl": "Stopnišče: posplošen model, tlorisi in prerezi 1:50, kontrolne mere, pot telefona iz videa, poročilo vaje 6",
+          "text_en": "Stair: generalised model, plans and sections 1:50, control measurements, phone path from the video, exercise 6 report"
+        },
+        {
+          "date": "8. 12. 2026",
+          "text_sl": "Stopnišče: model za 3D tisk",
+          "text_en": "Stair: model for the 3D print"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Primerjava aplikacij na telefonu brez LiDAR-ja, rekonstrukcija iz videa s COLMAP, celoten postopek na zajemu kleti UL FA do modela iz zaprtih teles, nato lastna lokacija: stopnišče s kletjo, dva LiDAR skena, poravnana po etažah, s tlorisi in prerezi iz oblaka.",
-      "text_en": "App comparison on a phone without LiDAR, a video reconstruction with COLMAP, the full workflow on the UL FA basement capture up to a model of closed solids, then the own location: a stairwell with a basement, two LiDAR scans aligned storey by storey, with plans and sections from the cloud.",
+      "text_sl": "Primerjava aplikacij na telefonu brez LiDAR-ja, rekonstrukcija iz videa s COLMAP, celoten postopek na zajemu kleti UL FA do modela iz zaprtih teles, nato lastna lokacija: stopnišče s kletjo, dva LiDAR skena, poravnana po višini, posplošen zaprt model s tlorisi in prerezi 1:50, kontrolne mere s trakom in model za 3D tisk.",
+      "text_en": "Comparison of apps on a phone without LiDAR, video to 3D with COLMAP, the full process on the UL FA basement capture up to a model of closed solids, then the own location: a stairwell with a basement, two LiDAR scans aligned by height, a closed generalised model with plans and sections at 1:50, tape control measurements and a model for the 3D print.",
       "exercises": [
         {
           "n": 2,
@@ -2390,7 +2452,10 @@
             3,
             4,
             5,
-            6
+            6,
+            7,
+            8,
+            9
           ],
           "title_sl": "Stopnišče s kletjo: dva LiDAR skena, poravnava in prerezi",
           "title_en": "Stairwell with basement: two LiDAR scans, alignment and sections",
@@ -2400,7 +2465,13 @@
             "Ker drift raste z višino, je sken 2 poravnan v štirih delih po višini: mediana 1,4 do 3,7 cm, 55 do 91 % točk pod 5 cm. Združen oblak ima 1.114.034 točk.",
             "Iz oblaka: tlorisi kleti, pritličja in 1. nadstropja, prereza vzdolž obeh ram, višina etaže 3,12 m, 20 stopnic 15,6/30 cm, tla kleti na −0,82 m, jašek 2,35 × 3,91 m.",
             "Video (COLMAP): po izločitvi zamegljenih sličic je registriranih 89 od 91, vendar v štirih ločenih kosih; bele stene in hitri obrati prekinejo pot.",
-            "Kaj ni delovalo: steklena vrata in stene v oblaku niso vidni, zgornja rama in strop jaška sta zajeta le delno, klet je temna in založena. Posplošenega modela in meritev s trakom še ni. Videa sprehoda nista objavljena."
+            "Kaj ni delovalo: steklena vrata in stene v oblaku niso vidni, zgornja rama in strop jaška sta zajeta le delno, klet je temna in založena. Videa sprehoda nista objavljena.",
+            "Poročilo vaje 6 (7. 12.): oblak razdeljen na 9 delov po višini in poravnan z mediano 1,7 cm (75 % točk pod 5 cm), združen oblak ima 1.059.932 točk.",
+            "Posplošen zaprt model notranjega prostora s Claude po profesorjevem promptu: 72,7 m³, plasti 01 do 06, štiri rame (4 × 20,5, 10 × 16,7, 9 × 15,9 in 9 × 16,2 cm, nastopna širina 29 cm), jašek 234 × 390 cm; tlorisi in prerezi 1:50 (PDF, DXF). Model je odrezan na +5,88, ker nastopne ploskve nad podestom 2 niso zajete.",
+            "Odstopanje oblak : model v območju modela: mediana 1,2 cm, 82 % točk znotraj 5 cm.",
+            "Kontrolne mere s trakom (fotografirane 3. 12.): širina rame 115 cm, v oblaku 115,5 cm; stopnica 17 cm, v oblaku 16,0 cm; v kleti stopnica 18 / 20,6 cm, zid pod stopnicami 166 / 169 cm in širina rame 100 / 96,3 cm. Razliki v kleti nad 3 cm sta zapisani kot negotovost.",
+            "Pot telefona iz videa: poravnan je le odsek od 1. nadstropja do podesta (0 do 12 s) prek stene s ploščicami, mediana 2,3 cm; video ni uporabljen za geometrijo modela.",
+            "Model za 3D tisk (8. 12.): odprt model stopnišča po plasteh (3DM, OBJ, STL)."
           ],
           "summary_en": [
             "Own location: a two-flight stair from the basement to the first floor with the top of the shaft (about 8.6 m), a ground floor corridor with glass doors and an unfinished basement under the stair. Captured with an iPhone 14 Pro Max (LiDAR): two Scaniverse scans (Area mode) and two videos (38 s and 60 s).",
@@ -2408,7 +2479,13 @@
             "Because drift grows with height, scan 2 was aligned in four parts by height: median 1.4 to 3.7 cm, 55 to 91% of points under 5 cm. The merged cloud has 1,114,034 points.",
             "From the cloud: plans of the basement, ground floor and first floor, sections along both flights, storey height 3.12 m, 20 steps of 15.6/30 cm, basement floor at −0.82 m, shaft 2.35 × 3.91 m.",
             "Video (COLMAP): after removing blurred frames 89 of 91 are registered, but in four separate pieces; white walls and fast turns break the path.",
-            "What did not work: glass doors and walls are not visible in the cloud, the top flight and the shaft ceiling are only partly captured, the basement is dark and cluttered. There is no generalised model and no tape measurement yet. The walk videos are not published."
+            "What did not work: glass doors and walls are not visible in the cloud, the top flight and the shaft ceiling are only partly captured, the basement is dark and cluttered. There is no generalised model and no tape measurement yet. The walk videos are not published.",
+            "Exercise 6 report (7 Dec): the cloud was split into 9 parts by height and aligned with a 1.7 cm median (75% of the points under 5 cm); the merged cloud has 1,059,932 points.",
+            "Closed generalised model of the interior with Claude following the professor's prompt: 72.7 m³, layers 01 to 06, four flights (4 × 20.5, 10 × 16.7, 9 × 15.9 and 9 × 16.2 cm, tread 29 cm), shaft 234 × 390 cm; plans and sections at 1:50 (PDF, DXF). The model is cut at +5.88 because the treads above landing 2 are not captured.",
+            "Cloud to model deviation inside the model: median 1.2 cm, 82% of the points within 5 cm.",
+            "Tape control measurements (photographed on 3 Dec): flight width 115 cm, 115.5 cm in the cloud; riser 17 cm, 16.0 cm in the cloud; in the basement riser 18 / 20.6 cm, wall under the stair 166 / 169 cm and flight width 100 / 96.3 cm. The two basement differences over 3 cm are recorded as uncertain.",
+            "Phone path from the video: only the stretch from the first floor to the landing (0 to 12 s) is aligned, via the tiled wall, median 2.3 cm; the video is not used for the model geometry.",
+            "Model for the 3D print (8 Dec): open stair model by layer (3DM, OBJ, STL)."
           ],
           "images": [
             {
@@ -2440,6 +2517,36 @@
               "file": "data/s05/s05_v06_06_v1_2026-11-14.jpg",
               "caption_sl": "Sken 2, pogled od strani",
               "caption_en": "Scan 2, side view"
+            },
+            {
+              "file": "data/s05/s05_v06_07_v1_2026-11-14.jpg",
+              "caption_sl": "Posplošen zaprt model po plasteh",
+              "caption_en": "Closed generalised model by layer"
+            },
+            {
+              "file": "data/s05/s05_v06_08_v1_2026-11-14.jpg",
+              "caption_sl": "Tlorisi 1:50: oblak točk in posplošen model",
+              "caption_en": "Plans 1:50: point cloud and generalised model"
+            },
+            {
+              "file": "data/s05/s05_v06_09_v1_2026-11-14.jpg",
+              "caption_sl": "Prerezi 1:50: oblak točk in posplošen model",
+              "caption_en": "Sections 1:50: point cloud and generalised model"
+            },
+            {
+              "file": "data/s05/s05_v06_10_v1_2026-11-14.jpg",
+              "caption_sl": "Odstopanje oblaka od modela: mediana 1,2 cm, 82 % točk znotraj 5 cm",
+              "caption_en": "Cloud to model deviation: median 1.2 cm, 82% of points within 5 cm"
+            },
+            {
+              "file": "data/s05/s05_v06_11_v1_2026-11-14.jpg",
+              "caption_sl": "Kontrolne mere: trak in oblak",
+              "caption_en": "Control measurements: tape and cloud"
+            },
+            {
+              "file": "data/s05/s05_v06_12_v1_2026-11-14.jpg",
+              "caption_sl": "Pot telefona iz videa na tlorisu in v prerezu",
+              "caption_en": "Phone path from the video on the plan and section"
             }
           ],
           "videos": [],

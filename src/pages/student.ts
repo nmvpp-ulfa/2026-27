@@ -192,9 +192,12 @@ function renderPage(s: Student) {
   const next = students[(i + 1) % students.length];
   const other = students.find((o) => o.id !== s.id && o.phase === s.phase && o.lidar !== s.lidar) || next;
   // measurements per cloud: the latest result first, then every attempt whose log gives a table
-  const measBlocks = clouds.map((c, k) => ({ c, k, ms: k === 0 ? s.measurements : (cloudDetail(s, c.file)?.measurements ?? []) }));
+  const measBlocks: { c: CloudRef; k: number; ms: Measurement[]; earlier?: string }[] = clouds.map((c, k) => ({ c, k, ms: k === 0 ? s.measurements : (cloudDetail(s, c.file)?.measurements ?? []) }));
   const measShown = measBlocks.filter((b) => b.k === 0 || b.ms.length);
   const measSkipped = measBlocks.length - measShown.length;
+  // an earlier table of the latest result (replaced by a newer log) stays on the page right below the current one
+  const d0 = clouds.length ? cloudDetail(s, clouds[0].file) : null;
+  if (d0?.measurements_earlier?.length) measShown.splice(1, 0, { c: clouds[0], k: 0, ms: d0.measurements_earlier, earlier: L(d0, 'measurements_earlier_note') || '' });
 
   main.innerHTML = `<div class="wrap">
     <div class="st-head">
@@ -270,8 +273,8 @@ function renderPage(s: Student) {
       </section>`}
       <section class="sec${clouds.length ? ' wide' : ''}">
         <div class="sec-head"><span class="label"><b>04</b> // ${t('st.measurements')} ${demoBadge(s)}</span></div>
-        ${clouds.length ? `<div class="meas-list">${measShown.map(({ c, k, ms }) => `<div class="meas-block${k === 0 ? ' meas-block--final' : ''}">
-          <div class="meas-head">${attemptBadge(k)}<b>${rich(c.caption)}</b></div>
+        ${clouds.length ? `<div class="meas-list">${measShown.map(({ c, k, ms, earlier }) => `<div class="meas-block${k === 0 && earlier === undefined ? ' meas-block--final' : ''}">
+          <div class="meas-head">${earlier !== undefined ? `<span class="badge">${t('st.measEarlier')}</span>` : attemptBadge(k)}<b>${rich(c.caption)}${earlier ? ` <span class="label">${rich(earlier)}</span>` : ''}</b></div>
           ${ms.length ? measTable(ms) : `<p class="cl-none">${t('st.noMeas')}</p>`}
         </div>`).join('')}</div>
         ${measSkipped ? `<p class="label" style="margin-top:10px">${t('st.measSkipped')}</p>` : ''}`

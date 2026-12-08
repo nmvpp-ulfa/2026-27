@@ -90,6 +90,8 @@ export interface CloudDetail {
   desc_sl?: string[]; desc_en?: string[]; model_sl?: string[]; model_en?: string[]; issues_sl?: string[]; issues_en?: string[];
   metrics?: { median_dev_cm: number | null; within_5cm_pct: number | null; note_sl?: string; note_en?: string };
   measurements?: Measurement[];
+  // main cloud only: a table from an earlier log that a newer one replaced (kept on the page)
+  measurements_earlier?: Measurement[]; measurements_earlier_note_sl?: string; measurements_earlier_note_en?: string;
 }
 export interface Print3d {
   status: 'none' | 'draft' | 'printed'; date?: string; text_sl: string[]; text_en: string[];
