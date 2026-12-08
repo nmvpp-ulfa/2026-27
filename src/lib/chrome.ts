@@ -3,25 +3,6 @@ import { initLang, lang, onLang, setLang, t, type Lang } from './i18n';
 import { course, generated, isDemo, rich, url } from './data';
 import { motionOn, onMotion, setMotion } from './motion';
 
-// Student cards tilt towards the pointer (delegated, works for cards rendered later).
-function cardTilt() {
-  let cur: HTMLElement | null = null;
-  const reset = () => { if (cur) { cur.style.removeProperty('--rx'); cur.style.removeProperty('--ry'); cur = null; } };
-  document.addEventListener('pointermove', (e) => {
-    const card = (e.target as HTMLElement).closest?.('.card') as HTMLElement | null;
-    if (card !== cur) reset();
-    if (!card || !motionOn() || e.pointerType === 'touch') return;
-    cur = card;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    card.style.setProperty('--rx', `${((0.5 - y) * 9).toFixed(2)}deg`);
-    card.style.setProperty('--ry', `${((x - 0.5) * 11).toFixed(2)}deg`);
-    card.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-    card.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-  });
-  document.addEventListener('pointerleave', reset);
-}
-
 type Page = 'story' | 'atlas' | 'compare' | 'student';
 
 // University logo: official UL FA "znak s pripisom", white horizontal version, SL or EN by page language.
@@ -78,9 +59,9 @@ export function mountChrome(page: Page) {
         <a href="${url('')}"${cur('story')}><span class="num">01</span>${t('nav.story')}</a>
         <a href="${url('explore/')}"${cur('atlas')}><span class="num">02</span>${t('nav.atlas')}</a>
         <a href="${url('compare/')}"${cur('compare')}><span class="num">03</span>${t('nav.compare')}</a>
-        <span class="soon"><span class="num">04</span>${t('nav.exhibition')} <i>v0.3</i></span>
-        <span class="soon"><span class="num">05</span>${t('nav.protocol')} <i>v0.2</i></span>
-        <span class="soon"><span class="num">06</span>${t('nav.about')} <i>v0.2</i></span>
+        <span class="soon"><span class="num">04</span>${t('nav.exhibition')}</span>
+        <span class="soon"><span class="num">05</span>${t('nav.protocol')}</span>
+        <span class="soon"><span class="num">06</span>${t('nav.about')}</span>
       </nav>
       <div class="lang" role="group" aria-label="Jezik / Language">
         <button type="button" data-l="sl" aria-pressed="${lang() === 'sl'}">SL</button>
@@ -95,19 +76,18 @@ export function mountChrome(page: Page) {
       b.addEventListener('click', () => setLang(b.dataset.l as Lang)));
     hdr.querySelector('.motion-tg')!.addEventListener('click', () => setMotion(!motionOn()));
     demo.innerHTML = isDemo
-      ? `<div class="wrap"><strong>${t('demo.tag')} //</strong><span>${t('demo.bar')}</span></div>`
-      : `<div class="wrap"><strong>${stateTag()} //</strong><span>${t('state.bar')}</span></div>`;
+      ? `<div class="wrap"><strong>${t('demo.tag')}</strong><span>${t('demo.bar')}</span></div>`
+      : `<div class="wrap"><strong>${stateTag()}</strong><span>${t('state.bar')}</span></div>`;
     ftr.innerHTML = `<div class="wrap ftr-uni">
       ${courseBlock('ftr-course')}
       <a class="uni" href="${course.faculty_url}">${logoImg('uni-logo')}<span class="uni-txt"><b>${t('uni.ul')}</b><span>${t('uni.fa')}</span></span></a>
     </div>
     <div class="wrap">
-      <span class="label">${course.code} // ${course.name[lang()]} // ${course.year}</span>
-      <span class="label">Index_Code: NMVPP_web_v0.1</span>
+      <span class="label">${course.code} · ${course.name[lang()]} · ${course.year}</span>
     </div>`;
   };
   render();
   onLang(render);
   onMotion(render);
-  cardTilt();
+  
 }

@@ -27,7 +27,7 @@ let zRange: [number, number] = [0, 1];
 let va: Viewer | null = null, vb: Viewer | null = null;
 
 main.innerHTML = `<div class="wrap">
-  <div class="page-title"><span class="label"><b class="label--signal">03</b> // Index_Code: NMVPP_compare</span><h1 id="ttl"></h1><p id="lead"></p></div>
+  <div class="page-title"><span class="label"><b class="label--signal">03</b></span><h1 id="ttl"></h1><p id="lead"></p></div>
   <div class="cmp-controls" id="controls"></div>
   <p class="notice" id="noCloud" style="display:none;margin-bottom:12px"></p>
   <div class="cmp-stage" id="stage">
@@ -35,13 +35,57 @@ main.innerHTML = `<div class="wrap">
     <div class="viewer" id="vb"></div>
     <div class="swipe-handle" id="handle" role="slider" aria-valuemin="0" aria-valuemax="100" tabindex="0"></div>
   </div>
-  <section class="sec"><div class="sec-head"><span class="label"><b>01</b> // ${''}<span id="mt"></span></span></div><div id="metrics"></div></section>
+  <section class="sec"><div class="sec-head"><span class="label"><b>01</b><span id="mt"></span></span></div><div id="metrics"></div></section>
+  <section class="sec" id="ovSec"><div class="sec-head"><span class="label"><b>02</b><span id="ovT"></span></span></div>
+    <div class="ov-tools" id="ovTools"></div><p class="ov-note" id="ovNote"></p><div class="ov-grid" id="ovGrid"></div></section>
 </div>`;
+
+// ---- overview grids: every published cloud of every student side by side (images made by private/overview.py)
+interface OvTile { sid: string; k: number; file: string; size: [number, number]; plan?: string; rgb?: string; dev?: string; model?: string }
+type OvMode = 'plan' | 'rgb' | 'dev' | 'model';
+let ovTiles: OvTile[] = [];
+let ovMode: OvMode = 'plan';
+let ovLatest = true; // default: the latest result of every student side by side
+function renderOverview() {
+  const sec = document.getElementById('ovSec')!;
+  if (!ovTiles.length) { sec.style.display = 'none'; return; }
+  sec.style.display = '';
+  document.getElementById('ovT')!.textContent = t('ov.title');
+  document.getElementById('ovTools')!.innerHTML = `<div class="group">${(['plan', 'rgb', 'dev', 'model'] as OvMode[]).map((m) => `<button type="button" class="chip" data-ov="${m}" aria-pressed="${ovMode === m}">${t('ov.' + m)}</button>`).join('')}</div>
+    <button type="button" class="chip" id="ovLatest" aria-pressed="${ovLatest}">${t('ov.latest')}</button>`;
+  document.getElementById('ovNote')!.textContent = t('ov.note.' + ovMode);
+  const rows = students.map((s) => {
+    const clouds = cloudsOf(s);
+    const tiles = ovTiles.filter((o) => o.sid === s.id && o[ovMode] && (!ovLatest || o.k === 0) && clouds[o.k]);
+    const cells = tiles.map((o) => {
+      const c = clouds[o.k];
+      return `<a class="ov-tile" href="${url(`student/?id=${s.id}${o.k ? '&cloud=' + o.k : ''}`)}" title="${c.caption}">
+        <img src="${url(o[ovMode]!)}" alt="${c.caption}" loading="lazy">
+        <span class="ov-cap">${o.k === 0 ? `<b>${t('st.final')}</b>` : ''}${c.caption}</span></a>`;
+    }).join('');
+    return `<div class="ov-row"><a class="ov-name" href="${url('student/?id=' + s.id)}">${label(s)}</a>
+      <div class="ov-tiles">${cells || `<p class="cl-none">${t(ovMode === 'dev' || ovMode === 'model' ? 'ov.noModel' : 'ov.none')}</p>`}</div></div>`;
+  }).join('');
+  // latest results only: one grid across all students, so the results compare directly
+  const flat = students.map((s) => {
+    const o = ovTiles.find((x) => x.sid === s.id && x.k === 0);
+    if (!o) return '';
+    const c = cloudsOf(s)[0];
+    return o[ovMode] ? `<a class="ov-tile" href="${url('student/?id=' + s.id)}" title="${c?.caption ?? ''}">
+        <img src="${url(o[ovMode]!)}" alt="${label(s)}" loading="lazy">
+        <span class="ov-cap"><b>${label(s)}</b>${c?.caption ?? ''}</span></a>`
+      : `<div class="ov-tile ov-tile--empty"><div class="ov-blank">${t('ov.noModel')}</div><span class="ov-cap"><b>${label(s)}</b>${c?.caption ?? ''}</span></div>`;
+  }).join('');
+  document.getElementById('ovGrid')!.innerHTML = ovLatest ? `<div class="ov-tiles ov-tiles--flat">${flat}</div>` : rows;
+  document.querySelectorAll<HTMLButtonElement>('[data-ov]').forEach((b) => b.addEventListener('click', () => { ovMode = b.dataset.ov as OvMode; renderOverview(); }));
+  document.getElementById('ovLatest')!.addEventListener('click', () => { ovLatest = !ovLatest; renderOverview(); });
+}
+fetch(url('data/overview/overview.json')).then((r) => (r.ok ? r.json() : { tiles: [] })).then((j) => { ovTiles = j.tiles || []; renderOverview(); }).catch(() => renderOverview());
 
 const stage = document.getElementById('stage')!;
 
 function opt(sel: Student) {
-  return students.map((s) => `<option value="${s.id}"${s.id === sel.id ? ' selected' : ''}>${s.id.toUpperCase()} // ${label(s)} · ${t('phase.' + s.phase).split(':')[0]}</option>`).join('');
+  return students.map((s) => `<option value="${s.id}"${s.id === sel.id ? ' selected' : ''}>${s.id.toUpperCase()} · ${label(s)} · ${t('phase.' + s.phase).split(':')[0]}</option>`).join('');
 }
 function cloudOpt(s: Student, k: number) {
   return cloudsOf(s).map((c, i) => `<option value="${i}"${i === k ? ' selected' : ''}>${c.caption}${c.model ? ' + ' + t('layer.model').toLowerCase() : ''}</option>`).join('');
@@ -88,7 +132,7 @@ function renderControls() {
 
 function tag(s: Student, letter: string, col: string) {
   const c = cloudsOf(s)[letter === 'A' ? ca : cb];
-  return `<div class="cmp-tag"><i style="background:${col}"></i>${letter} // ${label(s)}${c ? ' · ' + c.caption : ' · ' + deviceLabel(s)}</div>`;
+  return `<div class="cmp-tag"><i style="background:${col}"></i>${letter} · ${label(s)}${c ? ' · ' + c.caption : ' · ' + deviceLabel(s)}</div>`;
 }
 const anyModel = () => !!(cloudA()?.model || cloudB()?.model);
 function applyModels() {
@@ -117,7 +161,7 @@ function renderMetrics() {
   const ma = A.metrics, mb = B.metrics;
   document.getElementById('metrics')!.innerHTML = `
     <div style="display:flex;gap:8px;margin-bottom:10px">${A.demo || B.demo ? `<span class="badge badge--demo">${t('demo.tag')}</span>` : ''}</div>
-    <table class="tbl"><thead><tr><th>${t('cmp.metric')}</th><th class="num">A // ${label(A)}</th><th class="num">B // ${label(B)}</th><th class="num">B − A</th></tr></thead><tbody>
+    <table class="tbl"><thead><tr><th>${t('cmp.metric')}</th><th class="num">A · ${label(A)}</th><th class="num">B · ${label(B)}</th><th class="num">B − A</th></tr></thead><tbody>
       ${row(t('m.points'), iv(ma.points), iv(mb.points), ma.points === null || mb.points === null ? '—' : `${mb.points - ma.points >= 0 ? '+' : ''}${int(mb.points - ma.points)}`)}
       ${row(t('m.median'), v(ma.median_dev_cm, ' cm', 2), v(mb.median_dev_cm, ' cm', 2), dn(ma.median_dev_cm, mb.median_dev_cm, 2, ' cm'))}
       ${row(t('m.within'), v(ma.within_5cm_pct, ' %'), v(mb.within_5cm_pct, ' %'), dn(ma.within_5cm_pct, mb.within_5cm_pct, 1, ' %'))}
@@ -129,8 +173,8 @@ function renderMetrics() {
       ${row(t('m.location'), locName(A), locName(B))}
     </tbody></table>
     <p style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn--ghost" href="${url('student/?id=' + A.id)}">A // ${label(A)} →</a>
-      <a class="btn btn--ghost" href="${url('student/?id=' + B.id)}">B // ${label(B)} →</a>
+      <a class="btn btn--ghost" href="${url('student/?id=' + A.id)}">A · ${label(A)} →</a>
+      <a class="btn btn--ghost" href="${url('student/?id=' + B.id)}">B · ${label(B)} →</a>
     </p>`;
 }
 
@@ -224,6 +268,7 @@ reload();
 onLang(() => {
   renderControls();
   renderMetrics();
+  renderOverview();
   document.getElementById('va')!.querySelector('.cmp-tag')!.outerHTML = tag(A, 'A', '#FF5A1F');
   document.getElementById('vb')!.querySelector('.cmp-tag')!.outerHTML = tag(B, 'B', '#E4E6E1');
 });

@@ -173,9 +173,9 @@ export class Viewer {
     u.uColor.value = srgb(hex);
   }
 
-  // which axes the section slider moves; at least one stays selected
+  // which axes the section slider moves; none selected = no section
   setSectionAxes(a: { x: boolean; y: boolean; z: boolean }) {
-    this.axes = a.x || a.y || a.z ? { ...a } : { x: false, y: false, z: true };
+    this.axes = { ...a };
   }
   // t in 0..1 of each selected axis range; null switches the section off
   setSection(t: number | null) {

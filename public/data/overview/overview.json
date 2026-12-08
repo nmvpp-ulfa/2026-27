@@ -1,0 +1,310 @@
+{
+ "note": "Overview images per published cloud, made by private/overview.py from the published files.",
+ "tiles": [
+  {
+   "sid": "s01",
+   "k": 0,
+   "file": "data/s01/s01_pointcloud_v3_2026-12-01.bin",
+   "size": [
+    6.6,
+    7.7
+   ],
+   "plan": "data/overview/s01_pointcloud_v3_2026-12-01_plan.jpg",
+   "rgb": "data/overview/s01_pointcloud_v3_2026-12-01_rgb.jpg",
+   "dev": "data/overview/s01_pointcloud_v3_2026-12-01_dev.jpg",
+   "model": "data/overview/s01_pointcloud_v3_2026-12-01_model.jpg"
+  },
+  {
+   "sid": "s01",
+   "k": 1,
+   "file": "data/s01/s01_pointcloud_muzej2_v1_2026-11-28.bin",
+   "size": [
+    15.2,
+    13.1
+   ],
+   "plan": "data/overview/s01_pointcloud_muzej2_v1_2026-11-28_plan.jpg",
+   "rgb": "data/overview/s01_pointcloud_muzej2_v1_2026-11-28_rgb.jpg"
+  },
+  {
+   "sid": "s01",
+   "k": 2,
+   "file": "data/s01/s01_pointcloud_muzej1_v1_2026-11-22.bin",
+   "size": [
+    8.5,
+    6.5
+   ],
+   "plan": "data/overview/s01_pointcloud_muzej1_v1_2026-11-22_plan.jpg",
+   "rgb": "data/overview/s01_pointcloud_muzej1_v1_2026-11-22_rgb.jpg",
+   "dev": "data/overview/s01_pointcloud_muzej1_v1_2026-11-22_dev.jpg",
+   "model": "data/overview/s01_pointcloud_muzej1_v1_2026-11-22_model.jpg"
+  },
+  {
+   "sid": "s01",
+   "k": 3,
+   "file": "data/s01/s01_pointcloud_moderna1_v1_2026-11-18.bin",
+   "size": [
+    15.4,
+    14.0
+   ],
+   "plan": "data/overview/s01_pointcloud_moderna1_v1_2026-11-18_plan.jpg",
+   "rgb": "data/overview/s01_pointcloud_moderna1_v1_2026-11-18_rgb.jpg"
+  },
+  {
+   "sid": "s01",
+   "k": 4,
+   "file": "data/s01/s01_pointcloud_odsekb_v1_2026-11-10.bin",
+   "size": [
+    22.4,
+    6.9
+   ],
+   "plan": "data/overview/s01_pointcloud_odsekb_v1_2026-11-10_plan.jpg",
+   "rgb": "data/overview/s01_pointcloud_odsekb_v1_2026-11-10_rgb.jpg",
+   "dev": "data/overview/s01_pointcloud_odsekb_v1_2026-11-10_dev.jpg",
+   "model": "data/overview/s01_pointcloud_odsekb_v1_2026-11-10_model.jpg"
+  },
+  {
+   "sid": "s01",
+   "k": 5,
+   "file": "data/s01/s01_pointcloud_klet_v1_2026-11-15.bin",
+   "size": [
+    25.9,
+    14.6
+   ],
+   "plan": "data/overview/s01_pointcloud_klet_v1_2026-11-15_plan.jpg",
+   "rgb": "data/overview/s01_pointcloud_klet_v1_2026-11-15_rgb.jpg"
+  },
+  {
+   "sid": "s01",
+   "k": 6,
+   "file": "data/s01/s01_pointcloud_kafeterija_v1_2026-11-15.bin",
+   "size": [
+    9.8,
+    9.1
+   ],
+   "plan": "data/overview/s01_pointcloud_kafeterija_v1_2026-11-15_plan.jpg",
+   "rgb": "data/overview/s01_pointcloud_kafeterija_v1_2026-11-15_rgb.jpg"
+  },
+  {
+   "sid": "s02",
+   "k": 0,
+   "file": "data/s02/s02_pointcloud_v4_2026-11-29.bin",
+   "size": [
+    8.9,
+    15.3
+   ],
+   "plan": "data/overview/s02_pointcloud_v4_2026-11-29_plan.jpg",
+   "rgb": "data/overview/s02_pointcloud_v4_2026-11-29_rgb.jpg",
+   "dev": "data/overview/s02_pointcloud_v4_2026-11-29_dev.jpg",
+   "model": "data/overview/s02_pointcloud_v4_2026-11-29_model.jpg"
+  },
+  {
+   "sid": "s02",
+   "k": 1,
+   "file": "data/s02/s02_pointcloud_kripta2_v1_2026-11-25.bin",
+   "size": [
+    9.1,
+    15.4
+   ],
+   "plan": "data/overview/s02_pointcloud_kripta2_v1_2026-11-25_plan.jpg",
+   "rgb": "data/overview/s02_pointcloud_kripta2_v1_2026-11-25_rgb.jpg"
+  },
+  {
+   "sid": "s02",
+   "k": 2,
+   "file": "data/s02/s02_pointcloud_kripta1_v1_2026-11-22.bin",
+   "size": [
+    9.5,
+    12.9
+   ],
+   "plan": "data/overview/s02_pointcloud_kripta1_v1_2026-11-22_plan.jpg"
+  },
+  {
+   "sid": "s02",
+   "k": 3,
+   "file": "data/s02/s02_pointcloud_klet_v1_2026-11-02.bin",
+   "size": [
+    16.7,
+    24.6
+   ],
+   "plan": "data/overview/s02_pointcloud_klet_v1_2026-11-02_plan.jpg",
+   "rgb": "data/overview/s02_pointcloud_klet_v1_2026-11-02_rgb.jpg",
+   "dev": "data/overview/s02_pointcloud_klet_v1_2026-11-02_dev.jpg",
+   "model": "data/overview/s02_pointcloud_klet_v1_2026-11-02_model.jpg"
+  },
+  {
+   "sid": "s03",
+   "k": 0,
+   "file": "data/s03/s03_pointcloud_v2_2026-11-30.bin",
+   "size": [
+    15.4,
+    13.9
+   ],
+   "plan": "data/overview/s03_pointcloud_v2_2026-11-30_plan.jpg",
+   "rgb": "data/overview/s03_pointcloud_v2_2026-11-30_rgb.jpg",
+   "dev": "data/overview/s03_pointcloud_v2_2026-11-30_dev.jpg",
+   "model": "data/overview/s03_pointcloud_v2_2026-11-30_model.jpg"
+  },
+  {
+   "sid": "s03",
+   "k": 1,
+   "file": "data/s03/s03_pointcloud_klet_v1_2026-11-17.bin",
+   "size": [
+    15.2,
+    26.2
+   ],
+   "plan": "data/overview/s03_pointcloud_klet_v1_2026-11-17_plan.jpg",
+   "rgb": "data/overview/s03_pointcloud_klet_v1_2026-11-17_rgb.jpg",
+   "dev": "data/overview/s03_pointcloud_klet_v1_2026-11-17_dev.jpg",
+   "model": "data/overview/s03_pointcloud_klet_v1_2026-11-17_model.jpg"
+  },
+  {
+   "sid": "s04",
+   "k": 0,
+   "file": "data/s04/s04_pointcloud_v3_2026-12-08.bin",
+   "size": [
+    41.8,
+    31.5
+   ],
+   "plan": "data/overview/s04_pointcloud_v3_2026-12-08_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_v3_2026-12-08_rgb.jpg",
+   "dev": "data/overview/s04_pointcloud_v3_2026-12-08_dev.jpg",
+   "model": "data/overview/s04_pointcloud_v3_2026-12-08_model.jpg"
+  },
+  {
+   "sid": "s04",
+   "k": 1,
+   "file": "data/s04/s04_pointcloud_malipodhod_v1_2026-11-29.bin",
+   "size": [
+    28.3,
+    17.9
+   ],
+   "plan": "data/overview/s04_pointcloud_malipodhod_v1_2026-11-29_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_malipodhod_v1_2026-11-29_rgb.jpg",
+   "dev": "data/overview/s04_pointcloud_malipodhod_v1_2026-11-29_dev.jpg",
+   "model": "data/overview/s04_pointcloud_malipodhod_v1_2026-11-29_model.jpg"
+  },
+  {
+   "sid": "s04",
+   "k": 2,
+   "file": "data/s04/s04_pointcloud_garaza2_v1_2026-11-17.bin",
+   "size": [
+    17.9,
+    28.5
+   ],
+   "plan": "data/overview/s04_pointcloud_garaza2_v1_2026-11-17_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_garaza2_v1_2026-11-17_rgb.jpg"
+  },
+  {
+   "sid": "s04",
+   "k": 3,
+   "file": "data/s04/s04_pointcloud_garaza1_v1_2026-11-17.bin",
+   "size": [
+    17.7,
+    24.1
+   ],
+   "plan": "data/overview/s04_pointcloud_garaza1_v1_2026-11-17_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_garaza1_v1_2026-11-17_rgb.jpg"
+  },
+  {
+   "sid": "s04",
+   "k": 4,
+   "file": "data/s04/s04_pointcloud_podhod1_v1_2026-11-17.bin",
+   "size": [
+    33.9,
+    29.2
+   ],
+   "plan": "data/overview/s04_pointcloud_podhod1_v1_2026-11-17_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_podhod1_v1_2026-11-17_rgb.jpg"
+  },
+  {
+   "sid": "s04",
+   "k": 5,
+   "file": "data/s04/s04_pointcloud_podhod2_v1_2026-11-17.bin",
+   "size": [
+    41.8,
+    31.5
+   ],
+   "plan": "data/overview/s04_pointcloud_podhod2_v1_2026-11-17_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_podhod2_v1_2026-11-17_rgb.jpg"
+  },
+  {
+   "sid": "s05",
+   "k": 0,
+   "file": "data/s05/s05_pointcloud_v3_2026-11-19.bin",
+   "size": [
+    5.4,
+    8.6
+   ],
+   "plan": "data/overview/s05_pointcloud_v3_2026-11-19_plan.jpg",
+   "rgb": "data/overview/s05_pointcloud_v3_2026-11-19_rgb.jpg"
+  },
+  {
+   "sid": "s05",
+   "k": 1,
+   "file": "data/s05/s05_pointcloud_stopnisce2_v1_2026-11-19.bin",
+   "size": [
+    8.5,
+    5.9
+   ],
+   "plan": "data/overview/s05_pointcloud_stopnisce2_v1_2026-11-19_plan.jpg",
+   "rgb": "data/overview/s05_pointcloud_stopnisce2_v1_2026-11-19_rgb.jpg"
+  },
+  {
+   "sid": "s05",
+   "k": 2,
+   "file": "data/s05/s05_pointcloud_klet_v1_2026-11-10.bin",
+   "size": [
+    11.0,
+    3.0
+   ],
+   "plan": "data/overview/s05_pointcloud_klet_v1_2026-11-10_plan.jpg",
+   "rgb": "data/overview/s05_pointcloud_klet_v1_2026-11-10_rgb.jpg",
+   "dev": "data/overview/s05_pointcloud_klet_v1_2026-11-10_dev.jpg",
+   "model": "data/overview/s05_pointcloud_klet_v1_2026-11-10_model.jpg"
+  },
+  {
+   "sid": "s05",
+   "k": 3,
+   "file": "data/s05/s05_pointcloud_video_v1_2026-10-20.bin",
+   "size": [
+    14.8,
+    6.3
+   ],
+   "plan": "data/overview/s05_pointcloud_video_v1_2026-10-20_plan.jpg",
+   "rgb": "data/overview/s05_pointcloud_video_v1_2026-10-20_rgb.jpg"
+  },
+  {
+   "sid": "s06",
+   "k": 0,
+   "file": "data/s06/s06_pointcloud_v2_2026-11-30.bin",
+   "size": [
+    26.4,
+    23.0
+   ],
+   "plan": "data/overview/s06_pointcloud_v2_2026-11-30_plan.jpg",
+   "rgb": "data/overview/s06_pointcloud_v2_2026-11-30_rgb.jpg"
+  },
+  {
+   "sid": "s06",
+   "k": 1,
+   "file": "data/s06/s06_pointcloud_knjiznica1_v1_2026-11-30.bin",
+   "size": [
+    21.1,
+    20.3
+   ],
+   "plan": "data/overview/s06_pointcloud_knjiznica1_v1_2026-11-30_plan.jpg",
+   "rgb": "data/overview/s06_pointcloud_knjiznica1_v1_2026-11-30_rgb.jpg"
+  },
+  {
+   "sid": "s06",
+   "k": 2,
+   "file": "data/s06/s06_pointcloud_klet_v1_2026-11-17.bin",
+   "size": [
+    24.0,
+    9.1
+   ],
+   "plan": "data/overview/s06_pointcloud_klet_v1_2026-11-17_plan.jpg",
+   "rgb": "data/overview/s06_pointcloud_klet_v1_2026-11-17_rgb.jpg"
+  }
+ ]
+}

@@ -65,7 +65,7 @@ function stepCard(st: any, i: number) {
         <dt>${t('step.time')}</dt><dd>${rich(L.time)}</dd>
         <dt>${t('step.fail')}</dt><dd>${rich(L.fail)}</dd>
       </dl>
-      <div class="step-anchor"><span class="label">Index_Code: K${st.n}</span><span class="v">${rich(anchor)}</span></div>
+      <div class="step-anchor"><span class="label">${lang() === 'sl' ? 'Korak' : 'Step'} ${st.n}</span><span class="v">${rich(anchor)}</span></div>
     </article></div>
   </section>`;
 }
@@ -77,7 +77,7 @@ function renderStory() {
   storyEl.innerHTML = `
   <section class="hero" id="top">
     <div class="wrap hero-in">
-      <div class="hero-top"><span class="label">${t('hero.kicker')}</span><span class="badge badge--demo">${t('ref.tag')} // ${t('hero.scene')}</span></div>
+      <div class="hero-top"><span class="label">${t('hero.kicker')}</span><span class="badge badge--demo">${t('ref.tag')} · ${t('hero.scene')}</span></div>
       <p class="hero-course">${course.name[lang()]}</p>
       <h1 class="mega">${words(t('hero.title'))}</h1>
       <div class="hero-cols">
@@ -86,7 +86,7 @@ function renderStory() {
           ${courseBlock('hero-course-block')}
         </div>
         <div class="intro-card">
-          <div class="label label--signal">00 // ${I.title}</div>
+          <div class="label label--signal">00 ${I.title}</div>
           <p>${rich(I.text)}</p>
           <dl class="kv">${I.kv.map(([k, v]: string[]) => `<dt>${k}</dt><dd>${rich(v)}</dd>`).join('')}</dl>
         </div>
@@ -98,7 +98,7 @@ function renderStory() {
   <section class="work" id="dela">
     <div class="wrap">
       <div class="sec-head">
-        <span class="label"><b>10</b> // ${t('nav.atlas')}</span>
+        <span class="label"><b>10</b> ${t('nav.atlas')}</span>
         <h2>${t('work.title')}</h2>
         <p class="lead-sm">${t('work.lead')}</p>
       </div>
@@ -376,7 +376,7 @@ function updateLegend(s: number, loading: boolean) {
   else if (s < 8) row = ['01_FLOORS', '02_WALLS', '03_CEILING', '04_STAIRS', '05_OPENINGS'].map((k) => `${sw(LAYER_TINT[k])}${k}`).join('');
   else row = `${sw('#E4E6E1')}${sl ? 'Model' : 'Model'}${sw('linear-gradient(90deg,#2E3032,#B9BDB7,#FF5A1F)')}${sl ? 'Oblak točk' : 'Point cloud'}`;
   const hint = coarse ? t('scene.dragTouch') : t('scene.drag');
-  const html = `<span class="label">${row}</span><span class="label">${t('ref.tag')} // ${t('hero.scene')}</span><span class="label hint">↔ ${hint}</span>`;
+  const html = `<span class="label">${row}</span><span class="label">${t('ref.tag')} · ${t('hero.scene')}</span><span class="label hint">↔ ${hint}</span>`;
   if (html !== lastLegend) { legend.innerHTML = html; lastLegend = html; }
   const active = Math.floor(s);
   rail.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === active));

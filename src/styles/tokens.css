@@ -21,9 +21,9 @@
   --font-mono: 'Space Mono', ui-monospace, monospace;
   --font-code: 'JetBrains Mono', ui-monospace, monospace;
   --fs-mega: clamp(72px, 11vw, 180px); --fs-display: clamp(48px, 7vw, 88px); --fs-h1: clamp(36px, 4.4vw, 56px);
-  --fs-h2: clamp(26px, 2.8vw, 36px); --fs-h3: 24px; --fs-body-lg: 17px; --fs-body: 14px; --fs-small: 12px; --fs-micro: 10px;
+  --fs-h2: clamp(26px, 2.8vw, 36px); --fs-h3: 24px; --fs-body-lg: 17px; --fs-body: 14px; --fs-small: 12px; --fs-micro: 11px;
   --lh-tight: 0.88; --lh-heading: 0.95; --lh-body: 1.7; --lh-mono: 1.5;
-  --tracking-display: -0.03em; --tracking-heading: -0.02em; --tracking-mono: 0.08em; --tracking-label: 0.16em;
+  --tracking-display: -0.03em; --tracking-heading: -0.02em; --tracking-mono: 0.01em; --tracking-label: 0.02em;
 
   /* space and grid */
   --space-2: 4px; --space-3: 8px; --space-4: 12px; --space-5: 16px; --space-6: 24px; --space-7: 32px; --space-8: 48px; --space-9: 64px; --space-10: 96px;

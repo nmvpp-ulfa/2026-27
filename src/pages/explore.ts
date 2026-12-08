@@ -30,7 +30,7 @@ const match = (s: Student) =>
   (state.status === 'all' || s.status === state.status);
 
 main.innerHTML = `<div class="wrap">
-  <div class="page-title"><span class="label"><b class="label--signal">02</b> // Index_Code: NMVPP_atlas</span><h1></h1><p></p></div>
+  <div class="page-title"><span class="label"><b class="label--signal">02</b></span><h1></h1><p></p></div>
   <div id="map" class="map" role="region"></div>
   <div class="filters" id="filters"></div>
   <div class="grid-cards" id="grid"></div>
@@ -68,10 +68,10 @@ function renderMarkers() {
     const name = lang() === 'en' ? g.place.en : g.place.name;
     m.setIcon(L.divIcon({
       className: '', iconAnchor: [13, 13],
-      html: `<div class="pin${on.length ? '' : ' dim'}${planned ? ' pin--plan' : ''}"><b>${on.length}</b><span>${name}${planned ? ` // ${t('atlas.planned')}` : ''}</span></div>`,
+      html: `<div class="pin${on.length ? '' : ' dim'}${planned ? ' pin--plan' : ''}"><b>${on.length}</b><span>${name}${planned ? ` · ${t('atlas.planned')}` : ''}</span></div>`,
     }));
     m.bindPopup(`<div class="label">${name}</div>${g.entries.map(({ s, status }) =>
-      `<a href="${url('student/?id=' + s.id)}">${s.id.toUpperCase()} // ${label(s)}${status === 'planned' ? ` <span class="pop-tag">${t('atlas.planned')}</span>` : ''}</a>`).join('')}`);
+      `<a href="${url('student/?id=' + s.id)}">${s.id.toUpperCase()} · ${label(s)}${status === 'planned' ? ` <span class="pop-tag">${t('atlas.planned')}</span>` : ''}</a>`).join('')}`);
   }
 }
 
