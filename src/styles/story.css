@@ -16,6 +16,12 @@
 .hero .lead { max-width: 46ch; font-size: var(--fs-body-lg); line-height: 1.6; color: var(--fg-2); }
 .intro-card { border: 1px solid var(--line-1); background: rgba(12, 13, 14, .82); padding: 18px 20px; display: grid; gap: 12px; color: var(--fg-2); }
 .scroll-cue { justify-self: start; color: var(--fg-3); border: 0; }
+/* skip button: top left of the home page, right under the status bar */
+.page-story .hero { flex-direction: column; justify-content: space-between; align-items: stretch; padding-top: 16px; }
+.hero-skipbar { position: relative; z-index: 3; width: 100%; padding-bottom: 32px; }
+.hero-skip i { font-style: normal; }
+.rail .rail-skip { margin-top: 8px; color: var(--fg-2); }
+.rail .rail-skip:hover { color: var(--fg-1); }
 
 .step { min-height: 165vh; position: relative; }
 .step > .wrap { min-height: inherit; }
@@ -52,6 +58,7 @@
 
 .work { position: relative; z-index: 2; background: var(--bg-page); border-top: 1px solid var(--line-1); padding: var(--space-9) 0 var(--space-8); }
 .work .lead-sm { max-width: 60ch; color: var(--fg-2); }
+.work { scroll-margin-top: 56px; } /* the sticky header does not cover the section top after a jump */
 .work-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .is-disabled { opacity: .45; cursor: default; }
 

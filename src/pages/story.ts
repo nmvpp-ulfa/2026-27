@@ -89,6 +89,7 @@ function renderStory() {
   const I = steps.intro[lang()];
   storyEl.innerHTML = `
   <section class="hero" id="top">
+    <div class="wrap hero-skipbar"><a class="btn hero-skip hero-jump" href="#dela">${t('hero.skip')} <i aria-hidden="true">↓</i></a></div>
     <div class="wrap hero-in">
       <div class="hero-top"><span class="label">${t('hero.kicker')}</span><span class="badge badge--demo">${t('ref.tag')} · ${t('hero.scene')}</span></div>
       <p class="hero-course">${course.name[lang()]}</p>
@@ -104,7 +105,7 @@ function renderStory() {
           <dl class="kv">${I.kv.map(([k, v]: string[]) => `<dt>${k}</dt><dd>${rich(v)}</dd>`).join('')}</dl>
         </div>
       </div>
-      <a class="label scroll-cue" href="#k01">${t('hero.scroll')} <i aria-hidden="true">↓</i></a>
+      <a class="label scroll-cue hero-jump" href="#k01">${t('hero.scroll')} <i aria-hidden="true">↓</i></a>
     </div>
   </section>
   ${steps.steps.map(stepCard).join('')}
@@ -124,8 +125,10 @@ function renderStory() {
     </div>
   </section>`;
   rail.setAttribute('aria-label', t('step.label'));
-  rail.innerHTML = steps.steps.map((st: any) => `<a href="#k${st.n}" class="${st.live ? 'live' : ''}">${st.n}</a>`).join('');
-  rail.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => {
+  rail.innerHTML = steps.steps.map((st: any) => `<a href="#k${st.n}" class="${st.live ? 'live' : ''}">${st.n}</a>`).join('')
+    + `<a href="#dela" class="rail-skip">${t('hero.skipShort')}</a>`;
+  // the step rail, the scroll cue and the skip button all jump within the page
+  [...rail.querySelectorAll('a'), ...storyEl.querySelectorAll('.hero-jump')].forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     document.querySelector(a.getAttribute('href')!)?.scrollIntoView({ behavior: anim ? 'smooth' : 'auto' });
   }));
