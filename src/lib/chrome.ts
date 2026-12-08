@@ -82,8 +82,9 @@ export function mountChrome(page: Page) {
       ${courseBlock('ftr-course')}
       <a class="uni" href="${course.faculty_url}">${logoImg('uni-logo')}<span class="uni-txt"><b>${t('uni.ul')}</b><span>${t('uni.fa')}</span></span></a>
     </div>
-    <div class="wrap">
+    <div class="wrap ftr-base">
       <span class="label">${course.code} · ${course.name[lang()]} · ${course.year}</span>
+      ${page === 'story' ? `<span class="label">${t('ref.tag')} · ${t('hero.scene')}</span>` : ''}
     </div>`;
   };
   render();

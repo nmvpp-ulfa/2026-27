@@ -34,6 +34,19 @@ legend.className = 'scene-legend';
 const labelsEl = document.createElement('div');
 labelsEl.className = 'scene-labels';
 document.body.append(rail, legend, labelsEl);
+// the scene legend and step rail float over the 3D scene; once the closing section or the footer
+// covers the bottom of the window they would sit on top of that text, so they fade out
+const covering = new Set<Element>();
+const coverIO = new IntersectionObserver((entries) => {
+  entries.forEach((e) => (e.isIntersecting ? covering.add(e.target) : covering.delete(e.target)));
+  document.body.classList.toggle('scene-covered', covering.size > 0);
+});
+// called after every render, because the closing section is rebuilt when the language changes
+function watchCover() {
+  coverIO.disconnect();
+  covering.clear();
+  document.querySelectorAll('.work, .ftr').forEach((el) => coverIO.observe(el));
+}
 let planSvg = '';
 
 // ---------------------------------------------------------------- markup
@@ -117,6 +130,7 @@ function renderStory() {
     document.querySelector(a.getAttribute('href')!)?.scrollIntoView({ behavior: anim ? 'smooth' : 'auto' });
   }));
   observeSteps();
+  watchCover();
 }
 
 // step cards slide in when their section enters the middle of the screen

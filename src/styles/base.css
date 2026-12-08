@@ -90,6 +90,10 @@ select.select { height: var(--control-h-sm); background: var(--surface-1); color
 
 .ftr { border-top: 1px solid var(--line-1); margin-top: var(--space-10); }
 .ftr .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding-top: 20px; padding-bottom: 28px; }
+/* bottom line: items read left to right, separated by a thin rule */
+.ftr .ftr-base { display: grid; grid-template-columns: max-content 1fr; align-items: start; gap: 8px 0; padding-top: 0; }
+.ftr-base .label + .label { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line-1); }
+@media (max-width: 1100px) { .ftr .ftr-base { grid-template-columns: 1fr; } .ftr-base .label + .label { margin-left: 0; padding-left: 0; border-left: 0; } }
 
 /* section headings */
 .sec { padding: var(--space-9) 0 0; }

@@ -209,6 +209,18 @@ export class Viewer {
     this.controls.update();
   }
 
+  // Move the cloud and its model together so the plan centre of the model (or of the cloud when there is
+  // no model) sits on the origin; the floor stays at z = 0. Used where captures share one camera.
+  // Display only: nothing in the data changes, distances and deviations stay the same.
+  centreXY() {
+    const ref = this.model ? new THREE.Box3().setFromObject(this.model) : this.bounds.clone();
+    if (ref.isEmpty()) return;
+    const c = ref.getCenter(new THREE.Vector3());
+    const d = new THREE.Vector3(-c.x, -c.y, 0);
+    for (const o of [this.points, this.model, this.mesh]) if (o) { o.position.add(d); o.updateMatrixWorld(true); }
+    this.bounds.translate(d);
+  }
+
   copyCameraFrom(other: Viewer) {
     this.syncing = true;
     this.camera.position.copy(other.camera.position);

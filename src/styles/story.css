@@ -46,6 +46,8 @@
 .rail a.on::after { width: 28px; }
 
 .scene-legend { position: fixed; right: var(--grid-margin); bottom: 18px; z-index: 5; display: grid; gap: 8px; justify-items: end; text-align: right; pointer-events: none; }
+.rail, .scene-legend { transition: opacity var(--dur-base) var(--ease-out), visibility var(--dur-base); }
+.scene-covered .rail, .scene-covered .scene-legend { opacity: 0; visibility: hidden; }
 .scene-legend .sw { display: inline-block; width: 8px; height: 8px; margin: 0 6px 0 14px; vertical-align: 0; }
 
 .work { position: relative; z-index: 2; background: var(--bg-page); border-top: 1px solid var(--line-1); padding: var(--space-9) 0 var(--space-8); }

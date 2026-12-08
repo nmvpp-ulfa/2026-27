@@ -228,6 +228,8 @@ async function reload() {
   if (ca >= cloudsOf(A).length) ca = 0;
   if (cb >= cloudsOf(B).length) cb = 0;
   try { await Promise.all([load(a, A, ca), load(b, B, cb)]); } catch (e) { console.error(e); }
+  // both captures centred on the origin, so the shared camera looks at the middle of each model
+  a.centreXY(); b.centreXY();
   if (colour === 'dev' && !anyModel()) colour = 'rgb';
   applyModels();
   applyColour();
