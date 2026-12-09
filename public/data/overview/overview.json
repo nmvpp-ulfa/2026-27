@@ -293,7 +293,9 @@
     20.3
    ],
    "plan": "data/overview/s06_pointcloud_knjiznica1_v1_2026-11-30_plan.jpg",
-   "rgb": "data/overview/s06_pointcloud_knjiznica1_v1_2026-11-30_rgb.jpg"
+   "rgb": "data/overview/s06_pointcloud_knjiznica1_v1_2026-11-30_rgb.jpg",
+   "dev": "data/overview/s06_pointcloud_knjiznica1_v1_2026-11-30_dev.jpg",
+   "model": "data/overview/s06_pointcloud_knjiznica1_v1_2026-11-30_model.jpg"
   },
   {
    "sid": "s06",

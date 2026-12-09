@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -2612,9 +2612,9 @@
             "file": "data/s06/s06_pointcloud_knjiznica1_v1_2026-11-30.bin",
             "count": 220000,
             "rgb": true,
-            "caption_sl": "Knjižnica Otona Župančiča, zajem 1 Scaniverse (30. 11.)",
-            "caption_en": "Oton Župančič Library, Scaniverse capture 1 (30 Nov)",
-            "model_json": null
+            "caption_sl": "Knjižnica Otona Župančiča, zajem 1 Scaniverse (30. 11.) s popravljeno ovojnico (9. 12.)",
+            "caption_en": "Oton Župančič Library, Scaniverse capture 1 (30 Nov) with the repaired envelope (9 Dec)",
+            "model_json": "data/s06/s06_model_knjiznica1_v1_2026-11-30.json"
           },
           {
             "file": "data/s06/s06_pointcloud_klet_v1_2026-11-17.bin",
@@ -2661,14 +2661,19 @@
           "date": "30. 11. 2026",
           "text_sl": "Vaja 5: Lastna lokacija: Knjižnica Otona Župančiča, dva zajema s Scaniverse",
           "text_en": "Exercise 5: Own location: Oton Župančič Library, two Scaniverse captures"
+        },
+        {
+          "date": "9. 12. 2026",
+          "text_sl": "Vaja 5: popravek 02, zaprta ovojnica zajema 1 in pregledna lupina za 3D tisk 1:100",
+          "text_en": "Exercise 5: revision 02, closed envelope of capture 1 and a review shell for the 3D print at 1:100"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Zajem s Scaniverse in rekonstrukcija iz videa z Meshroom na poti od vhoda UL FA do kleti ter očiščen oblak kleti v CloudCompare z modelom v Rhinu. Lastna lokacija je Knjižnica Otona Župančiča: dva zajema s Scaniverse (pritličje, stopnice in mediateka). Meritve s trakom še niso opravljene.",
-      "text_en": "Capture with Scaniverse and video reconstruction with Meshroom along the route from the UL FA entrance to the basement, and a cleaned basement cloud in CloudCompare with a Rhino model. The own location is the Oton Župančič Library: two Scaniverse captures (ground floor, stair and media library). Tape measurements have not been taken yet.",
+      "text_sl": "Zajem s Scaniverse in rekonstrukcija iz videa z Meshroom na poti od vhoda UL FA do kleti ter očiščen oblak kleti v CloudCompare z modelom v Rhinu. Lastna lokacija je Knjižnica Otona Župančiča: dva zajema s Scaniverse (pritličje, stopnice in mediateka). Za zajem 1 sta oddani popravljena zaprta ovojnica prostora in pregledna lupina za 3D tisk v merilu 1:100, ki še ni potrjena za tisk. Referenčni meri (vrata 2,20 m, stopnice 2,00 m) še nista preverjeni na zajemu.",
+      "text_en": "Capture with Scaniverse and video reconstruction with Meshroom along the route from the UL FA entrance to the basement, and a cleaned basement cloud in CloudCompare with a Rhino model. The own location is the Oton Župančič Library: two Scaniverse captures (ground floor, stair and media library). For capture 1 a repaired closed envelope of the space and a review shell for the 3D print at 1:100 were handed in; the shell is not approved for printing yet. The reference dimensions (door 2.20 m, stair 2.00 m) have not been verified on the capture yet.",
       "exercises": [
         {
           "n": 1,
@@ -2864,15 +2869,29 @@
             "Dva zajema knjižnice s Scaniverse, 30. 11. 2026 dopoldne: pritličje pri vhodu, stopnice in spodnja etaža z mediateko.",
             "Zajem 1: oblak s 726.736 točkami (PLY) in teksturirana mreža (OBJ). Zajem 2: oblak s 667.989 točkami (PLY in georeferenciran LAS) in teksturirana mreža (OBJ); obsega približno 25 × 22 m v dveh etažah.",
             "Oddano: oba oblaka, obe mreži, dva vrtljiva videa modela iz Scaniverse in video poti skozi prostor. Video poti je objavljen z zabrisanimi obrazi obiskovalcev.",
-            "Dnevnik za to vajo še ni oddan; načrti, posplošen model in kontrolne mere še niso oddani."
+            "Popravek 02 (9. 12.): prejšnja posplošena mreža zajema 1 je imela 4.188 robnih robov v 75 skupinah. Zapolnjenih je 88 odprtin v stropu in stenah, mreža je popravljena v zaprto ovojnico prostora (85.858 trikotnikov, vodotesna, brez robnih in nemnogoterih robov, brez zaznanih presečišč).",
+            "Zaplate čez večje manjkajoče dele zajema so izpeljane iz robov zajema in niso izmerjena arhitektura. Po dnevniku je model pregledna rekonstrukcija, ne preverjen arhitekturni model.",
+            "Oddano: zaprta ovojnica, pogledna površina, odprta s strani (rez pri Y = −6,03 m), lupina nazivne debeline 0,30 m iz 60 mm mreže vokslov (vse 3DM), datoteka STL v merilu 1:100, zapis preverbe geometrije in predogled.",
+            "Referenčni meri: širina vhodnih vrat 2,20 m in širina stopnic 2,00 m. Krajišča v zajemu še niso določena, zato merilo še ni preverjeno in model ni bil premerjen.",
+            "Kaj ni delovalo: lupina z natančnim odmikom notranje površine (Boolean) ni dala čiste geometrije in ni oddana. Pri oddani lupini preverba presečišč označi 109 ploskev, zato ni potrjena za tisk; preverba v Rhinu, Blenderju in programu za rezanje še ni opravljena. Načrti še niso oddani."
           ],
           "summary_en": [
             "Two captures of the library with Scaniverse on the morning of 30 Nov 2026: the ground floor by the entrance, the stair and the lower level with the media library.",
             "Capture 1: a cloud of 726,736 points (PLY) and a textured mesh (OBJ). Capture 2: a cloud of 667,989 points (PLY and a georeferenced LAS) and a textured mesh (OBJ); it covers about 25 × 22 m on two levels.",
             "Handed in: both clouds, both meshes, two rotating model videos from Scaniverse and a walk video of the space. The walk video is published with the faces of visitors blurred.",
-            "The log for this exercise has not been handed in yet; drawings, a generalised model and control measurements have not been handed in yet."
+            "Revision 02 (9 Dec): the earlier generalised mesh of capture 1 had 4,188 boundary edges in 75 groups. 88 holes in the ceiling and walls were filled and the mesh was repaired into a closed envelope of the space (85,858 triangles, watertight, no boundary or non-manifold edges, no detected intersections).",
+            "The patches over the larger missing parts of the capture are inferred from the scan boundaries and are not measured architecture. According to the log the model is a review reconstruction, not a verified architectural model.",
+            "Handed in: the closed envelope, a side-open viewing surface (cut at Y = −6.03 m), a shell of nominal 0.30 m thickness from a 60 mm voxel grid (all 3DM), an STL file at 1:100, the geometry check record and a preview.",
+            "Reference dimensions: entrance door width 2.20 m and stair width 2.00 m. Their end points have not been located in the capture yet, so the scale is not verified and the model was not rescaled.",
+            "What did not work: a shell with an exact offset of the inner surface (Boolean) did not give clean geometry and was not handed in. In the delivered shell the intersection check flags 109 faces, so it is not approved for printing; checks in Rhino, Blender and a slicer have not been run yet. Drawings have not been handed in yet."
           ],
-          "images": [],
+          "images": [
+            {
+              "file": "data/s06/s06_v05_04_v1_2026-11-14.jpg",
+              "caption_sl": "Popravek 02: zaprta ovojnica, odprta površina in lupina za tisk (predogled iz oddaje)",
+              "caption_en": "Revision 02: closed envelope, side-open surface and print shell (preview from the submission)"
+            }
+          ],
           "videos": [
             {
               "file": "data/s06/s06_v05_01_v1_2026-11-14.mp4",
