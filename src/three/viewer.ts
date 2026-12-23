@@ -28,6 +28,9 @@ export class Viewer {
   bounds = new THREE.Box3();
   onCamera: (() => void) | null = null;
   onStart: (() => void) | null = null;
+  active = true;
+  private bed: THREE.LineSegments | null = null;
+  private lit = false;
   private auto = false;
   private lastUser = -1e9;
   private sweep: { from: number; to: number | null; t0: number; ms: number } | null = null;
@@ -63,8 +66,26 @@ export class Viewer {
     cvs.addEventListener('pointerup', (e) => {
       if (Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) < 5) this.pick(e);
     });
-    const loop = () => { this.raf = requestAnimationFrame(loop); this.tick(); };
-    loop();
+    this.loop();
+  }
+
+  private loop = () => { this.raf = requestAnimationFrame(this.loop); this.tick(); };
+  // stop drawing while the window is off screen (several viewers can share a page)
+  setActive(on: boolean) {
+    if (on === this.active) return;
+    this.active = on;
+    cancelAnimationFrame(this.raf);
+    if (on) this.loop();
+  }
+
+  // move the viewer with its labels into a new container (the page is rendered again after a language switch)
+  attach(el: HTMLElement) {
+    this.el = el;
+    el.appendChild(this.renderer.domElement);
+    for (const m of this.marks) el.appendChild(m.label);
+    this.ro.disconnect();
+    this.ro.observe(el);
+    this.resize();
   }
 
   resize() {
@@ -152,11 +173,53 @@ export class Viewer {
     this.scene.add(root);
     this.bounds.union(new THREE.Box3().setFromObject(root));
   }
+
+  // Print model: GLB in millimetres on the print bed, nodes "model" and "supports". Lit, so that the faces can be
+  // told apart; supports in the signal colour. The bed is a grid with 10 mm squares.
+  async loadPrint(path: string) {
+    const gltf = await new GLTFLoader().loadAsync(path);
+    const first = !this.mesh;
+    if (this.mesh) { this.scene.remove(this.mesh); this.disposeObject(this.mesh); }
+    if (this.bed) { this.scene.remove(this.bed); this.disposeObject(this.bed); }
+    if (!this.lit) {
+      const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+      sun.position.set(-0.6, 0.9, 0.8); // travels with the camera
+      this.camera.add(sun);
+      this.scene.add(this.camera, new THREE.HemisphereLight(0xffffff, 0x4a4c4e, 1.5));
+      this.lit = true;
+    }
+    const root = gltf.scene;
+    root.rotation.x = Math.PI / 2; // glTF Y up -> site Z up
+    const parts: THREE.Mesh[] = [];
+    root.traverse((o) => { if ((o as THREE.Mesh).isMesh) parts.push(o as THREE.Mesh); });
+    for (const m of parts) {
+      const sup = m.name === 'supports';
+      m.material = new THREE.MeshStandardMaterial({ color: sup ? '#FF5A1F' : '#D3D6D0', flatShading: true, side: THREE.DoubleSide, roughness: 0.95, metalness: 0, polygonOffset: !sup, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+      if (!sup && (m.geometry.index?.count ?? 0) < 60000) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 20), new THREE.LineBasicMaterial({ color: '#232527' })));
+    }
+    root.updateMatrixWorld(true);
+    this.mesh = root;
+    this.scene.add(root);
+    this.bounds.setFromObject(root);
+    const nx = Math.ceil((this.bounds.max.x + 10) / 10) * 10, ny = Math.ceil((this.bounds.max.y + 10) / 10) * 10;
+    const g: number[] = [];
+    for (let x = -nx; x <= nx; x += 10) g.push(x, -ny, 0, x, ny, 0);
+    for (let y = -ny; y <= ny; y += 10) g.push(-nx, y, 0, nx, y, 0);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(g, 3));
+    this.bed = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: '#2E3032' }));
+    this.scene.add(this.bed);
+    if (first) this.fit();
+  }
+  setSupportsVisible(on: boolean) { this.mesh?.traverse((o) => { if (o.name === 'supports') o.visible = on; }); }
+  setLayerVisible(name: string, on: boolean) { const L = this.model?.userData.layers?.get(name); if (L) L.g.visible = on; }
+  hasLayer(name: string) { return !!this.model?.userData.layers?.has(name); }
+
   setMeshVisible(on: boolean) { if (this.mesh) this.mesh.visible = on; }
   private disposeObject(o: THREE.Object3D) {
     o.traverse((c) => {
       const m = c as THREE.Mesh;
-      if (!m.isMesh) return;
+      if (!m.isMesh && !(c as THREE.LineSegments).isLineSegments) return;
       m.geometry.dispose();
       const mat = m.material as THREE.MeshBasicMaterial;
       mat.map?.dispose(); mat.dispose();
@@ -204,6 +267,27 @@ export class Viewer {
     const size = this.bounds.getSize(new THREE.Vector3()).length();
     this.controls.target.copy(c);
     this.camera.position.set(c.x + size * 0.5, c.y - size * 0.66, c.z + size * 0.5);
+    this.camera.near = size / 200; this.camera.far = size * 20;
+    this.camera.updateProjectionMatrix();
+    this.controls.update();
+  }
+
+  // like fit(), but the distance is taken from the corners of the bounding box, so nothing is cut off at the window edge
+  frame() {
+    if (this.bounds.isEmpty()) return;
+    const c = this.bounds.getCenter(new THREE.Vector3());
+    const size = this.bounds.getSize(new THREE.Vector3()).length();
+    const back = new THREE.Vector3(0.5, -0.66, 0.5).normalize();
+    const right = new THREE.Vector3(0, 0, 1).cross(back).normalize();
+    const up = back.clone().cross(right);
+    const ty = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)), tx = ty * this.camera.aspect;
+    let dist = 0;
+    for (let i = 0; i < 8; i++) {
+      const v = new THREE.Vector3(i & 1 ? this.bounds.max.x : this.bounds.min.x, i & 2 ? this.bounds.max.y : this.bounds.min.y, i & 4 ? this.bounds.max.z : this.bounds.min.z).sub(c);
+      dist = Math.max(dist, v.dot(back) + Math.max(Math.abs(v.dot(right)) / tx, Math.abs(v.dot(up)) / ty));
+    }
+    this.controls.target.copy(c);
+    this.camera.position.copy(c).addScaledVector(back, dist * 1.06);
     this.camera.near = size / 200; this.camera.far = size * 20;
     this.camera.updateProjectionMatrix();
     this.controls.update();

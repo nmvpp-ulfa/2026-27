@@ -156,6 +156,30 @@
 .tbl-wrap { overflow-x: auto; }
 .meas-block--final { padding-left: 12px; border-left: 3px solid var(--orange-500); }
 
+/* student page: project block (final cloud, final model, print model with supports, dimensioned drawings) */
+.pj { display: grid; gap: var(--space-7); padding-bottom: var(--space-9); }
+.pj .sec-head { margin-bottom: 0; }
+.pj-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--grid-gutter); }
+.pj-item { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+.pj-item p { margin: 0; max-width: 72ch; color: var(--fg-2); font-size: var(--fs-small); line-height: 1.6; }
+.pj-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-height: 30px; }
+.pj-bar h3 { margin-right: auto; font: 600 18px/1.3 var(--font-display); }
+.pj-chips { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.pj-view { height: clamp(300px, 46vh, 460px); }
+.pj-split { display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: var(--space-5) var(--grid-gutter); }
+.pj-split .pj-view { height: clamp(360px, 62vh, 620px); }
+.pj-facts, .pj-facts > div { display: grid; gap: var(--space-5); align-content: start; }
+.pj-item .pj-note { padding-top: var(--space-4); border-top: 1px solid var(--line-1); color: var(--fg-3); }
+.pj-sheet { display: block; width: 100%; padding: 0; background: #fff; border: 1px solid var(--line-1); cursor: zoom-in; }
+.pj-sheet:hover { border-color: var(--orange-500); }
+.pj-sheet img { display: block; width: 100%; height: auto; }
+.pj-all { margin-bottom: 12px; scroll-margin-top: 72px; }
+@media (max-width: 900px) {
+  .pj-pair, .pj-split { grid-template-columns: 1fr; }
+  .pj-view { height: 46vh; }
+  .pj-split .pj-view { height: 54vh; }
+}
+
 /* 3D print (09) */
 .p3 { display: grid; gap: 12px; }
 .p3-state { display: flex; gap: 12px; align-items: center; }

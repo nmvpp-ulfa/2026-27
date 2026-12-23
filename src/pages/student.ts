@@ -1,5 +1,5 @@
-// "/student/?id=..&cloud=k" one page per student: latest result and other attempts in the viewer, per-cloud details,
-// measurements, exercises, outputs and the 3D print.
+// "/student/?id=..&cloud=k" one page per student: the project block (final cloud, final model, print model, drawings),
+// then all captures in the viewer, per-cloud details, measurements, exercises, outputs and the 3D print.
 import '../styles/base.css';
 import '../styles/pages.css';
 import { mountChrome } from '../lib/chrome';
@@ -9,6 +9,8 @@ import { avatarSvg } from '../lib/avatar';
 import { appLabel, deviceLabel, stepsBar } from '../lib/cards';
 import { Viewer, type MeasureResult } from '../three/viewer';
 import { motionOn, onMotion } from '../lib/motion';
+import { lightbox } from '../lib/lightbox';
+import { bindProject, projectHtml } from '../lib/project';
 
 mountChrome('student');
 const main = document.getElementById('main')!;
@@ -218,6 +220,9 @@ function renderPage(s: Student) {
       </dl>
     </div>
 
+    ${projectHtml(s)}
+
+    ${clouds.length ? `<div class="sec-head pj-all" id="zajemi"><h2>${t('pj.all')}</h2></div>` : ''}
     ${cloudPicker(s, clouds)}
     <div class="viewer-tools">
       <div class="group"><span class="label">${t('st.layers')}</span>
@@ -317,6 +322,7 @@ function renderPage(s: Student) {
     </nav>
   </div>`;
   document.title = `NMVPP · ${label(s)}`;
+  bindProject(s);
   bindTools(s, hasCloud);
   renderMyMeasures();
 }
@@ -368,10 +374,10 @@ function bindTools(s: Student, hasCloud: boolean) {
   const vEl = document.getElementById('viewer')!;
   if (viewer) {
     // re-render after a language switch or a cloud change: keep the 3D viewer, move it into the new container
-    vEl.innerHTML = '';
-    vEl.appendChild(viewer.renderer.domElement);
-    viewer.el = vEl;
+    if (!viewer.bounds.isEmpty()) vEl.innerHTML = '';
+    viewer.attach(vEl);
     viewer.refreshLabels(fmtM);
+    watchViewer();
   }
   document.querySelectorAll<HTMLButtonElement>('[data-layer]').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.layer as keyof typeof layers;
@@ -442,34 +448,10 @@ async function openMesh(s: Student, file: string, btn?: HTMLButtonElement) {
   applyLayers(!!s.files.pointcloud && s.consent_location_publication);
 }
 
-// simple lightbox over the exercise images (arrow keys, Esc)
+// images of one exercise in the lightbox
 function openLightbox(s: Student, n: number, k: number) {
   const e = s.exercises?.find((x) => x.n === n);
-  if (!e || !e.images.length) return;
-  let i = k;
-  const box = document.createElement('div');
-  box.className = 'lightbox';
-  box.setAttribute('role', 'dialog');
-  box.setAttribute('aria-modal', 'true');
-  const draw = () => {
-    const im = e.images[i];
-    box.innerHTML = `<figure><img src="${url(im.file)}" alt=""><figcaption class="label">${t('st.ex')} ${pad2(n)} · ${i + 1} / ${e.images.length}${L(im, 'caption') ? ' · ' + rich(L(im, 'caption')) : ''}</figcaption></figure>
-      <button type="button" class="lb-prev" aria-label="prev">←</button><button type="button" class="lb-next" aria-label="next">→</button>
-      <button type="button" class="lb-close">${t('st.close')} ✕</button>`;
-    box.querySelector('.lb-prev')!.addEventListener('click', (ev) => { ev.stopPropagation(); i = (i - 1 + e.images.length) % e.images.length; draw(); });
-    box.querySelector('.lb-next')!.addEventListener('click', (ev) => { ev.stopPropagation(); i = (i + 1) % e.images.length; draw(); });
-    box.querySelector('.lb-close')!.addEventListener('click', close);
-  };
-  const key = (ev: KeyboardEvent) => {
-    if (ev.key === 'Escape') close();
-    if (ev.key === 'ArrowRight') { i = (i + 1) % e.images.length; draw(); }
-    if (ev.key === 'ArrowLeft') { i = (i - 1 + e.images.length) % e.images.length; draw(); }
-  };
-  function close() { box.remove(); document.removeEventListener('keydown', key); }
-  box.addEventListener('click', (ev) => { if (ev.target === box) close(); });
-  document.addEventListener('keydown', key);
-  draw();
-  document.body.appendChild(box);
+  if (e) lightbox(e.images.map((im) => ({ file: im.file, caption: L(im, 'caption') || '' })), `${t('st.ex')} ${pad2(n)}`, k);
 }
 
 function onMeasure(r: MeasureResult) { myMeasures.push(r.d); renderMyMeasures(); }
@@ -478,10 +460,19 @@ function renderMyMeasures() {
   if (ol) ol.innerHTML = myMeasures.map((d) => `<li>${fmtM(d)}</li>`).join('') || `<li style="list-style:none;margin-left:-20px;color:var(--fg-3)">${t('st.measureHint')}</li>`;
 }
 
+// the main viewer stops drawing while it is off screen
+let watch: IntersectionObserver | null = null;
+function watchViewer() {
+  watch?.disconnect();
+  watch = new IntersectionObserver((es) => viewer?.setActive(es[es.length - 1].isIntersecting), { rootMargin: '200px 0px' });
+  watch.observe(document.getElementById('viewer')!);
+}
+
 async function initViewer(s: Student) {
   const hasCloud = !!s.files.pointcloud && s.consent_location_publication;
   const vEl = document.getElementById('viewer')!;
   viewer = new Viewer(vEl);
+  watchViewer();
   const clouds = hasCloud ? cloudList(s) : [];
   const first = clouds[activeCloud] ?? clouds[0];
   try {
@@ -517,6 +508,8 @@ if (!st) {
   main.innerHTML = `<div class="wrap"><div class="page-title"><h1>404</h1><p>${t('st.notFound')}</p><p><a href="${url('explore/')}">← ${t('nav.atlas')}</a></p></div></div>`;
 } else {
   renderPage(st);
+  // a link to one cloud (Compare, overview) goes straight to the viewer below the project block
+  if (activeCloud) requestAnimationFrame(() => document.getElementById('zajemi')?.scrollIntoView({ block: 'start' }));
   initViewer(st);
   onLang(() => renderPage(st));
 }

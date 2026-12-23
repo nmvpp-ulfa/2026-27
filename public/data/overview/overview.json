@@ -160,19 +160,32 @@
   {
    "sid": "s04",
    "k": 0,
-   "file": "data/s04/s04_pointcloud_v3_2026-12-08.bin",
+   "file": "data/s04/s04_pointcloud_v4_2026-12-11.bin",
    "size": [
     41.8,
     31.5
    ],
-   "plan": "data/overview/s04_pointcloud_v3_2026-12-08_plan.jpg",
-   "rgb": "data/overview/s04_pointcloud_v3_2026-12-08_rgb.jpg",
-   "dev": "data/overview/s04_pointcloud_v3_2026-12-08_dev.jpg",
-   "model": "data/overview/s04_pointcloud_v3_2026-12-08_model.jpg"
+   "plan": "data/overview/s04_pointcloud_v4_2026-12-11_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_v4_2026-12-11_rgb.jpg",
+   "dev": "data/overview/s04_pointcloud_v4_2026-12-11_dev.jpg",
+   "model": "data/overview/s04_pointcloud_v4_2026-12-11_model.jpg"
   },
   {
    "sid": "s04",
    "k": 1,
+   "file": "data/s04/s04_pointcloud_velikipodhod1_v1_2026-12-08.bin",
+   "size": [
+    41.8,
+    31.5
+   ],
+   "plan": "data/overview/s04_pointcloud_velikipodhod1_v1_2026-12-08_plan.jpg",
+   "rgb": "data/overview/s04_pointcloud_velikipodhod1_v1_2026-12-08_rgb.jpg",
+   "dev": "data/overview/s04_pointcloud_velikipodhod1_v1_2026-12-08_dev.jpg",
+   "model": "data/overview/s04_pointcloud_velikipodhod1_v1_2026-12-08_model.jpg"
+  },
+  {
+   "sid": "s04",
+   "k": 2,
    "file": "data/s04/s04_pointcloud_malipodhod_v1_2026-11-29.bin",
    "size": [
     28.3,
@@ -185,7 +198,7 @@
   },
   {
    "sid": "s04",
-   "k": 2,
+   "k": 3,
    "file": "data/s04/s04_pointcloud_garaza2_v1_2026-11-17.bin",
    "size": [
     17.9,
@@ -196,7 +209,7 @@
   },
   {
    "sid": "s04",
-   "k": 3,
+   "k": 4,
    "file": "data/s04/s04_pointcloud_garaza1_v1_2026-11-17.bin",
    "size": [
     17.7,
@@ -207,7 +220,7 @@
   },
   {
    "sid": "s04",
-   "k": 4,
+   "k": 5,
    "file": "data/s04/s04_pointcloud_podhod1_v1_2026-11-17.bin",
    "size": [
     33.9,
@@ -218,7 +231,7 @@
   },
   {
    "sid": "s04",
-   "k": 5,
+   "k": 6,
    "file": "data/s04/s04_pointcloud_podhod2_v1_2026-11-17.bin",
    "size": [
     41.8,

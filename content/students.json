@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-12-09",
+  "generated": "2026-12-23",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -183,14 +183,29 @@
           "date": "1. 12. 2026",
           "text_sl": "Mestni muzej, poskus 2: posplošen model iz LiDAR-ja, tlorisa in prerezi 1:50, pot iz videa, dnevnik v2",
           "text_en": "City Museum, attempt 2: generalised model from LiDAR, plans and sections 1:50, path from video, log v2"
+        },
+        {
+          "date": "12. 12. 2026",
+          "text_sl": "Mestni muzej: model za 3D tisk 1:50 v 13 različicah, končni v14 in v15, dnevnik",
+          "text_en": "City Museum: model for the 3D print at 1:50 in 13 versions, final v14 and v15, log"
+        },
+        {
+          "date": "13. 12. 2026",
+          "text_sl": "Zaključno poročilo",
+          "text_en": "Final report"
+        },
+        {
+          "date": "15. 12. 2026",
+          "text_sl": "Mestni muzej: končni modeli za 3D tisk (celoten, odprt, odprt z debelinami sten)",
+          "text_en": "City Museum: final models for the 3D print (complete, open, open with wall thickness)"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Zajemi z LiDAR-jem in z videom, obdelava v Pythonu s pomočjo Claude. Najdlje je prišel Mestni muzej: po prvem poskusu brez LiDAR-ja še sken z LiDAR-jem, posplošen zaprt model, tlorisa in prerezi 1:50, pot telefona iz videa in kontrola mer s trakom.",
-      "text_en": "LiDAR and video captures, processed in Python with help from Claude. The furthest result is the City Museum: after a first attempt without LiDAR, a LiDAR scan, a closed generalised model, plans and sections at 1:50, the phone path from video and a tape check.",
+      "text_sl": "Zajemi z LiDAR-jem in z videom, obdelava v Pythonu s pomočjo Claude. Najdlje je prišel Mestni muzej: po prvem poskusu brez LiDAR-ja še sken z LiDAR-jem, posplošen zaprt model, tlorisa in prerezi 1:50, pot telefona iz videa in kontrola mer s trakom. Za 3D tisk je pripravljeno zaprto telo v merilu 1:50 v dveh različicah.",
+      "text_en": "LiDAR and video captures, processed in Python with help from Claude. The furthest result is the City Museum: after a first attempt without LiDAR, a LiDAR scan, a closed generalised model, plans and sections at 1:50, the phone path from video and a tape check. For the 3D print there is a closed solid at 1:50 in two versions.",
       "exercises": [
         {
           "n": 1,
@@ -495,6 +510,26 @@
               "file": "data/s01/s01_v05_16_v1_2026-11-14.jpg",
               "caption_sl": "Poskus 2: pot telefona iz videa na tlorisu in prerezu iz LiDAR-ja",
               "caption_en": "Attempt 2: phone path from the video on the LiDAR plan and section"
+            },
+            {
+              "file": "data/s01/s01_v05_17_v1_2026-11-14.jpg",
+              "caption_sl": "Model za 3D tisk, različica v14, pogled z jugovzhoda",
+              "caption_en": "Model for the 3D print, version v14, view from the south-east"
+            },
+            {
+              "file": "data/s01/s01_v05_18_v1_2026-11-14.jpg",
+              "caption_sl": "Model za 3D tisk, različica v14, pogled z jugozahoda",
+              "caption_en": "Model for the 3D print, version v14, view from the south-west"
+            },
+            {
+              "file": "data/s01/s01_v05_19_v1_2026-11-14.jpg",
+              "caption_sl": "Različica v15: preddverje odprto tudi z zahoda",
+              "caption_en": "Version v15: foyer open on the west side as well"
+            },
+            {
+              "file": "data/s01/s01_v05_20_v1_2026-11-14.jpg",
+              "caption_sl": "Izhodišče popravkov: različica v3 v Rhinu, ploskve brez debeline",
+              "caption_en": "Starting point of the corrections: version v3 in Rhino, surfaces without thickness"
             }
           ],
           "videos": [
@@ -535,7 +570,10 @@
             "Poskus 1, kaj ni delovalo: brez LiDAR-ja ima oblak le 56 do 93 tisoč točk (točka na približno 6 cm), drift med etažama do 40 cm; odstopanje oblak : model mediana 13,6 cm. Splat v Scaniversu ni deloval, posamezne stopnice in mere pod 10 cm v oblaku niso vidne.",
             "Poskus 2 (končni): sken z iPhonom z LiDAR-jem v Scaniversu 28. 11., 571.186 točk z barvami, razmik približno 3 cm, obe etaži v enem skenu; video 29. 11. Posamezne stopnice, prečni loki v hodniku in obokan prostor ob stopnicah so vidni, steklena ograja ni zajeta.",
             "Model iz LiDAR-ja (1. 12.): hodnik 5,82 × 1,71 m, 18 stopnic 16,1/27,9 cm, rama 4,75 m, obokan prostor 2,74 × 3,21 m s segmentnim obokom R 2,10 m, niša 1,42 × 1,31 m; tlorisa in prerezi B-B, A-A, C-C 1:50. Odstopanje oblak : model: mediana 5,4 cm, 48 % točk pod 5 cm.",
-            "Kontrola mer pri poskusu 2: stopnica se ujema na 1 mm, lok in niša na 7 do 9 cm, ograja se ne ujema, ker steklo ni zajeto. Pot telefona iz videa (COLMAP, 13. do 30. sekunda, 6,5 m) je poravnana na oblak LiDAR, mediana 3,9 cm; spodnji hodnik zaradi belih sten ni rekonstruiran."
+            "Kontrola mer pri poskusu 2: stopnica se ujema na 1 mm, lok in niša na 7 do 9 cm, ograja se ne ujema, ker steklo ni zajeto. Pot telefona iz videa (COLMAP, 13. do 30. sekunda, 6,5 m) je poravnana na oblak LiDAR, mediana 3,9 cm; spodnji hodnik zaradi belih sten ni rekonstruiran.",
+            "Priprava za 3D tisk (12. 12.): iz modela z dne 1. 12. je v 13 različicah nastalo zaprto telo s stenami debeline 30 cm, odprto s treh strani, v merilu 1:50 (116 × 146 × 152 mm). Po primerjavi s fotografijami so popravljene stopnice, loka in niša.",
+            "Zaključno poročilo (13. 12.) primerja oba poskusa: brez LiDAR-ja mediana 13,6 cm, z LiDAR-jem 5,4 cm; klet UL FA iz vaje 4 je imela 4,9 cm. Razmik točk je z LiDAR-jem 1 do 3 cm, brez njega približno 6 cm.",
+            "15. 12.: končni modeli v treh datotekah 3DM: celoten posplošen model, odprt model in odprt model z debelinami sten."
           ],
           "summary_en": [
             "Captured on 17 Nov 2026 together with Liza in about 20 minutes: the foyer with a glass railing, the stair, the lower corridor with an arch and the niche under the stair; iPhone 17 without LiDAR (Camera, Scaniverse, Measure), 3 videos and 2 scans.",
@@ -544,7 +582,10 @@
             "Attempt 1, what did not work: without LiDAR the cloud has only 56 to 93 thousand points (one point per about 6 cm) and up to 40 cm drift between floors; cloud to model deviation median 13.6 cm. The splat in Scaniverse did not work, single steps and dimensions under 10 cm are not visible in the cloud.",
             "Attempt 2 (final): a scan with a LiDAR iPhone in Scaniverse on 28 Nov, 571,186 points in colour, spacing about 3 cm, both floors in one scan; video on 29 Nov. Single steps, the cross arches in the corridor and the vaulted room by the stair are visible; the glass railing is not captured.",
             "Model from LiDAR (1 Dec): corridor 5.82 × 1.71 m, 18 steps 16.1/27.9 cm, flight 4.75 m, vaulted room 2.74 × 3.21 m with a segmental vault R 2.10 m, niche 1.42 × 1.31 m; plans and sections B-B, A-A, C-C at 1:50. Cloud to model deviation: median 5.4 cm, 48% of points under 5 cm.",
-            "Dimension check for attempt 2: the step matches to 1 mm, the arch and niche to 7 to 9 cm, the railing does not match because glass is not captured. The phone path from the video (COLMAP, seconds 13 to 30, 6.5 m) is aligned to the LiDAR cloud, median 3.9 cm; the lower corridor is not reconstructed because of the white walls."
+            "Dimension check for attempt 2: the step matches to 1 mm, the arch and niche to 7 to 9 cm, the railing does not match because glass is not captured. The phone path from the video (COLMAP, seconds 13 to 30, 6.5 m) is aligned to the LiDAR cloud, median 3.9 cm; the lower corridor is not reconstructed because of the white walls.",
+            "Preparation for the 3D print (12 Dec): in 13 versions the model of 1 Dec became a closed solid with 30 cm walls, open on three sides, at 1:50 (116 × 146 × 152 mm). The stair, the arches and the niche were corrected after comparison with the photographs.",
+            "The final report (13 Dec) compares both attempts: median 13.6 cm without LiDAR and 5.4 cm with LiDAR; the UL FA basement from exercise 4 had 4.9 cm. The point spacing is 1 to 3 cm with LiDAR and about 6 cm without it.",
+            "15 Dec: final models in three 3DM files: the complete generalised model, the open model and the open model with wall thickness."
           ]
         }
       ],
@@ -729,14 +770,19 @@
           "date": "30. 11. 2026",
           "text_sl": "Kripta: končni model, tloris in prerezi 1:50, tabela mer, dnevnik vaje 6",
           "text_en": "Crypt: final model, plan and sections 1:50, table of dimensions, log of exercise 6"
+        },
+        {
+          "date": "15. 12. 2026",
+          "text_sl": "Kripta: odprt model z oboki in model za 3D tisk 1:100",
+          "text_en": "Crypt: open model with vaults and a model for the 3D print at 1:100"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Sistematična primerjava aplikacij za zajem, zajemi pritličja in kleti UL FA s SiteScape in Scaniverse ter ročni model kleti v Rhinu. Lastna lokacija je kripta pod cerkvijo sv. Jakoba: zajem v temi, ročne mere in posplošen model s Claude z načrti 1:50.",
-      "text_en": "A systematic comparison of capture apps, captures of the UL FA ground floor and basement with SiteScape and Scaniverse and a hand-built basement model in Rhino. The own location is the crypt below St James Church: a capture in the dark, tape measurements and a generalised model with Claude with 1:50 drawings.",
+      "text_sl": "Sistematična primerjava aplikacij za zajem, zajemi pritličja in kleti UL FA s SiteScape in Scaniverse ter ročni model kleti v Rhinu. Lastna lokacija je kripta pod cerkvijo sv. Jakoba: zajem v temi, ročne mere in posplošen model s Claude z načrti 1:50. Za 3D tisk je pripravljen model v merilu 1:100.",
+      "text_en": "A systematic comparison of capture apps, captures of the UL FA ground floor and basement with SiteScape and Scaniverse and a hand-built basement model in Rhino. The own location is the crypt below St James Church: a capture in the dark, tape measurements and a generalised model with Claude with 1:50 drawings. A model at 1:100 is prepared for the 3D print.",
       "exercises": [
         {
           "n": 1,
@@ -1064,7 +1110,8 @@
             "Dnevnik (30. 11.): kripta ni osvetljena, zato zajem z dvema telefonoma (eden sveti). V Scaniversu je deloval le način mesh, splat ne; SiteScape je dal gostejši oblak (približno 1 GB), ki je bil za AI prevelik.",
             "Posplošen model s Claude po prilagojenem promptu (26. do 30. 11., s premori zaradi porabljenih kreditov); poskus z Geminijem je bil opuščen. Vhod je bil samo oblak Scaniverse: 836.114 točk, po čiščenju 638.095. Neravnih tal model na njeno navodilo ni izravnal, cevi pod obokom niso modelirane.",
             "Rezultat: zaprta lupina z 924 ploskvami, dvorana 43,7 m², stopnice z 11 višinami po 18,18 cm, banjasti obok s polmerom 1,33 m; tloris in prerezi 1:50 (PDF, DXF), OBJ, tabela mer. Odstopanje oblak : model: mediana 4,4 cm, 53,2 % točk znotraj 5 cm.",
-            "Njena ocena: model je preveč poenostavljen, križni oboki so izravnani v raven strop (plast stropa ima mediano 7,2 cm) in prostor izgubi značaj. Video zaradi teme ni bil uporabljen."
+            "Njena ocena: model je preveč poenostavljen, križni oboki so izravnani v raven strop (plast stropa ima mediano 7,2 cm) in prostor izgubi značaj. Video zaradi teme ni bil uporabljen.",
+            "15. 12.: model za 3D tisk v merilu 1:100 z odmikom 30 cm (v1 in v2) ter odprt model iz ploskev, v katerem so oboki modelirani."
           ],
           "summary_en": [
             "Own location: the crypt below the parish church of St James, entered through the church floor, with brick vaults and walls carrying 18th century inscriptions.",
@@ -1074,7 +1121,8 @@
             "Log (30 Nov): the crypt is unlit, so the capture used two phones (one as a light). In Scaniverse only mesh mode worked, splat did not; SiteScape gave a denser cloud (about 1 GB) that was too large for the AI.",
             "Generalised model with Claude from an adapted prompt (26 to 30 Nov, with pauses when credits ran out); an attempt with Gemini was dropped. The input was the Scaniverse cloud only: 836,114 points, 638,095 after cleaning. On her instruction the uneven floor was not levelled; the pipes under the vault are not modelled.",
             "Result: a closed shell of 924 faces, hall 43.7 m², a stair of 11 risers of 18.18 cm, a barrel vault with a 1.33 m radius; plan and sections at 1:50 (PDF, DXF), OBJ, a table of dimensions. Cloud to model deviation: median 4.4 cm, 53.2% of points within 5 cm.",
-            "Her assessment: the model is over-simplified, the groin vaults are flattened into a level ceiling (the ceiling layer has a median of 7.2 cm) and the space loses its character. The video was not used because it is too dark."
+            "Her assessment: the model is over-simplified, the groin vaults are flattened into a level ceiling (the ceiling layer has a median of 7.2 cm) and the space loses its character. The video was not used because it is too dark.",
+            "15 Dec: a model for the 3D print at 1:100 with a 30 cm offset (v1 and v2) and an open surface model in which the vaults are modelled."
           ]
         }
       ],
@@ -1224,14 +1272,19 @@
           "date": "1. 12. 2026",
           "text_sl": "Moderna galerija: prelet skozi model (video), poročilo",
           "text_en": "Museum of Modern Art: fly-through of the model (video), report"
+        },
+        {
+          "date": "11. 12. 2026",
+          "text_sl": "Moderna galerija: popravljen posplošen model in odprt model z debelinami sten za 3D tisk",
+          "text_en": "Museum of Modern Art: corrected generalised model and an open model with wall thickness for the 3D print"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Primerjava formatov (splat, mreža, oblak) v treh programih, zajem prehoda med sobama, rekonstrukcija iz videa s Claude, primerjava AI agentov pri tlorisu, prerezu in modelu kleti UL FA ter generaliziran model kleti z načrti 1:50 in kontrolo mer. Lastna lokacija je Moderna galerija: posplošen model spodnje etaže in stopniščne hale s Claude Pro, z načrti 1:50 in preletom skozi model.",
-      "text_en": "Formats compared (splat, mesh, cloud) in three programs, a capture of a passage between two rooms, a video reconstruction with Claude, AI agents compared on the plan, section and model of the UL FA basement, and a generalised basement model with 1:50 drawings and a dimension check. The own location is the Museum of Modern Art: a generalised model of the lower level and stair hall with Claude Pro, with 1:50 drawings and a fly-through of the model.",
+      "text_sl": "Primerjava formatov (splat, mreža, oblak) v treh programih, zajem prehoda med sobama, rekonstrukcija iz videa s Claude, primerjava AI agentov pri tlorisu, prerezu in modelu kleti UL FA ter generaliziran model kleti z načrti 1:50 in kontrolo mer. Lastna lokacija je Moderna galerija: posplošen model spodnje etaže in stopniščne hale s Claude Pro, z načrti 1:50 in preletom skozi model, za 3D tisk pa odprt model z debelinami sten.",
+      "text_en": "Formats compared (splat, mesh, cloud) in three programs, a capture of a passage between two rooms, a video reconstruction with Claude, AI agents compared on the plan, section and model of the UL FA basement, and a generalised basement model with 1:50 drawings and a dimension check. The own location is the Museum of Modern Art: a generalised model of the lower level and stair hall with Claude Pro, with 1:50 drawings and a fly-through of the model, and an open model with wall thickness for the 3D print.",
       "exercises": [
         {
           "n": 1,
@@ -1528,7 +1581,8 @@
             "Kontrola mer (samo navpično): stopnica 16,2 cm v skenu in 17 cm s trakom, višina vzhodnega hodnika 2,503 m in 2,50 m s trakom. Vodoravnih mer s trakom ni.",
             "Odstopanje oblak : model: v modeliranih prostorih mediana 7,0 cm (40 % točk znotraj 5 cm), na točkah ob ploskvah 5,7 cm (46 %); hodniki se ujemajo najbolje (2,7 do 4,0 cm).",
             "Kaj ni delovalo: naložena datoteka PLY je bila poškodovana, točke so vzete iz datoteke 3DM; brez COLMAP-a je rekonstrukcija iz videa registrirala največ 29 od 100 sličic in ni uporabljena; zaprta vrata so v skenu videti kot stena; ograje (95 cm s trakom) ni v nobenem skenu; izvoza 3DM ni.",
-            "Manjka: območje za parapetom dvorane, prostor pod zgornjim podestom, zgornja etaža nad +3,42 m in del desnega prostora zunaj meje skena."
+            "Manjka: območje za parapetom dvorane, prostor pod zgornjim podestom, zgornja etaža nad +3,42 m in del desnega prostora zunaj meje skena.",
+            "11. 12.: popravljen posplošen model ter odprta modela za 3D tisk, eden iz ploskev in eden z debelinami sten (3DM)."
           ],
           "summary_en": [
             "Own location: the Museum of Modern Art, lower level and stair hall. Captured with an iPhone (Scaniverse), processed with Claude Pro following the course prompt; report dated 30 Nov 2026.",
@@ -1537,7 +1591,8 @@
             "Dimension check (vertical only): riser 16.2 cm in the scan against 17 cm by tape, east corridor height 2.503 m against 2.50 m by tape. There are no horizontal tape measurements.",
             "Cloud to model deviation: median 7.0 cm inside the modelled spaces (40% of points within 5 cm), 5.7 cm on points near the faces (46%); the corridors fit best (2.7 to 4.0 cm).",
             "What did not work: the uploaded PLY file was corrupted, so the points were taken from the 3DM file; without COLMAP the video reconstruction registered at most 29 of 100 frames and was not used; closed doors look like wall in the scan; the handrail (95 cm by tape) is in neither scan; there is no 3DM export.",
-            "Missing: the zone behind the hall parapet, the space under the top landing, the upper level above +3.42 m and part of the right room beyond the scan boundary."
+            "Missing: the zone behind the hall parapet, the space under the top landing, the upper level above +3.42 m and part of the right room beyond the scan boundary.",
+            "11 Dec: a corrected generalised model and two open models for the 3D print, one of surfaces and one with wall thickness (3DM)."
           ],
           "images": [
             {
@@ -1645,7 +1700,7 @@
       ],
       "metrics": {
         "points": 552452,
-        "median_dev_cm": 2.95,
+        "median_dev_cm": 2.92,
         "within_5cm_pct": 59.3,
         "scale_err_cm": null
       },
@@ -1670,17 +1725,25 @@
         }
       ],
       "files": {
-        "pointcloud": "data/s04/s04_pointcloud_v3_2026-12-08.bin",
+        "pointcloud": "data/s04/s04_pointcloud_v4_2026-12-11.bin",
         "pointcloud_count": 220000,
         "splat": null,
         "mesh": null,
         "model_glb": null,
-        "model_json": "data/s04/s04_model_v3_2026-12-08.json",
+        "model_json": "data/s04/s04_model_v4_2026-12-11.json",
         "plan_svg": null,
         "sheets": [],
         "downloads": [],
         "pointcloud_rgb": true,
         "clouds_extra": [
+          {
+            "file": "data/s04/s04_pointcloud_velikipodhod1_v1_2026-12-08.bin",
+            "count": 220000,
+            "rgb": true,
+            "caption_sl": "Veliki podhod, zajem 1.2 s prvim posplošenim modelom (8. 12., vaja 5)",
+            "caption_en": "Large underpass, capture 1.2 with the first generalised model (8 Dec, exercise 5)",
+            "model_json": "data/s04/s04_model_velikipodhod1_v1_2026-12-08.json"
+          },
           {
             "file": "data/s04/s04_pointcloud_malipodhod_v1_2026-11-29.bin",
             "count": 220000,
@@ -1722,8 +1785,8 @@
             "model_json": null
           }
         ],
-        "pointcloud_caption_sl": "Plečnikov podhod pod Slovensko cesto (veliki podhod), zajem 1.2 s posplošenim modelom (vaja 5)",
-        "pointcloud_caption_en": "Plečnik underpass below Slovenska cesta (large underpass), capture 1.2 with the generalised model (exercise 5)"
+        "pointcloud_caption_sl": "Plečnikov podhod pod Slovensko cesto (veliki podhod), zajem 1.2 s posplošenim modelom (11. 12., vaja 5)",
+        "pointcloud_caption_en": "Plečnik underpass below Slovenska cesta (large underpass), capture 1.2 with the generalised model (11 Dec, exercise 5)"
       },
       "worklog": [
         {
@@ -1765,6 +1828,11 @@
           "date": "8. 12. 2026",
           "text_sl": "Veliki podhod: posplošen model, tloris in prerezi 1:50, odstopanja; lupini debeline 30 cm za 3D tisk obeh podhodov",
           "text_en": "Large underpass: generalised model, plan and sections 1:50, deviation; 30 cm shells for the 3D print of both underpasses"
+        },
+        {
+          "date": "11. 12. 2026",
+          "text_sl": "Veliki podhod: nova različica posplošenega modela, tloris in prerezi 1:50, lupina za 3D tisk s stropom in brez njega",
+          "text_en": "Large underpass: new version of the generalised model, plan and sections 1:50, shell for the 3D print with and without the ceiling"
         }
       ],
       "exhibition": {
@@ -2004,7 +2072,9 @@
             "Veliki podhod (8. 12.): posplošen model s Claude iz zajema 1.2. Model je v svojem koordinatnem sistemu (tla podhoda na 0, os x vzdolž podhoda), v zajem ga postavi Robertova transformacija v UTM. Plasti tla, stene, strop, stopnice in odprtine; tloris in prerezi 1:50 (PDF, DXF), profila klančin.",
             "Odstopanje oblak : model za veliki podhod: mediana 29,5 mm, 59,3 % točk znotraj 5 cm (vse točke do 1 m od modela); samo konstrukcija (do 30 cm) mediana 21,1 mm in 69,9 %. Po plasteh: tla 13,1 mm, strop 17,2 mm, stopnice 42,9 mm, stene 120,6 mm.",
             "Kontrola mer v velikem podhodu: širina stopnišča 170 cm s trakom, 171 cm v oblaku in modelu; stopnica 14,0 cm s trakom, 14,2 cm v oblaku, 14,1 cm v modelu; svetla višina 220 cm s trakom in 225 cm v oblaku in modelu, po njegovi odločitvi je uporabljena vrednost iz skena.",
-            "Za 3D tisk (8. 12.): lupina debeline 30 cm za oba podhoda, eno zaprto telo. Veliki podhod v merilih 1:50 in 1:100, mali v merilih 1:50, 1:75 in 1:100."
+            "Za 3D tisk (8. 12.): lupina debeline 30 cm za oba podhoda, eno zaprto telo. Veliki podhod v merilih 1:50 in 1:100, mali v merilih 1:50, 1:75 in 1:100.",
+            "Veliki podhod, nova različica (11. 12.): model zajema samo skenirano geometrijo, 40,0 m dolg odsek, odprt na obeh koncih; zaprta vodotesna prostornina. Odstopanje oblak : model: mediana 29,2 mm, 59,3 % točk znotraj 5 cm, samo konstrukcija 21,1 mm in 69,8 %. Kontrolne mere s trakom so enake kot 8. 12.",
+            "Za 3D tisk (11. 12.): lupina debeline 30 cm s stropom in brez njega v merilih 1:50 in 1:100, pri 1:100 400 × 246 × 48 mm."
           ],
           "summary_en": [
             "Two adjacent spaces below Slovenska cesta on the north side of Kongresni trg. Large underpass: north to south, about 5 m wide and 30 to 40 m long, entrances with stairs and a ramp, wavy glass display cases on both sides instead of walls. Small underpass: about 4 × 5 m, stairs from the square, parking machines and a glass door to the underground garage.",
@@ -2018,7 +2088,9 @@
             "Large underpass (8 Dec): generalised model with Claude from capture 1.2. The model is in its own frame (underpass floor at 0, x along the passage); Robert's transform to UTM places it in the capture. Layers floors, walls, ceiling, stairs and openings; plan and sections at 1:50 (PDF, DXF), two ramp profiles.",
             "Cloud to model deviation for the large underpass: median 29.5 mm, 59.3% of the points within 5 cm (all points up to 1 m from the model); structure only (up to 30 cm) median 21.1 mm and 69.9%. By layer: floors 13.1 mm, ceiling 17.2 mm, stairs 42.9 mm, walls 120.6 mm.",
             "Measurement check in the large underpass: stair width 170 cm with tape, 171 cm in the cloud and the model; riser 14.0 cm with tape, 14.2 cm in the cloud, 14.1 cm in the model; clear height 220 cm with tape and 225 cm in the cloud and the model, the scan value is used by his decision.",
-            "For the 3D print (8 Dec): a 30 cm shell for both underpasses, one closed solid. The large underpass at 1:50 and 1:100, the small one at 1:50, 1:75 and 1:100."
+            "For the 3D print (8 Dec): a 30 cm shell for both underpasses, one closed solid. The large underpass at 1:50 and 1:100, the small one at 1:50, 1:75 and 1:100.",
+            "Large underpass, new version (11 Dec): the model covers the scanned geometry only, a 40.0 m long section open at both ends; one closed watertight volume. Cloud to model deviation: median 29.2 mm, 59.3% of points within 5 cm, structure only 21.1 mm and 69.8%. The tape measurements are the same as on 8 Dec.",
+            "For the 3D print (11 Dec): a 30 cm shell with and without the ceiling at 1:50 and 1:100, 400 × 246 × 48 mm at 1:100."
           ],
           "images": [
             {
@@ -2095,6 +2167,31 @@
               "file": "data/s04/s04_v05_19_v1_2026-11-14.jpg",
               "caption_sl": "Veliki podhod: lupina debeline 30 cm za 3D tisk",
               "caption_en": "Large underpass: 30 cm shell for the 3D print"
+            },
+            {
+              "file": "data/s04/s04_v05_20_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod, različica 11. 12.: posplošen model, strop skrit, rdeče zaprte odprtine",
+              "caption_en": "Large underpass, version of 11 Dec: generalised model, ceiling hidden, closed openings in red"
+            },
+            {
+              "file": "data/s04/s04_v05_21_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod, različica 11. 12.: tloris 1:50",
+              "caption_en": "Large underpass, version of 11 Dec: plan 1:50"
+            },
+            {
+              "file": "data/s04/s04_v05_22_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod, različica 11. 12.: prerezi 1:50",
+              "caption_en": "Large underpass, version of 11 Dec: sections 1:50"
+            },
+            {
+              "file": "data/s04/s04_v05_23_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod, različica 11. 12.: odstopanje oblaka od modela, mediana 29,2 mm",
+              "caption_en": "Large underpass, version of 11 Dec: cloud to model deviation, median 29.2 mm"
+            },
+            {
+              "file": "data/s04/s04_v05_24_v1_2026-11-14.jpg",
+              "caption_sl": "Veliki podhod, različica 11. 12.: pregled oddanih modelov s stropom in brez njega",
+              "caption_en": "Large underpass, version of 11 Dec: overview of the submitted models with and without the ceiling"
             }
           ],
           "videos": [
@@ -2666,6 +2763,11 @@
           "date": "9. 12. 2026",
           "text_sl": "Vaja 5: popravek 02, zaprta ovojnica zajema 1 in pregledna lupina za 3D tisk 1:100",
           "text_en": "Exercise 5: revision 02, closed envelope of capture 1 and a review shell for the 3D print at 1:100"
+        },
+        {
+          "date": "14. 12. 2026",
+          "text_sl": "Vaja 5: prerez stavbe s stopnicami za 3D tisk 1:100",
+          "text_en": "Exercise 5: cutaway of the building with the stair for the 3D print at 1:100"
         }
       ],
       "exhibition": {
@@ -2873,7 +2975,8 @@
             "Zaplate čez večje manjkajoče dele zajema so izpeljane iz robov zajema in niso izmerjena arhitektura. Po dnevniku je model pregledna rekonstrukcija, ne preverjen arhitekturni model.",
             "Oddano: zaprta ovojnica, pogledna površina, odprta s strani (rez pri Y = −6,03 m), lupina nazivne debeline 0,30 m iz 60 mm mreže vokslov (vse 3DM), datoteka STL v merilu 1:100, zapis preverbe geometrije in predogled.",
             "Referenčni meri: širina vhodnih vrat 2,20 m in širina stopnic 2,00 m. Krajišča v zajemu še niso določena, zato merilo še ni preverjeno in model ni bil premerjen.",
-            "Kaj ni delovalo: lupina z natančnim odmikom notranje površine (Boolean) ni dala čiste geometrije in ni oddana. Pri oddani lupini preverba presečišč označi 109 ploskev, zato ni potrjena za tisk; preverba v Rhinu, Blenderju in programu za rezanje še ni opravljena. Načrti še niso oddani."
+            "Kaj ni delovalo: lupina z natančnim odmikom notranje površine (Boolean) ni dala čiste geometrije in ni oddana. Pri oddani lupini preverba presečišč označi 109 ploskev, zato ni potrjena za tisk; preverba v Rhinu, Blenderju in programu za rezanje še ni opravljena. Načrti še niso oddani.",
+            "14. 12.: poenostavljen prerez stavbe s stopnicami za 3D tisk v merilu 1:100 (3DM)."
           ],
           "summary_en": [
             "Two captures of the library with Scaniverse on the morning of 30 Nov 2026: the ground floor by the entrance, the stair and the lower level with the media library.",
@@ -2883,7 +2986,8 @@
             "The patches over the larger missing parts of the capture are inferred from the scan boundaries and are not measured architecture. According to the log the model is a review reconstruction, not a verified architectural model.",
             "Handed in: the closed envelope, a side-open viewing surface (cut at Y = −6.03 m), a shell of nominal 0.30 m thickness from a 60 mm voxel grid (all 3DM), an STL file at 1:100, the geometry check record and a preview.",
             "Reference dimensions: entrance door width 2.20 m and stair width 2.00 m. Their end points have not been located in the capture yet, so the scale is not verified and the model was not rescaled.",
-            "What did not work: a shell with an exact offset of the inner surface (Boolean) did not give clean geometry and was not handed in. In the delivered shell the intersection check flags 109 faces, so it is not approved for printing; checks in Rhino, Blender and a slicer have not been run yet. Drawings have not been handed in yet."
+            "What did not work: a shell with an exact offset of the inner surface (Boolean) did not give clean geometry and was not handed in. In the delivered shell the intersection check flags 109 faces, so it is not approved for printing; checks in Rhino, Blender and a slicer have not been run yet. Drawings have not been handed in yet.",
+            "14 Dec: a simplified cutaway of the building with the stair for the 3D print at 1:100 (3DM)."
           ],
           "images": [
             {

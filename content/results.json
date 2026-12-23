@@ -207,12 +207,47 @@
       }
     },
     "print3d": {
-      "status": "none",
+      "status": "draft",
+      "date": "2026-12-15",
       "text_sl": [
-        "Model lastne lokacije za 3D tisk še ni oddan. Model kleti UL FA iz vaje 4 (preizkus metode) je oddan tudi kot STL."
+        "Končni modeli (15. 12.), tri datoteke 3DM v metrih, po plasteh: celoten posplošen model, odprt posplošen model in odprt model z debelinami sten 30 cm. Dnevnika za ta korak ni.",
+        "Model za 3D tisk lastne lokacije (12. 12.): zaprto telo s stenami debeline 30 cm navzven, to je 6 mm pri merilu 1:50; natis meri 116 × 146 × 152 mm. Datoteki STL v milimetrih in 3DM, tudi po plasteh.",
+        "Različica v14 je odprta s treh strani (zahod, jug, vzhod), v15 ima preddverje odprto še z zahoda, tla preddverja ostanejo.",
+        "Trinajst različic (v3 do v15) v enem dnevu: popravke je s skriptami v Pythonu izvajal Claude po njenih pripombah, vsako različico je pregledala v Rhinu ali v pregledovalniku STL.",
+        "Odstopanji od zajema, ki ju navaja dnevnik: vrata ob niši so premaknjena za 0,75 m, niša je krajša za 0,30 m. Steklo in držalo sta odstranjena, ker bi bila za tisk pretanka.",
+        "Njena preverba: vodotesno, eno telo, pravilne normale. Predlaga polnilo 10 do 15 %; podpore so potrebne pod lokoma, nišo in previsom preddverja, pri v15 pod celotnim stropom preddverja.",
+        "Model kleti UL FA iz vaje 4 (preizkus metode) je oddan tudi kot STL."
       ],
       "text_en": [
-        "No 3D print model of the own location has been handed in yet. The UL FA basement model from exercise 4 (method test) was also handed in as STL."
+        "Final models (15 Dec), three 3DM files in metres, by layer: the complete generalised model, the open generalised model and the open model with 30 cm walls. There is no log for this step.",
+        "Model of the own location for the 3D print (12 Dec): a closed solid with walls 30 cm thick outwards, which is 6 mm at 1:50; the print measures 116 × 146 × 152 mm. STL files in millimetres and 3DM files, also by layer.",
+        "Version v14 is open on three sides (west, south, east); in v15 the foyer is open on the west side as well and the foyer floor stays.",
+        "Thirteen versions (v3 to v15) in one day: Claude made the corrections with Python scripts from her comments, and she checked every version in Rhino or an STL viewer.",
+        "Two departures from the capture recorded in the log: the door by the niche is moved by 0.75 m and the niche is 0.30 m shorter. The glass and the handrail are removed because they would be too thin to print.",
+        "Her check: watertight, one body, correct normals. She suggests 10 to 15% infill; supports are needed under the arches, the niche and the foyer overhang, and in v15 under the whole foyer ceiling.",
+        "The UL FA basement model from exercise 4 (method test) was also handed in as STL."
+      ],
+      "images": [
+        {
+          "file": "data/s01/s01_print3d_v1_2026-12-15.jpg",
+          "caption_sl": "Končni odprt model z debelinami sten, pogled, izrisan iz datoteke",
+          "caption_en": "Final open model with wall thickness, view rendered from the file"
+        },
+        {
+          "file": "data/s01/s01_v05_17_v1_2026-11-14.jpg",
+          "caption_sl": "Različica v14, pogled z jugovzhoda (njen izris)",
+          "caption_en": "Version v14, view from the south-east (her rendering)"
+        },
+        {
+          "file": "data/s01/s01_v05_18_v1_2026-11-14.jpg",
+          "caption_sl": "Različica v14, pogled z jugozahoda (njen izris)",
+          "caption_en": "Version v14, view from the south-west (her rendering)"
+        },
+        {
+          "file": "data/s01/s01_v05_19_v1_2026-11-14.jpg",
+          "caption_sl": "Različica v15, preddverje odprto tudi z zahoda (njen izris)",
+          "caption_en": "Version v15, foyer open on the west side as well (her rendering)"
+        }
       ]
     }
   },
@@ -327,12 +362,29 @@
       }
     },
     "print3d": {
-      "status": "none",
+      "status": "draft",
+      "date": "2026-12-15",
       "text_sl": [
-        "Model za 3D tisk še ni oddan. Izhodišče je posplošen model kripte: zaprta lupina z 924 ploskvami (OBJ)."
+        "Model kripte za 3D tisk (15. 12.): ploskve posplošenega modela z odmikom 30 cm, to je 3 mm pri merilu 1:100, odprto ob eni dolgi strani. Oddani sta različici v1 in v2 (3DM) ter STL različice v2 v milimetrih.",
+        "STL meri 151,5 × 80,3 × 31,5 mm in ima 20.654 trikotnikov.",
+        "Oddan je tudi odprt model iz ploskev brez debeline (3DM), v katerem so oboki modelirani, s kotami in oblakom točk. Dnevnika za ta korak ni."
       ],
       "text_en": [
-        "No 3D print model has been handed in yet. The starting point is the generalised crypt model: a closed shell with 924 faces (OBJ)."
+        "Crypt model for the 3D print (15 Dec): the surfaces of the generalised model with a 30 cm offset, which is 3 mm at 1:100, open along one long side. Versions v1 and v2 (3DM) and an STL of v2 in millimetres were handed in.",
+        "The STL measures 151.5 × 80.3 × 31.5 mm and has 20,654 triangles.",
+        "An open surface model without thickness (3DM) was also handed in, with the vaults modelled, level marks and the point cloud. There is no log for this step."
+      ],
+      "images": [
+        {
+          "file": "data/s02/s02_print3d_v1_2026-12-15.jpg",
+          "caption_sl": "Model za tisk v2 v štirih pogledih (njen predogled)",
+          "caption_en": "Print model v2 in four views (her preview)"
+        },
+        {
+          "file": "data/s02/s02_print3d_v2_2026-12-15.jpg",
+          "caption_sl": "Odprt model iz ploskev z oboki, pogled, izrisan iz datoteke",
+          "caption_en": "Open surface model with vaults, view rendered from the file"
+        }
       ]
     }
   },
@@ -357,12 +409,14 @@
         "model_sl": [
           "5 zaprtih prostorov in zaprta lupina stopniščne hale (144 ploskev, plasti 01 do 05), OBJ in 3D DXF; le notranje ploskve, brez debeline sten.",
           "Stopnice: 20 višin po 16 cm, prva rama 12 višin z nastopno širino 28 cm, druga 8 višin s 25 cm. Tloris in prereza A-A, B-B 1:50.",
-          "Odstopanje na točkah ob ploskvah 5,7 cm (46 % znotraj 5 cm); hodniki se ujemajo najbolje (2,7 do 4,0 cm)."
+          "Odstopanje na točkah ob ploskvah 5,7 cm (46 % znotraj 5 cm); hodniki se ujemajo najbolje (2,7 do 4,0 cm).",
+          "11. 12. je oddan še popravljen model; prikazan je na vrhu strani. Navedena odstopanja veljajo za model z dne 30. 11., ki je tu položen čez oblak."
         ],
         "model_en": [
           "5 closed rooms and a closed shell of the stair hall (144 faces, layers 01 to 05), OBJ and 3D DXF; interior surfaces only, no wall thickness.",
           "Stair: 20 risers of 16 cm, first flight 12 risers with a 28 cm tread, second flight 8 risers with 25 cm. Plan and sections A-A, B-B at 1:50.",
-          "Deviation at points next to the surfaces 5.7 cm (46% within 5 cm); the corridors match best (2.7 to 4.0 cm)."
+          "Deviation at points next to the surfaces 5.7 cm (46% within 5 cm); the corridors match best (2.7 to 4.0 cm).",
+          "A corrected model was handed in on 11 Dec; it is shown at the top of the page. The deviations given here belong to the model of 30 Nov, which is laid over the cloud here."
         ],
         "issues_sl": [
           "Brez COLMAP-a je rekonstrukcija iz videa registrirala največ 29 od 100 sličic in ni uporabljena; zaprta vrata so v skenu videti kot stena; ograje ni v nobenem skenu; izvoza 3DM ni.",
@@ -440,18 +494,53 @@
       }
     },
     "print3d": {
-      "status": "none",
+      "status": "draft",
+      "date": "2026-12-11",
       "text_sl": [
-        "Model za 3D tisk še ni oddan. Posplošen model Moderne galerije ima po zapisu odločitev le notranje ploskve, brez debeline sten."
+        "Modeli za 3D tisk Moderne galerije (11. 12.), datoteke 3DM: popravljen posplošen model, odprt model iz ploskev in odprt model z debelinami sten, v katerem so stene, plošče in stopnice polna telesa.",
+        "Odprt model z debelinami sten meri v naravi 14,7 × 10,5 × 6,9 m. Merilo za tisk ni navedeno, dnevnika za ta korak še ni."
       ],
       "text_en": [
-        "No 3D print model has been handed in yet. According to the decision notes, the generalised model of the Museum of Modern Art has interior surfaces only, without wall thickness."
+        "Models of the Museum of Modern Art for the 3D print (11 Dec), 3DM files: a corrected generalised model, an open surface model, and an open model with wall thickness in which walls, slabs and stairs are solids.",
+        "The open model with wall thickness measures 14.7 × 10.5 × 6.9 m at real size. No print scale is given and there is no log for this step yet."
       ]
     }
   },
   "s04": {
     "clouds": {
-      "data/s04/s04_pointcloud_v3_2026-12-08.bin": {
+      "data/s04/s04_pointcloud_v4_2026-12-11.bin": {
+        "date": "2026-11-17",
+        "processed": "2026-12-11",
+        "device_sl": "iPhone 18 Pro z LiDAR-jem (posnel nosilec predmeta)",
+        "device_en": "iPhone 18 Pro with LiDAR (captured by the course holder)",
+        "app": "Scaniverse, Claude",
+        "points": 552452,
+        "desc_sl": [
+          "Veliki podhod pod Slovensko cesto: smer sever–jug, širok približno 5 m in dolg 30 do 40 m, vhoda s stopnicami in rampo, ob obeh straneh valovite steklene vitrine namesto sten.",
+          "Posplošen model iz zajema 1.2, nova različica z dne 11. 12.: samo zajeta geometrija, prehod je na obeh koncih odprt na meji skena. Model je v svojem koordinatnem sistemu (tla podhoda na 0, os x vzdolž podhoda); v zajem ga postavi Robertova transformacija v UTM, kot jo zapiše Scaniverse."
+        ],
+        "desc_en": [
+          "Large underpass below Slovenska cesta: north–south, about 5 m wide and 30 to 40 m long, entrances with stairs and a ramp, wavy glass display cases instead of walls on both sides.",
+          "Generalised model from capture 1.2, new version of 11 Dec: captured geometry only, the passage is open at both ends at the scan limit. The model is in its own frame (underpass floor at 0, x along the passage); Robert's transform to UTM, as Scaniverse stores it, places it in the capture."
+        ],
+        "model_sl": [
+          "Plasti tla, stene, strop, stopnice in odprtine, 40,0 m dolg odsek; tloris in prerezi 1:50 (PDF, DXF).",
+          "Stopnišča: 21 stopnic 14,1/31,9 cm in 23 stopnic 14,3/29,3 cm do ulice, pri drugem prečnem stopnišču na vsaki strani 10 zajetih stopnic 14,0/31,5 cm. Svetla višina prehoda 2,13 do 2,37 m.",
+          "Odstopanje po plasteh: tla 12,9 mm, strop 16,7 mm, stopnice 41,6 mm, stene 126,9 mm. Samo konstrukcija (do 30 cm od modela): mediana 21,1 mm, 69,8 % točk znotraj 5 cm."
+        ],
+        "model_en": [
+          "Layers floors, walls, ceiling, stairs and openings, a 40.0 m long section; plan and sections at 1:50 (PDF, DXF).",
+          "Stairs: 21 steps of 14.1/31.9 cm and 23 steps of 14.3/29.3 cm up to the street; at the second cross stair 10 captured steps of 14.0/31.5 cm on each side. Clear height of the passage 2.13 to 2.37 m.",
+          "Deviation by layer: floors 12.9 mm, ceiling 16.7 mm, stairs 41.6 mm, walls 126.9 mm. Structure only (up to 30 cm from the model): median 21.1 mm, 69.8% of the points within 5 cm."
+        ],
+        "issues_sl": [
+          "Svetla višina se s trakom razlikuje za 5 cm (220 : 225 cm). Po njegovem zapisu je bil trak verjetno odčitan do nižjega elementa, uporabljena je vrednost iz skena."
+        ],
+        "issues_en": [
+          "The clear height differs from the tape by 5 cm (220 : 225 cm). According to his note the tape was probably read to a lower element; the scan value is used."
+        ]
+      },
+      "data/s04/s04_pointcloud_velikipodhod1_v1_2026-12-08.bin": {
         "date": "2026-11-17",
         "processed": "2026-12-08",
         "device_sl": "iPhone 18 Pro z LiDAR-jem (posnel nosilec predmeta)",
@@ -479,7 +568,13 @@
         ],
         "issues_en": [
           "The clear height differs from the tape by 5 cm (220 : 225 cm). According to his note the tape was probably read to a lower element; the scan value is used."
-        ]
+        ],
+        "metrics": {
+          "median_dev_cm": 2.95,
+          "within_5cm_pct": 59.3,
+          "note_sl": "dnevnik 8. 12.",
+          "note_en": "log of 8 Dec"
+        }
       },
       "data/s04/s04_pointcloud_malipodhod_v1_2026-11-29.bin": {
         "date": "2026-11-17",
@@ -626,20 +721,22 @@
     },
     "print3d": {
       "status": "draft",
-      "date": "2026-12-08",
+      "date": "2026-12-11",
       "text_sl": [
         "Osnutka za 3D tisk malega podhoda (29. 11.): zaprto telo iz posplošenega modela, 314 ploskev, v merilih 1:25 in 1:50, datoteki STL in 3MF.",
         "Velikost iz datotek: pri 1:50 514 × 355 × 75 mm, pri 1:25 1028 × 710 × 151 mm.",
         "5. 12. sta dodani manjši merili istega telesa (314 ploskev): 1:75 meri 343 × 237 × 50 mm, 1:100 pa 257 × 178 × 38 mm (STL, 3MF). Za vsako merilo je priložen še model po slojih v milimetrih (3DM, OBJ; tla, stene, strop, stopnice, odprtine).",
         "8. 12.: lupina debeline 30 cm za oba podhoda, vsakič eno zaprto telo, odprto na vrhu stopnišč, klančin in dvorišč. Mali podhod v merilih 1:50, 1:75 in 1:100 (pri 1:50 514 × 367 × 87 mm, 616 ploskev), veliki v merilih 1:50 in 1:100 (1263 × 581 × 96 mm in 632 × 290 × 48 mm). Datoteke STL, 3MF, 3DM in OBJ.",
-        "Preverba geometrije velikega podhoda (njegov zapis): eno telo, vodotesno, brez nemnogoterih robov in samopresečišč, stene, strop in tla debeline 30 cm, nobena reža ožja od 30 cm; prostornina 1277,3 m³ v pravi velikosti."
+        "Preverba geometrije velikega podhoda (njegov zapis): eno telo, vodotesno, brez nemnogoterih robov in samopresečišč, stene, strop in tla debeline 30 cm, nobena reža ožja od 30 cm; prostornina 1277,3 m³ v pravi velikosti.",
+        "11. 12.: nova lupina debeline 30 cm za veliki podhod, s stropom in brez njega, v merilih 1:50 in 1:100 (3DM, OBJ, v milimetrih). Pri 1:100 meri 400 × 246 × 48 mm. Priložena sta še modela samo iz ploskev v merilu 1:100."
       ],
       "text_en": [
         "Two 3D print drafts of the small underpass (29 Nov): a closed solid from the generalised model, 314 faces, at 1:25 and 1:50, STL and 3MF files.",
         "Size from the files: 514 × 355 × 75 mm at 1:50, 1028 × 710 × 151 mm at 1:25.",
         "On 5 Dec two smaller scales of the same solid (314 faces) were added: 1:75 measures 343 × 237 × 50 mm and 1:100 measures 257 × 178 × 38 mm (STL, 3MF). Each scale also comes with a layered model in millimetres (3DM, OBJ; floors, walls, ceiling, stairs, openings).",
         "8 Dec: a 30 cm shell for both underpasses, each one closed solid, open at the top of the stairwells, ramps and courts. The small underpass at 1:50, 1:75 and 1:100 (514 × 367 × 87 mm at 1:50, 616 faces), the large one at 1:50 and 1:100 (1263 × 581 × 96 mm and 632 × 290 × 48 mm). STL, 3MF, 3DM and OBJ files.",
-        "Geometry check of the large underpass (his notes): one body, watertight, no non-manifold edges or self-intersections, walls, roof and floor 30 cm thick, no slot narrower than 30 cm; volume 1277.3 m³ at real size."
+        "Geometry check of the large underpass (his notes): one body, watertight, no non-manifold edges or self-intersections, walls, roof and floor 30 cm thick, no slot narrower than 30 cm; volume 1277.3 m³ at real size.",
+        "11 Dec: a new 30 cm shell of the large underpass, with and without the ceiling, at 1:50 and 1:100 (3DM, OBJ, in millimetres). At 1:100 it measures 400 × 246 × 48 mm. Two surface-only models at 1:100 are included as well."
       ],
       "images": [
         {
@@ -925,22 +1022,29 @@
     },
     "print3d": {
       "status": "draft",
-      "date": "2026-12-09",
+      "date": "2026-12-14",
       "text_sl": [
         "Pregledna lupina za 3D tisk (9. 12.): zajem 1 knjižnice, odprt s strani, nazivna debelina 0,30 m (pri 1:100 približno 3 mm), zgrajena iz 60 mm mreže vokslov; datoteki 3DM in STL.",
         "STL je že v merilu 1:100 v milimetrih: 227,4 × 162,0 × 75,6 mm, 1.439.040 trikotnikov.",
-        "Preverba geometrije (zapis v dnevniku): vodotesna, brez robnih in nemnogoterih robov; preverba presečišč označi 109 ploskev, zato datoteka ni potrjena za tisk. Debelina se zaradi vokslov krajevno spreminja, stopnice so stopničene po mreži; preverba v programu za rezanje še ni opravljena."
+        "Preverba geometrije (zapis v dnevniku): vodotesna, brez robnih in nemnogoterih robov; preverba presečišč označi 109 ploskev, zato datoteka ni potrjena za tisk. Debelina se zaradi vokslov krajevno spreminja, stopnice so stopničene po mreži; preverba v programu za rezanje še ni opravljena.",
+        "Prerez stavbe s stopnicami (14. 12.), datoteka 3DM v merilu 1:100: poenostavljen model z ravnimi ploskvami, 223 × 163 × 70 mm, 268 trikotnikov. Dnevnika za ta model ni."
       ],
       "text_en": [
         "Review shell for the 3D print (9 Dec): capture 1 of the library, open on one side, nominal thickness 0.30 m (about 3 mm at 1:100), built from a 60 mm voxel grid; 3DM and STL files.",
         "The STL is already at 1:100 in millimetres: 227.4 × 162.0 × 75.6 mm, 1,439,040 triangles.",
-        "Geometry check (recorded in the log): watertight, no boundary or non-manifold edges; the intersection check flags 109 faces, so the file is not approved for printing. The thickness varies locally because of the voxels and the stair is quantised by the grid; a slicer check has not been run yet."
+        "Geometry check (recorded in the log): watertight, no boundary or non-manifold edges; the intersection check flags 109 faces, so the file is not approved for printing. The thickness varies locally because of the voxels and the stair is quantised by the grid; a slicer check has not been run yet.",
+        "Cutaway of the building with the stair (14 Dec), a 3DM file at 1:100: a simplified model with flat faces, 223 × 163 × 70 mm, 268 triangles. There is no log for this model."
       ],
       "images": [
         {
           "file": "data/s06/s06_print3d_v1_2026-12-09.jpg",
           "caption_sl": "Pregledna lupina 1:100 (STL), pogled, izrisan iz datoteke",
           "caption_en": "Review shell at 1:100 (STL), view rendered from the file"
+        },
+        {
+          "file": "data/s06/s06_print3d_v2_2026-12-14.jpg",
+          "caption_sl": "Prerez s stopnicami 1:100, pogled, izrisan iz datoteke",
+          "caption_en": "Cutaway with the stair at 1:100, view rendered from the file"
         }
       ]
     }

@@ -1,0 +1,423 @@
+{
+  "s01": {
+    "title_sl": "Mestni muzej Ljubljana, preddverje in stopnišče",
+    "title_en": "City Museum of Ljubljana, foyer and stair",
+    "model": {
+      "file": "data/s01/s01_model_koncni_v1_2026-12-15.json",
+      "text_sl": "Končni celotni model z dne 15. 12. Odstopanje zanj ni navedeno; mediana 5,4 cm velja za prejšnji model z dne 1. 12., iz katerega so izrisani tudi načrti spodaj.",
+      "text_en": "Final complete model of 15 Dec. No deviation is given for it; the 5.4 cm median belongs to the earlier model of 1 Dec, which the drawings below were also made from."
+    },
+    "print": [
+      {
+        "key": "koncni",
+        "label_sl": "Končni model",
+        "label_en": "Final model",
+        "file": "data/s01/s01_tisk_koncni_v1_2026-12-23.glb",
+        "scale": 50,
+        "size": [
+          109.3,
+          152.2,
+          152.3
+        ],
+        "volume_cm3": 456.9,
+        "support_cm3": 64.1,
+        "columns": 1191,
+        "spacing": 5,
+        "text_sl": "Odprt model z debelinami sten je iz oddaje z dne 15. 12. Datoteka je v metrih in brez merila; tu je prikazana v merilu 1:50 kot prejšnji različici. Stene so debele 30 cm, v merilu 6 mm.",
+        "text_en": "The open model with wall thickness is from the submission of 15 Dec. The file is in metres with no scale; it is shown here at 1:50 like the two earlier versions. The walls are 30 cm thick, 6 mm at this scale."
+      },
+      {
+        "key": "odprt",
+        "label_sl": "Različica v15",
+        "label_en": "Version v15",
+        "file": "data/s01/s01_tisk_odprt_v1_2026-12-13.glb",
+        "scale": 50,
+        "size": [
+          116.3,
+          146.2,
+          152.3
+        ],
+        "volume_cm3": 656.5,
+        "support_cm3": 62.2,
+        "columns": 770,
+        "spacing": 5,
+        "text_sl": "Model in merilo sta iz oddaje z dne 12. 12. Preddverje je odprto tudi z zahoda. Stene so debele 30 cm, v merilu 6 mm.",
+        "text_en": "Model and scale are from the submission of 12 Dec. The foyer is open on the west side as well. The walls are 30 cm thick, 6 mm at this scale."
+      },
+      {
+        "key": "zaprt",
+        "label_sl": "Različica v14",
+        "label_en": "Version v14",
+        "file": "data/s01/s01_tisk_zaprt_v1_2026-12-13.glb",
+        "scale": 50,
+        "size": [
+          116.3,
+          146.2,
+          152.3
+        ],
+        "volume_cm3": 1035.6,
+        "support_cm3": 62.2,
+        "columns": 770,
+        "spacing": 5,
+        "text_sl": "Model in merilo sta iz oddaje z dne 12. 12. Odprt je s treh strani: zahod, jug in vzhod. Stene so debele 30 cm, v merilu 6 mm.",
+        "text_en": "Model and scale are from the submission of 12 Dec. It is open on three sides: west, south and east. The walls are 30 cm thick, 6 mm at this scale."
+      }
+    ],
+    "drawings": {
+      "sl": {
+        "images": [
+          {
+            "file": "data/s01/s01_nacrt_tloris_sl_v1_2026-12-13.png",
+            "caption": "Tloris"
+          },
+          {
+            "file": "data/s01/s01_nacrt_prerezi_sl_v1_2026-12-13.png",
+            "caption": "Prerezi"
+          }
+        ],
+        "pdf": "data/s01/s01_nacrt_sl_v1_2026-12-13.pdf"
+      },
+      "en": {
+        "images": [
+          {
+            "file": "data/s01/s01_nacrt_tloris_en_v1_2026-12-13.png",
+            "caption": "Plan"
+          },
+          {
+            "file": "data/s01/s01_nacrt_prerezi_en_v1_2026-12-13.png",
+            "caption": "Sections"
+          }
+        ],
+        "pdf": "data/s01/s01_nacrt_en_v1_2026-12-13.pdf"
+      },
+      "own": false
+    }
+  },
+  "s02": {
+    "title_sl": "Kripta cerkve sv. Jakoba v Ljubljani",
+    "title_en": "Crypt of St James Church in Ljubljana",
+    "model": {
+      "file": "data/s02/s02_model_v4_2026-11-29.json",
+      "text_sl": "Model z dne 30. 11.: zaprta lupina z 924 ploskvami. Mediana odstopanja oblaka od modela je 4,4 cm, 53,2 % točk je znotraj 5 cm.",
+      "text_en": "Model of 30 Nov: a closed shell with 924 faces. The median deviation of the cloud from the model is 4.4 cm, with 53.2% of points within 5 cm."
+    },
+    "print": [
+      {
+        "key": "odmik",
+        "label_sl": "Odmik 30 cm, v2",
+        "label_en": "30 cm offset, v2",
+        "file": "data/s02/s02_tisk_odmik_v1_2026-12-23.glb",
+        "scale": 100,
+        "size": [
+          151.5,
+          80.3,
+          31.5
+        ],
+        "volume_cm3": 44.3,
+        "support_cm3": 6.9,
+        "columns": 239,
+        "spacing": 5,
+        "text_sl": "Model in merilo sta iz oddaje z dne 15. 12.: ploskve kripte z odmikom 30 cm, v merilu 3 mm, odprto ob eni dolgi strani.",
+        "text_en": "Model and scale are from the submission of 15 Dec: the crypt surfaces with a 30 cm offset, 3 mm at this scale, open along one long side."
+      }
+    ],
+    "drawings": {
+      "sl": {
+        "images": [
+          {
+            "file": "data/s02/s02_nacrt_tloris_v1_2026-12-13.png",
+            "caption": "Tloris"
+          },
+          {
+            "file": "data/s02/s02_nacrt_prerezi_v1_2026-12-13.png",
+            "caption": "Prerezi"
+          }
+        ],
+        "pdf": "data/s02/s02_nacrt_v1_2026-12-13.pdf"
+      },
+      "en": {
+        "images": [
+          {
+            "file": "data/s02/s02_nacrt_tloris_v1_2026-12-13.png",
+            "caption": "Plan"
+          },
+          {
+            "file": "data/s02/s02_nacrt_prerezi_v1_2026-12-13.png",
+            "caption": "Sections"
+          }
+        ],
+        "pdf": "data/s02/s02_nacrt_v1_2026-12-13.pdf"
+      },
+      "own": true
+    }
+  },
+  "s03": {
+    "title_sl": "Moderna galerija, spodnja etaža in stopniščna hala",
+    "title_en": "Museum of Modern Art, lower level and stair hall",
+    "model": {
+      "file": "data/s03/s03_model_popravljen_v1_2026-12-11.json",
+      "text_sl": "Popravljen model z dne 11. 12. Odstopanje zanj ni navedeno; mediana 7,0 cm velja za prejšnji model z dne 30. 11.",
+      "text_en": "Corrected model of 11 Dec. No deviation is given for it; the 7.0 cm median belongs to the earlier model of 30 Nov."
+    },
+    "print": [
+      {
+        "key": "odprt",
+        "label_sl": "Odprt model",
+        "label_en": "Open model",
+        "file": "data/s03/s03_tisk_odprt_v1_2026-12-13.glb",
+        "scale": 100,
+        "size": [
+          146.8,
+          105.0,
+          69.0
+        ],
+        "volume_cm3": 95.8,
+        "support_cm3": 14.8,
+        "columns": 386,
+        "spacing": 5,
+        "text_sl": "Odprt model z debelinami sten je iz oddaje z dne 11. 12. Merilo v oddaji ni navedeno in je izbrano za to stran.",
+        "text_en": "The open model with wall thickness is from the submission of 11 Dec. The submission gives no scale; it was chosen for this page."
+      }
+    ],
+    "drawings": {
+      "sl": {
+        "images": [
+          {
+            "file": "data/s03/s03_nacrt_tloris_sl_v1_2026-12-13.png",
+            "caption": "Tloris"
+          },
+          {
+            "file": "data/s03/s03_nacrt_prerezi_sl_v1_2026-12-13.png",
+            "caption": "Prerezi"
+          }
+        ],
+        "pdf": "data/s03/s03_nacrt_sl_v1_2026-12-13.pdf"
+      },
+      "en": {
+        "images": [
+          {
+            "file": "data/s03/s03_nacrt_tloris_en_v1_2026-12-13.png",
+            "caption": "Plan"
+          },
+          {
+            "file": "data/s03/s03_nacrt_prerezi_en_v1_2026-12-13.png",
+            "caption": "Sections"
+          }
+        ],
+        "pdf": "data/s03/s03_nacrt_en_v1_2026-12-13.pdf"
+      },
+      "own": false
+    }
+  },
+  "s04": {
+    "title_sl": "Veliki podhod pri Kongresnem trgu",
+    "title_en": "Large underpass by Kongresni trg",
+    "model": {
+      "file": "data/s04/s04_model_v4_2026-12-11.json",
+      "text_sl": "Model z dne 11. 12., 40 m dolg odsek. Mediana odstopanja oblaka od modela je 2,9 cm, 59,3 % točk je znotraj 5 cm.",
+      "text_en": "Model of 11 Dec, a 40 m long section. The median deviation of the cloud from the model is 2.9 cm, with 59.3% of points within 5 cm."
+    },
+    "print": [
+      {
+        "key": "strop",
+        "label_sl": "S stropom",
+        "label_en": "With ceiling",
+        "file": "data/s04/s04_tisk_strop_v1_2026-12-13.glb",
+        "scale": 100,
+        "size": [
+          400.0,
+          246.1,
+          48.1
+        ],
+        "volume_cm3": 435.2,
+        "support_cm3": 25.8,
+        "columns": 798,
+        "spacing": 6,
+        "text_sl": "Model in merilo sta iz oddaje z dne 11. 12.: lupina debeline 30 cm, v merilu 3 mm.",
+        "text_en": "Model and scale are from the submission of 11 Dec: a 30 cm shell, 3 mm at this scale."
+      },
+      {
+        "key": "odprt",
+        "label_sl": "Brez stropa",
+        "label_en": "Without ceiling",
+        "file": "data/s04/s04_tisk_odprt_v1_2026-12-13.glb",
+        "scale": 100,
+        "size": [
+          400.0,
+          246.1,
+          48.1
+        ],
+        "volume_cm3": 341.5,
+        "support_cm3": 0.0,
+        "columns": 0,
+        "spacing": 6,
+        "text_sl": "Model in merilo sta iz oddaje z dne 11. 12.: lupina debeline 30 cm brez stropa. Previsov ni, zato podpore niso potrebne.",
+        "text_en": "Model and scale are from the submission of 11 Dec: a 30 cm shell without the ceiling. There are no overhangs, so no supports are needed."
+      }
+    ],
+    "drawings": {
+      "sl": {
+        "images": [
+          {
+            "file": "data/s04/s04_nacrt_tloris_sl_v1_2026-12-13.png",
+            "caption": "Tloris"
+          },
+          {
+            "file": "data/s04/s04_nacrt_prerezi_sl_v1_2026-12-13.png",
+            "caption": "Prerezi"
+          }
+        ],
+        "pdf": "data/s04/s04_nacrt_sl_v1_2026-12-13.pdf"
+      },
+      "en": {
+        "images": [
+          {
+            "file": "data/s04/s04_nacrt_tloris_en_v1_2026-12-13.png",
+            "caption": "Plan"
+          },
+          {
+            "file": "data/s04/s04_nacrt_prerezi_en_v1_2026-12-13.png",
+            "caption": "Sections"
+          }
+        ],
+        "pdf": "data/s04/s04_nacrt_en_v1_2026-12-13.pdf"
+      },
+      "own": false
+    }
+  },
+  "s05": {
+    "title_sl": "Dvoramno stopnišče s kletjo",
+    "title_en": "Two-flight stair with basement",
+    "model": {
+      "file": "data/s05/s05_model_stopnisce_v1_2026-12-07.json",
+      "text_sl": "Model z dne 7. 12. v svojem koordinatnem sistemu, zgoraj odrezan na +5,88 m. Mediana odstopanja oblaka od modela je 1,2 cm, 82 % točk je znotraj 5 cm.",
+      "text_en": "Model of 7 Dec in its own frame, cut off at +5.88 m at the top. The median deviation of the cloud from the model is 1.2 cm, with 82% of points within 5 cm."
+    },
+    "print": [
+      {
+        "key": "odprt",
+        "label_sl": "Odprt model",
+        "label_en": "Open model",
+        "file": "data/s05/s05_tisk_odprt_v1_2026-12-13.glb",
+        "scale": 50,
+        "size": [
+          66.8,
+          130.0,
+          140.0
+        ],
+        "volume_cm3": 303.4,
+        "support_cm3": 24.8,
+        "columns": 455,
+        "spacing": 5,
+        "text_sl": "Odprt model stopnišča je iz oddaje z dne 8. 12. Merilo v oddaji ni navedeno in je izbrano za to stran.",
+        "text_en": "The open stair model is from the submission of 8 Dec. The submission gives no scale; it was chosen for this page."
+      }
+    ],
+    "drawings": {
+      "sl": {
+        "images": [
+          {
+            "file": "data/s05/s05_nacrt_tloris_sl_v1_2026-12-13.png",
+            "caption": "Tloris"
+          },
+          {
+            "file": "data/s05/s05_nacrt_prerezi_sl_v1_2026-12-13.png",
+            "caption": "Prerezi"
+          }
+        ],
+        "pdf": "data/s05/s05_nacrt_sl_v1_2026-12-13.pdf"
+      },
+      "en": {
+        "images": [
+          {
+            "file": "data/s05/s05_nacrt_tloris_en_v1_2026-12-13.png",
+            "caption": "Plan"
+          },
+          {
+            "file": "data/s05/s05_nacrt_prerezi_en_v1_2026-12-13.png",
+            "caption": "Sections"
+          }
+        ],
+        "pdf": "data/s05/s05_nacrt_en_v1_2026-12-13.pdf"
+      },
+      "own": false
+    }
+  },
+  "s06": {
+    "title_sl": "Knjižnica Otona Župančiča, vhod, stopnice in mediateka",
+    "title_en": "Oton Župančič Library, entrance, stair and media library",
+    "cloud": "data/s06/s06_pointcloud_knjiznica1_v1_2026-11-30.bin",
+    "model": {
+      "file": "data/s06/s06_model_knjiznica1_v1_2026-11-30.json",
+      "text_sl": "Popravljena ovojnica zajema 1 z dne 9. 12. To je zaprta površina iz skena in ne posplošen model z ravnimi ploskvami; zaplate v luknjah niso izmerjene. Za novejši zajem 2 modela še ni.",
+      "text_en": "Repaired envelope of capture 1, 9 Dec. This is a closed surface from the scan, not a generalised model with flat faces; the patches over holes are not measured. There is no model for the newer capture 2 yet."
+    },
+    "print": [
+      {
+        "key": "odprt",
+        "label_sl": "Pregledna lupina",
+        "label_en": "Review shell",
+        "file": "data/s06/s06_tisk_odprt_v1_2026-12-13.glb",
+        "scale": 100,
+        "size": [
+          227.4,
+          162.0,
+          75.6
+        ],
+        "volume_cm3": 307.2,
+        "support_cm3": 25.4,
+        "columns": 1425,
+        "spacing": 7,
+        "text_sl": "Lupina in merilo sta iz oddaje z dne 9. 12., nazivna debelina je 3 mm. Datoteka v oddaji ima 1.439.040 trikotnikov, prikaz tukaj je poenostavljen na približno 213.000. Po dnevniku lupina še ni potrjena za tisk.",
+        "text_en": "Shell and scale are from the submission of 9 Dec, with a nominal thickness of 3 mm. The submitted file has 1,439,040 triangles; the view here is simplified to about 213,000. According to the log the shell is not approved for printing yet."
+      },
+      {
+        "key": "prerez",
+        "label_sl": "Prerez s stopnicami",
+        "label_en": "Cutaway with stair",
+        "file": "data/s06/s06_tisk_prerez_v1_2026-12-23.glb",
+        "scale": 100,
+        "size": [
+          223.0,
+          163.0,
+          70.0
+        ],
+        "volume_cm3": 495.0,
+        "support_cm3": 2.6,
+        "columns": 45,
+        "spacing": 7,
+        "text_sl": "Model in merilo sta iz oddaje z dne 14. 12.: poenostavljena stavba z ravnimi ploskvami, brez stropa nad večjim delom in s stopnicami. Dnevnika za ta model ni.",
+        "text_en": "Model and scale are from the submission of 14 Dec: a simplified building with flat faces, without a ceiling over most of it, and with the stair. There is no log for this model."
+      }
+    ],
+    "drawings": {
+      "sl": {
+        "images": [
+          {
+            "file": "data/s06/s06_nacrt_tloris_sl_v1_2026-12-13.png",
+            "caption": "Tloris"
+          },
+          {
+            "file": "data/s06/s06_nacrt_prerezi_sl_v1_2026-12-13.png",
+            "caption": "Prerezi"
+          }
+        ],
+        "pdf": "data/s06/s06_nacrt_sl_v1_2026-12-13.pdf"
+      },
+      "en": {
+        "images": [
+          {
+            "file": "data/s06/s06_nacrt_tloris_en_v1_2026-12-13.png",
+            "caption": "Plan"
+          },
+          {
+            "file": "data/s06/s06_nacrt_prerezi_en_v1_2026-12-13.png",
+            "caption": "Sections"
+          }
+        ],
+        "pdf": "data/s06/s06_nacrt_en_v1_2026-12-13.pdf"
+      },
+      "own": false
+    }
+  }
+}
