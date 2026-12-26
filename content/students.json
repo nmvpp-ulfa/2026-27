@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-12-23",
+  "generated": "2026-12-26",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -772,17 +772,27 @@
           "text_en": "Crypt: final model, plan and sections 1:50, table of dimensions, log of exercise 6"
         },
         {
+          "date": "8. 12. 2026",
+          "text_sl": "Kripta: nov posplošen model z oboki, narejen z AI, tloris in prerezi",
+          "text_en": "Crypt: new generalised model with vaults made with AI, plan and sections"
+        },
+        {
           "date": "15. 12. 2026",
           "text_sl": "Kripta: odprt model z oboki in model za 3D tisk 1:100",
           "text_en": "Crypt: open model with vaults and a model for the 3D print at 1:100"
+        },
+        {
+          "date": "26. 12. 2026",
+          "text_sl": "Kripta: dnevnik priprave mreže in modela za 3D tisk",
+          "text_en": "Crypt: log on preparing the mesh and the model for the 3D print"
         }
       ],
       "exhibition": {
         "selected": null,
         "print": null
       },
-      "text_sl": "Sistematična primerjava aplikacij za zajem, zajemi pritličja in kleti UL FA s SiteScape in Scaniverse ter ročni model kleti v Rhinu. Lastna lokacija je kripta pod cerkvijo sv. Jakoba: zajem v temi, ročne mere in posplošen model s Claude z načrti 1:50. Za 3D tisk je pripravljen model v merilu 1:100.",
-      "text_en": "A systematic comparison of capture apps, captures of the UL FA ground floor and basement with SiteScape and Scaniverse and a hand-built basement model in Rhino. The own location is the crypt below St James Church: a capture in the dark, tape measurements and a generalised model with Claude with 1:50 drawings. A model at 1:100 is prepared for the 3D print.",
+      "text_sl": "Sistematična primerjava aplikacij za zajem, zajemi pritličja in kleti UL FA s SiteScape in Scaniverse ter ročni model kleti v Rhinu. Lastna lokacija je kripta pod cerkvijo sv. Jakoba: zajem v temi, ročne mere in posplošen model s Claude z načrti 1:50. Za 3D tisk je po primerjavi ukaza ShrinkWrap in novega modela z AI pripravljen model v merilu 1:100.",
+      "text_en": "A systematic comparison of capture apps, captures of the UL FA ground floor and basement with SiteScape and Scaniverse and a hand-built basement model in Rhino. The own location is the crypt below St James Church: a capture in the dark, tape measurements and a generalised model with Claude with 1:50 drawings. After comparing the ShrinkWrap command with a new AI model, a model at 1:100 is prepared for the 3D print.",
       "exercises": [
         {
           "n": 1,
@@ -1077,6 +1087,31 @@
               "file": "data/s02/s02_v06_16_v1_2026-11-14.jpg",
               "caption_sl": "Prostoročna skica kripte",
               "caption_en": "Freehand sketch of the crypt"
+            },
+            {
+              "file": "data/s02/s02_v06_17_v1_2026-11-14.jpg",
+              "caption_sl": "Prvi pristop: zaprta mreža z ukazom ShrinkWrap iz oblaka točk",
+              "caption_en": "First approach: closed mesh from the point cloud with the ShrinkWrap command"
+            },
+            {
+              "file": "data/s02/s02_v06_18_v1_2026-11-14.jpg",
+              "caption_sl": "Drugi pristop: nov posplošen model z oboki, narejen z AI",
+              "caption_en": "Second approach: new generalised model with vaults, made with AI"
+            },
+            {
+              "file": "data/s02/s02_v06_19_v1_2026-11-14.jpg",
+              "caption_sl": "Odstopanje oblaka od novega modela: mediana 2,4 cm, 80 % točk znotraj 5 cm",
+              "caption_en": "Cloud to new model deviation: median 2.4 cm, 80% of points within 5 cm"
+            },
+            {
+              "file": "data/s02/s02_v06_20_v1_2026-11-14.jpg",
+              "caption_sl": "Tloris novega modela (8. 12.), rez +1,05 nad tlemi dvorane",
+              "caption_en": "Plan of the new model (8 Dec), cut +1.05 above the hall floor"
+            },
+            {
+              "file": "data/s02/s02_v06_21_v1_2026-11-14.jpg",
+              "caption_sl": "Prerezi A-A do E-E novega modela (8. 12.)",
+              "caption_en": "Sections A-A to E-E of the new model (8 Dec)"
             }
           ],
           "videos": [
@@ -1111,7 +1146,8 @@
             "Posplošen model s Claude po prilagojenem promptu (26. do 30. 11., s premori zaradi porabljenih kreditov); poskus z Geminijem je bil opuščen. Vhod je bil samo oblak Scaniverse: 836.114 točk, po čiščenju 638.095. Neravnih tal model na njeno navodilo ni izravnal, cevi pod obokom niso modelirane.",
             "Rezultat: zaprta lupina z 924 ploskvami, dvorana 43,7 m², stopnice z 11 višinami po 18,18 cm, banjasti obok s polmerom 1,33 m; tloris in prerezi 1:50 (PDF, DXF), OBJ, tabela mer. Odstopanje oblak : model: mediana 4,4 cm, 53,2 % točk znotraj 5 cm.",
             "Njena ocena: model je preveč poenostavljen, križni oboki so izravnani v raven strop (plast stropa ima mediano 7,2 cm) in prostor izgubi značaj. Video zaradi teme ni bil uporabljen.",
-            "15. 12.: model za 3D tisk v merilu 1:100 z odmikom 30 cm (v1 in v2) ter odprt model iz ploskev, v katerem so oboki modelirani."
+            "15. 12.: model za 3D tisk v merilu 1:100 z odmikom 30 cm (v1 in v2) ter odprt model iz ploskev, v katerem so oboki modelirani.",
+            "Dnevnik modela za 3D tisk (26. 12.) primerja dva pristopa. ShrinkWrap v Rhinu 8 da zaprto mrežo, ki prevzame napake oblaka in zmehča robove. Nov model, narejen z AI po oblaku točk, ima ostre robove in modelirane oboke: mediana odstopanja 2,4 cm, 80 % točk znotraj 5 cm, cevi v oblaku niso odstranjene."
           ],
           "summary_en": [
             "Own location: the crypt below the parish church of St James, entered through the church floor, with brick vaults and walls carrying 18th century inscriptions.",
@@ -1122,7 +1158,8 @@
             "Generalised model with Claude from an adapted prompt (26 to 30 Nov, with pauses when credits ran out); an attempt with Gemini was dropped. The input was the Scaniverse cloud only: 836,114 points, 638,095 after cleaning. On her instruction the uneven floor was not levelled; the pipes under the vault are not modelled.",
             "Result: a closed shell of 924 faces, hall 43.7 m², a stair of 11 risers of 18.18 cm, a barrel vault with a 1.33 m radius; plan and sections at 1:50 (PDF, DXF), OBJ, a table of dimensions. Cloud to model deviation: median 4.4 cm, 53.2% of points within 5 cm.",
             "Her assessment: the model is over-simplified, the groin vaults are flattened into a level ceiling (the ceiling layer has a median of 7.2 cm) and the space loses its character. The video was not used because it is too dark.",
-            "15 Dec: a model for the 3D print at 1:100 with a 30 cm offset (v1 and v2) and an open surface model in which the vaults are modelled."
+            "15 Dec: a model for the 3D print at 1:100 with a 30 cm offset (v1 and v2) and an open surface model in which the vaults are modelled.",
+            "The log on the 3D print model (26 Dec) compares two approaches. ShrinkWrap in Rhino 8 gives a closed mesh that takes over the errors of the cloud and softens the edges. A new model made with AI from the point cloud has sharp edges and modelled vaults: median deviation 2.4 cm, 80% of points within 5 cm, with the pipes left in the cloud."
           ]
         }
       ],

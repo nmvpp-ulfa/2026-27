@@ -363,16 +363,20 @@
     },
     "print3d": {
       "status": "draft",
-      "date": "2026-12-15",
+      "date": "2026-12-26",
       "text_sl": [
         "Model kripte za 3D tisk (15. 12.): ploskve posplošenega modela z odmikom 30 cm, to je 3 mm pri merilu 1:100, odprto ob eni dolgi strani. Oddani sta različici v1 in v2 (3DM) ter STL različice v2 v milimetrih.",
         "STL meri 151,5 × 80,3 × 31,5 mm in ima 20.654 trikotnikov.",
-        "Oddan je tudi odprt model iz ploskev brez debeline (3DM), v katerem so oboki modelirani, s kotami in oblakom točk. Dnevnika za ta korak ni."
+        "Oddan je tudi odprt model iz ploskev brez debeline (3DM), v katerem so oboki modelirani, s kotami in oblakom točk.",
+        "Dnevnik (5. do 26. 12.): ukaz Offset Mesh v Rhinu je po več poskusih z debelino dal zaprto mrežo, ukaz Check pa je v njej pokazal robove, ki si jih deli več kot dve ploskvi, podvojene površine in površine, ki se sekajo. ShrinkWrap, pretvorba v NURBS, MeshRebuild in MeshRepair tega niso rešili.",
+        "Rešitev s profesorjevo pomočjo je bila sprememba vrstnega reda: debelina je dodana celotni mreži, deli za pogled v notranjost pa so izrezani šele nato z ukazom BooleanDifference. Mreža ima bistveno manj napak in je bila primerna za izvoz za 3D tisk."
       ],
       "text_en": [
         "Crypt model for the 3D print (15 Dec): the surfaces of the generalised model with a 30 cm offset, which is 3 mm at 1:100, open along one long side. Versions v1 and v2 (3DM) and an STL of v2 in millimetres were handed in.",
         "The STL measures 151.5 × 80.3 × 31.5 mm and has 20,654 triangles.",
-        "An open surface model without thickness (3DM) was also handed in, with the vaults modelled, level marks and the point cloud. There is no log for this step."
+        "An open surface model without thickness (3DM) was also handed in, with the vaults modelled, level marks and the point cloud.",
+        "Log (5 to 26 Dec): after several attempts with the thickness, the Offset Mesh command in Rhino gave a closed mesh, but the Check command found edges shared by more than two faces, duplicate faces and intersecting faces. ShrinkWrap, conversion to NURBS, MeshRebuild and MeshRepair did not solve this.",
+        "The solution, found with the professor's help, was to change the order of steps: thickness is added to the whole mesh, and the parts that open the view inside are cut out only afterwards with BooleanDifference. The mesh has far fewer errors and was suitable for export for the 3D print."
       ],
       "images": [
         {
@@ -384,6 +388,11 @@
           "file": "data/s02/s02_print3d_v2_2026-12-15.jpg",
           "caption_sl": "Odprt model iz ploskev z oboki, pogled, izrisan iz datoteke",
           "caption_en": "Open surface model with vaults, view rendered from the file"
+        },
+        {
+          "file": "data/s02/s02_print3d_v3_2026-12-26.jpg",
+          "caption_sl": "Model za tisk z debelino in izrezanimi deli za pogled v notranjost (iz dnevnika)",
+          "caption_en": "Print model with thickness and parts cut out for a view inside (from the log)"
         }
       ]
     }
