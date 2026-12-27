@@ -97,9 +97,9 @@
     "title_sl": "Kripta cerkve sv. Jakoba v Ljubljani",
     "title_en": "Crypt of St James Church in Ljubljana",
     "model": {
-      "file": "data/s02/s02_model_v4_2026-11-29.json",
-      "text_sl": "Model z dne 30. 11.: zaprta lupina z 924 ploskvami. Mediana odstopanja oblaka od modela je 4,4 cm, 53,2 % točk je znotraj 5 cm.",
-      "text_en": "Model of 30 Nov: a closed shell with 924 faces. The median deviation of the cloud from the model is 4.4 cm, with 53.2% of points within 5 cm."
+      "file": "data/s02/s02_model_v5_2026-12-08.json",
+      "text_sl": "Model z dne 8. 12. z vsemi oboki in loki, narejen z AI iz oblaka Scaniverse. Iz njega je izpeljan tudi model za 3D tisk spodaj. Mediana odstopanja oblaka od modela je 2,5 cm, 75 % točk je znotraj 5 cm.",
+      "text_en": "Model of 8 Dec with all vaults and arches, made with AI from the Scaniverse cloud. The 3D print model below is derived from it. The median deviation of the cloud from the model is 2.5 cm, with 75% of points within 5 cm."
     },
     "print": [
       {
