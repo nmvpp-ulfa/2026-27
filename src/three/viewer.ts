@@ -109,6 +109,16 @@ export class Viewer {
     this.resize();
   }
 
+  // Put the cloud into the frame of its model: rotation about the vertical axis, then a shift, in metres.
+  // Display only: distances and deviations stay the same.
+  placeCloud(rzDeg: number, t: number[]) {
+    if (!this.points) return;
+    this.points.rotation.z = THREE.MathUtils.degToRad(rzDeg);
+    this.points.position.set(t[0], t[1], t[2]);
+    this.points.updateMatrixWorld(true);
+    this.bounds.setFromObject(this.points, true);
+  }
+
   // swap the point cloud for another one of the same student, together with that cloud's generalised model
   async replaceCloud(path: string, count: number, modelPath: string | null) {
     if (this.points) {

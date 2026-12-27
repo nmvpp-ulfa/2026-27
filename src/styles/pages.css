@@ -159,6 +159,10 @@
 /* student page: project block (final cloud, final model, print model with supports, dimensioned drawings) */
 .pj { display: grid; gap: var(--space-7); padding-bottom: var(--space-9); }
 .pj .sec-head { margin-bottom: 0; }
+.pj-title { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px var(--grid-gutter); }
+.pj-title .viewer-nav, .st-jump .viewer-nav { margin-top: 0; margin-left: auto; min-width: 0; max-width: 100%; }
+.pj-title .viewer-nav a, .st-jump .viewer-nav a { max-width: none; }
+.st-jump { margin-bottom: var(--space-6); }
 .pj-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--grid-gutter); }
 .pj-item { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
 .pj-item p { margin: 0; max-width: 72ch; color: var(--fg-2); font-size: var(--fs-small); line-height: 1.6; }

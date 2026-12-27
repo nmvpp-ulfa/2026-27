@@ -2,6 +2,7 @@
 // model, print model with supports in its own window, dimensioned drawings. Content: content/projects.json.
 // Each window loads when it comes near the screen and stops drawing when it leaves it.
 import projectsData from '../../content/projects.json';
+import alignData from '../../content/alignments.json';
 import { cloudDetail, cloudsOf, rich, url, type Student } from './data';
 import { int, lang, num, t } from './i18n';
 import { lightbox } from './lightbox';
@@ -29,6 +30,17 @@ const day = (iso?: string) => {
 
 type Win = 'cloud' | 'model' | 'print';
 const views: Partial<Record<Win, Viewer>> = {};
+const ready = new Set<Win>();
+
+// Final cloud and final model often come in different coordinate systems. content/alignments.json holds the move that
+// takes the cloud into the frame of the model. An entry counts only for the exact pair of files it was computed from;
+// without it the two windows stay independent instead of turning together in different directions.
+interface Alignment { cloud: string; model: string; rz_deg: number; t: number[] }
+const aligns = (alignData as unknown as { students: Record<string, Alignment> }).students;
+const alignOf = (s: Student, p: Project): Alignment | null => {
+  const a = aligns[s.id];
+  return a && a.cloud === cloudRef(s, p)?.file && a.model === p.model.file ? a : null;
+};
 const ui = { rgb: true, ceiling: true, supports: true, print: 0 };
 
 const cloudRef = (s: Student, p: Project) => { const all = cloudsOf(s); return all.find((c) => c.file === p.cloud) ?? all[0] ?? null; };
@@ -45,7 +57,20 @@ function printFacts(m: PrintModel) {
   return `<dl class="kv">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl><p>${rich(L(m, 'text'))}</p>`;
 }
 
-export function projectHtml(s: Student): string {
+// one shared camera for the cloud and the model: same direction, same scale, turning either one turns both
+let touched: Viewer | null = null;
+function linkPair() {
+  const a = views.cloud, b = views.model;
+  if (!a || !b || !ready.has('cloud') || !ready.has('model')) return;
+  a.bounds.union(b.bounds);
+  b.bounds.copy(a.bounds);
+  a.frame(); b.frame();
+  if (touched) (touched === a ? b : a).copyCameraFrom(touched);
+  a.onCamera = () => b.copyCameraFrom(a);
+  b.onCamera = () => a.copyCameraFrom(b);
+}
+
+export function projectHtml(s: Student, nav = ''): string {
   const p = projectOf(s);
   if (!p) return '';
   const c = cloudRef(s, p), d = c && cloudDetail(s, c.file);
@@ -53,7 +78,7 @@ export function projectHtml(s: Student): string {
   const dr = p.drawings[lang() as 'sl' | 'en'] ?? p.drawings.sl;
   const m = p.print[ui.print] ?? p.print[0];
   return `<section class="pj" aria-labelledby="pjTitle">
-    <div class="sec-head"><span class="label">${t('pj.label')}</span><h2 id="pjTitle">${rich(L(p, 'title'))}</h2></div>
+    <div class="sec-head"><span class="label">${t('pj.label')}</span><div class="pj-title"><h2 id="pjTitle">${rich(L(p, 'title'))}</h2>${nav}</div></div>
     <div class="pj-pair">
       ${c ? `<div class="pj-item">
         <div class="pj-bar"><h3>${t('pj.cloud')}</h3>${c.rgb ? chip('rgb', t('layer.rgb'), ui.rgb) : ''}</div>
@@ -88,6 +113,7 @@ const modelLook = (v: Viewer) => v.setModelVisible(true, 0.5);
 async function load(s: Student, p: Project, k: Win, el: HTMLElement) {
   const v = new Viewer(el);
   views[k] = v;
+  if (k !== 'print') v.onStart = () => { touched = v; };
   // the page keeps scrolling over these windows: the wheel zooms only after a click into the window,
   // and on touch screens a vertical swipe scrolls the page (pinch and horizontal drag work in 3D)
   const cv = v.renderer.domElement;
@@ -101,6 +127,8 @@ async function load(s: Student, p: Project, k: Win, el: HTMLElement) {
     if (k === 'cloud') {
       const c = cloudRef(s, p)!;
       await v.loadCloud(url(c.file), c.count);
+      const al = alignOf(s, p);
+      if (al) v.placeCloud(al.rz_deg, al.t);
       v.setColor(ui.rgb && v.hasRgb() ? 'rgb' : 'height');
     } else if (k === 'model') {
       await v.loadModel(url(p.model.file));
@@ -111,7 +139,10 @@ async function load(s: Student, p: Project, k: Win, el: HTMLElement) {
       await v.loadPrint(url(p.print[ui.print].file));
       v.setSupportsVisible(ui.supports);
     }
-    v.frame();
+    const paired = k !== 'print' && !!alignOf(s, p);
+    if (!paired || touched !== v) v.frame();
+    ready.add(k);
+    if (paired) linkPair();
     v.el.querySelector('.viewer-poster')?.remove();
   } catch (e) {
     console.error(e);
