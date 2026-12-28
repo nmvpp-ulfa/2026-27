@@ -1,0 +1,28 @@
+# Check the content and build the site on every pull request. Publishes nothing.
+# The same check and build run again before every publication (pages.yml).
+name: Preverjanje strani
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: preverjanje-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Testi preverjanja
+        run: npm test
+      - name: Preverjanje vsebine
+        run: npm run check
+      # the build is checked even when the content is not valid, so one run shows all problems
+      - name: Gradnja strani
+        if: ${{ !cancelled() }}
+        run: |
+          npm install --no-audit --no-fund
+          npm run build

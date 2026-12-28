@@ -25,7 +25,7 @@ export function setLang(l: Lang) {
 }
 export const onLang = (f: (l: Lang) => void) => { listeners.push(f); };
 
-const T: Record<Lang, Record<string, string>> = {
+export const T: Record<Lang, Record<string, string>> = {
   sl: {
     'nav.story': 'Potek dela', 'nav.atlas': 'Atlas', 'nav.compare': 'Primerjava', 'nav.exhibition': 'Razstava',
     'nav.protocol': 'Protokol', 'nav.about': 'O predmetu',
