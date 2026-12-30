@@ -921,20 +921,27 @@
     },
     "print3d": {
       "status": "draft",
-      "date": "2026-12-08",
+      "date": "2026-12-30",
       "text_sl": [
         "Model za 3D tisk (8. 12.): odprt model stopnišča po plasteh (tla, stene, strop, stopnice, rez modela), zaprto telo s 724 ploskvami; datoteke 3DM, OBJ in STL.",
-        "V datoteki je v pravi velikosti, 3,3 × 6,5 × 7,0 m; merilo za tisk ni navedeno."
+        "V datoteki je v pravi velikosti, 3,3 × 6,5 × 7,0 m; merilo za tisk ni navedeno.",
+        "Različica v10 (30. 12.): model je odprt proti zahodu, vzhodna stena je zaprta; plasti in zunanje mere so enake kot pri v6, zaprto telo ima 782 trikotnikov. Oddana je datoteka 3DM, merilo za tisk ni navedeno."
       ],
       "text_en": [
         "Model for the 3D print (8 Dec): open stair model by layer (floors, walls, ceiling, stairs, model cut), a closed solid with 724 faces; 3DM, OBJ and STL files.",
-        "The file is at real size, 3.3 × 6.5 × 7.0 m; no print scale is given."
+        "The file is at real size, 3.3 × 6.5 × 7.0 m; no print scale is given.",
+        "Version v10 (30 Dec): the model is open to the west and the east wall is closed; layers and overall size are the same as in v6, a closed solid with 782 triangles. A 3DM file was handed in; no print scale is given."
       ],
       "images": [
         {
+          "file": "data/s05/s05_print3d_v2_2026-12-30.jpg",
+          "caption_sl": "Model za 3D tisk v10, odprt proti zahodu, pogled, izrisan iz datoteke",
+          "caption_en": "Model for the 3D print v10, open to the west, view rendered from the file"
+        },
+        {
           "file": "data/s05/s05_print3d_v1_2026-12-08.jpg",
-          "caption_sl": "Model za 3D tisk (STL), pogled, izrisan iz datoteke",
-          "caption_en": "Model for the 3D print (STL), view rendered from the file"
+          "caption_sl": "Prejšnja različica v6 (STL), pogled, izrisan iz datoteke",
+          "caption_en": "Earlier version v6 (STL), view rendered from the file"
         }
       ]
     }

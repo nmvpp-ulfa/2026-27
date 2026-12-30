@@ -1,6 +1,6 @@
 {
   "demo": false,
-  "generated": "2026-12-26",
+  "generated": "2026-12-30",
   "note": "Real student records with names and media, published with the students' consent (course holder, 2026-11-14). Source: course SharePoint, folder 0 results (logs, reports, videos and scans), checked every evening. Private addresses are not published.",
   "students": [
     {
@@ -2433,6 +2433,11 @@
           "date": "8. 12. 2026",
           "text_sl": "Stopnišče: model za 3D tisk",
           "text_en": "Stair: model for the 3D print"
+        },
+        {
+          "date": "30. 12. 2026",
+          "text_sl": "Stopnišče: nova različica modela za 3D tisk (v10), odprta proti zahodu",
+          "text_en": "Stair: new version of the model for the 3D print (v10), open to the west"
         }
       ],
       "exhibition": {
@@ -2605,7 +2610,8 @@
             "Odstopanje oblak : model v območju modela: mediana 1,2 cm, 82 % točk znotraj 5 cm.",
             "Kontrolne mere s trakom (fotografirane 3. 12.): širina rame 115 cm, v oblaku 115,5 cm; stopnica 17 cm, v oblaku 16,0 cm; v kleti stopnica 18 / 20,6 cm, zid pod stopnicami 166 / 169 cm in širina rame 100 / 96,3 cm. Razliki v kleti nad 3 cm sta zapisani kot negotovost.",
             "Pot telefona iz videa: poravnan je le odsek od 1. nadstropja do podesta (0 do 12 s) prek stene s ploščicami, mediana 2,3 cm; video ni uporabljen za geometrijo modela.",
-            "Model za 3D tisk (8. 12.): odprt model stopnišča po plasteh (3DM, OBJ, STL)."
+            "Model za 3D tisk (8. 12.): odprt model stopnišča po plasteh (3DM, OBJ, STL).",
+            "Nova različica modela za 3D tisk (30. 12., v10): odprta proti zahodu, vzhodna stena je zaprta (3DM)."
           ],
           "summary_en": [
             "Own location: a two-flight stair from the basement to the first floor with the top of the shaft (about 8.6 m), a ground floor corridor with glass doors and an unfinished basement under the stair. Captured with an iPhone 14 Pro Max (LiDAR): two Scaniverse scans (Area mode) and two videos (38 s and 60 s).",
@@ -2613,13 +2619,14 @@
             "Because drift grows with height, scan 2 was aligned in four parts by height: median 1.4 to 3.7 cm, 55 to 91% of points under 5 cm. The merged cloud has 1,114,034 points.",
             "From the cloud: plans of the basement, ground floor and first floor, sections along both flights, storey height 3.12 m, 20 steps of 15.6/30 cm, basement floor at −0.82 m, shaft 2.35 × 3.91 m.",
             "Video (COLMAP): after removing blurred frames 89 of 91 are registered, but in four separate pieces; white walls and fast turns break the path.",
-            "What did not work: glass doors and walls are not visible in the cloud, the top flight and the shaft ceiling are only partly captured, the basement is dark and cluttered. There is no generalised model and no tape measurement yet. The walk videos are not published.",
+            "What did not work: glass doors and walls are not visible in the cloud, the top flight and the shaft ceiling are only partly captured, the basement is dark and cluttered. The walk videos are not published.",
             "Exercise 6 report (7 Dec): the cloud was split into 9 parts by height and aligned with a 1.7 cm median (75% of the points under 5 cm); the merged cloud has 1,059,932 points.",
             "Closed generalised model of the interior with Claude following the professor's prompt: 72.7 m³, layers 01 to 06, four flights (4 × 20.5, 10 × 16.7, 9 × 15.9 and 9 × 16.2 cm, tread 29 cm), shaft 234 × 390 cm; plans and sections at 1:50 (PDF, DXF). The model is cut at +5.88 because the treads above landing 2 are not captured.",
             "Cloud to model deviation inside the model: median 1.2 cm, 82% of the points within 5 cm.",
             "Tape control measurements (photographed on 3 Dec): flight width 115 cm, 115.5 cm in the cloud; riser 17 cm, 16.0 cm in the cloud; in the basement riser 18 / 20.6 cm, wall under the stair 166 / 169 cm and flight width 100 / 96.3 cm. The two basement differences over 3 cm are recorded as uncertain.",
             "Phone path from the video: only the stretch from the first floor to the landing (0 to 12 s) is aligned, via the tiled wall, median 2.3 cm; the video is not used for the model geometry.",
-            "Model for the 3D print (8 Dec): open stair model by layer (3DM, OBJ, STL)."
+            "Model for the 3D print (8 Dec): open stair model by layer (3DM, OBJ, STL).",
+            "New version of the model for the 3D print (30 Dec, v10): open to the west, with the east wall closed (3DM)."
           ],
           "images": [
             {

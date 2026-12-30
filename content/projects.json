@@ -295,9 +295,27 @@
     },
     "print": [
       {
+        "key": "zahod",
+        "label_sl": "Različica v10",
+        "label_en": "Version v10",
+        "file": "data/s05/s05_tisk_zahod_v1_2026-12-30.glb",
+        "scale": 50,
+        "size": [
+          66.8,
+          130.0,
+          140.0
+        ],
+        "volume_cm3": 316.3,
+        "support_cm3": 26.8,
+        "columns": 491,
+        "spacing": 5,
+        "text_sl": "Odprt model stopnišča je iz oddaje z dne 30. 12. Odprt je proti zahodu, vzhodna stena je zaprta. Merilo v oddaji ni navedeno in je izbrano za to stran.",
+        "text_en": "The open stair model is from the submission of 30 Dec. It is open to the west and the east wall is closed. The submission gives no scale; it was chosen for this page."
+      },
+      {
         "key": "odprt",
-        "label_sl": "Odprt model",
-        "label_en": "Open model",
+        "label_sl": "Različica v6",
+        "label_en": "Version v6",
         "file": "data/s05/s05_tisk_odprt_v1_2026-12-13.glb",
         "scale": 50,
         "size": [
