@@ -9,6 +9,8 @@
     "dev": "node scripts/vite.mjs dev",
     "build": "node scripts/vite.mjs build",
     "preview": "node scripts/vite.mjs preview",
+    "check": "node scripts/check_site.mjs",
+    "test": "node --test scripts/check_site.test.mjs",
     "demo-data": "node scripts/make_demo_data.mjs"
   },
   "dependencies": {

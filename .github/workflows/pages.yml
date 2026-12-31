@@ -1,4 +1,5 @@
-# Build the site and publish it on GitHub Pages on every push to main.
+# Check and build the site and publish it on GitHub Pages on every push to main.
+# If the check or the build fails, nothing is published and the previous version stays online.
 name: Objava na GitHub Pages
 on:
   push:
@@ -19,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Preverjanje vsebine
+        run: npm run check
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

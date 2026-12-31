@@ -39,6 +39,14 @@ Zažene Vite na http://localhost:5173. Prvi zagon namesti knjižnice.
 - `npm run build`: produkcijska gradnja v `%USERPROFILE%\.nmvpp-web-toolchain\dist`
 - `npm run preview`: ogled gradnje
 - `npm run demo-data`: ponovno ustvari umetne demo podatke
+- `npm run check`: preverjanje vsebine pred objavo (Node 22.18 ali novejši, brez knjižnic)
+
+## Preverjanje pred objavo
+
+Ob vsakem PR-ju (`.github/workflows/preverjanje.yml`) in pred vsako objavo (`pages.yml`) GitHub preveri vsebino in zgradi stran. Če kaj ne uspe, se nova različica ne objavi in na spletu ostane prejšnja.
+
+- Napake, ki ustavijo objavo: neveljaven JSON v `content/`, navedena datoteka, ki je ni v `public/` (tudi zaradi velikih in malih črk), besedilo samo v enem jeziku (`_sl` / `_en`, `sl` / `en`, `name` / `name_en` pri lokacijah, besedila vmesnika v `src/lib/i18n.ts`) in neuspela gradnja.
+- Samo opozorilo: oznaki `[vnesi]` in `[preveri]` v `content/`.
 
 ## Struktura
 
