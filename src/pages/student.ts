@@ -202,6 +202,12 @@ function renderPage(s: Student) {
   const d0 = clouds.length ? cloudDetail(s, clouds[0].file) : null;
   if (d0?.measurements_earlier?.length) measShown.splice(1, 0, { c: clouds[0], k: 0, ms: d0.measurements_earlier, earlier: L(d0, 'measurements_earlier_note') || '' });
 
+  // jump to the previous / next student: at the end of the project title line and again below the main viewer
+  const jump = `<nav class="viewer-nav" aria-label="${t('st.prev')} / ${t('st.next')}">
+    <a href="${url('student/?id=' + prev.id)}" title="${t('st.prev')}: ${label(prev)}">← <span>${label(prev)}</span></a>
+    <a href="${url('student/?id=' + next.id)}" title="${t('st.next')}: ${label(next)}"><span>${label(next)}</span> →</a>
+  </nav>`;
+
   main.innerHTML = `<div class="wrap">
     <div class="st-head">
       ${avatarSvg(s.avatar_seed, 'avatar avatar--lg')}
@@ -220,7 +226,7 @@ function renderPage(s: Student) {
       </dl>
     </div>
 
-    ${projectHtml(s)}
+    ${projectHtml(s, jump) || `<div class="st-jump">${jump}</div>`}
 
     ${clouds.length ? `<div class="sec-head pj-all" id="zajemi"><h2>${t('pj.all')}</h2></div>` : ''}
     ${cloudPicker(s, clouds)}
@@ -249,10 +255,7 @@ function renderPage(s: Student) {
     </div>
     <div class="viewer-wrap">
       <div class="viewer st-viewer" id="viewer"><div class="viewer-poster">${lang() === 'sl' ? 'Nalaganje' : 'Loading'}</div></div>
-      <nav class="viewer-nav" aria-label="${t('st.prev')} / ${t('st.next')}">
-        <a href="${url('student/?id=' + prev.id)}" title="${t('st.prev')}: ${label(prev)}">← <span>${label(prev)}</span></a>
-        <a href="${url('student/?id=' + next.id)}" title="${t('st.next')}: ${label(next)}"><span>${label(next)}</span> →</a>
-      </nav>
+      ${jump}
     </div>
     ${hasCloud ? '' : `<p class="notice" style="margin-top:12px">${t('st.noConsentLoc')}</p>`}
 

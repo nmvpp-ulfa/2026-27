@@ -1,0 +1,11 @@
+{
+  "note": "Moves the final cloud of a student into the frame of the final model for the paired windows on the student page: p_model = Rz(rz_deg) * p_cloud + t, metres, z up. An entry is used only while both file names match the files shown (content/projects.json, students.json); after replacing a cloud or a model compute it again, otherwise the two windows turn separately.",
+  "students": {
+    "s01": {"cloud": "data/s01/s01_pointcloud_v3_2026-12-01.bin", "model": "data/s01/s01_model_koncni_v1_2026-12-15.json", "rz_deg": -0.5064, "t": [-4.6695, -5.7897, 0.1619]},
+    "s02": {"cloud": "data/s02/s02_pointcloud_v4_2026-11-29.bin", "model": "data/s02/s02_model_v5_2026-12-08.json", "rz_deg": -88.7662, "t": [-8.4341, 5.3325, -0.0885]},
+    "s03": {"cloud": "data/s03/s03_pointcloud_v2_2026-11-30.bin", "model": "data/s03/s03_model_popravljen_v1_2026-12-11.json", "rz_deg": 1.3375, "t": [-7.2982, -7.223, -0.1828]},
+    "s04": {"cloud": "data/s04/s04_pointcloud_v4_2026-12-11.bin", "model": "data/s04/s04_model_v4_2026-12-11.json", "rz_deg": 0.061, "t": [0.0234, 0.0022, 0.0009]},
+    "s05": {"cloud": "data/s05/s05_pointcloud_v3_2026-11-19.bin", "model": "data/s05/s05_model_stopnisce_v1_2026-12-07.json", "rz_deg": -0.4052, "t": [-2.7974, -4.2956, -0.0019]},
+    "s06": {"cloud": "data/s06/s06_pointcloud_knjiznica1_v1_2026-11-30.bin", "model": "data/s06/s06_model_knjiznica1_v1_2026-11-30.json", "rz_deg": -0.0028, "t": [-0.001, 0.0003, -0.0002]}
+  }
+}
